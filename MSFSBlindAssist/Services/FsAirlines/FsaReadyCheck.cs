@@ -27,18 +27,18 @@ public static class FsaReadyCheck
         if (i.BookedIcao.Length > 0 && i.SimIcao.Length > 0 && !string.Equals(i.BookedIcao, i.SimIcao, StringComparison.OrdinalIgnoreCase))
             w.Add($"The simulator aircraft is a {i.SimIcao}; the booked aircraft is {i.BookedTypeName}.");
         if (i.DistanceFromDepartureNm is double d && d > AwayFromDepartureNm)
-            w.Add($"You are {d:N0} nautical miles from the departure airport, {i.DepartureIcao}.");
+            w.Add(FormattableString.Invariant($"You are {d:N0} nautical miles from the departure airport, {i.DepartureIcao}."));
         if (i.EstimatedFuelKg is double est && est > 0 && i.SimFuelKg < est)
-            w.Add($"Fuel on board is {i.SimFuelKg:N0} kg, less than the briefing's estimate of {est:N0} kg.");
+            w.Add(FormattableString.Invariant($"Fuel on board is {i.SimFuelKg:N0} kg, less than the briefing's estimate of {est:N0} kg."));
         if (i.ExpectedZfwKg is double zfw && zfw > 0)
         {
             double diff = i.SimZfwKg - zfw;
             if (Math.Abs(diff) > Math.Max(ZfwToleranceKg, zfw * ZfwToleranceFraction))
-                w.Add($"The simulator's zero fuel weight is {i.SimZfwKg:N0} kg; FS Airlines expects {zfw:N0} kg, " +
-                      $"{Math.Abs(diff):N0} kg {(diff > 0 ? "heavier" : "lighter")}. Adjust the payload.");
+                w.Add(FormattableString.Invariant($"The simulator's zero fuel weight is {i.SimZfwKg:N0} kg; FS Airlines expects {zfw:N0} kg, ") +
+                      FormattableString.Invariant($"{Math.Abs(diff):N0} kg {(diff > 0 ? "heavier" : "lighter")}. Adjust the payload."));
         }
         if (i.MaxTakeOffKg is double mtow && mtow > 0 && i.SimTotalKg > mtow)
-            w.Add($"The take-off weight is {i.SimTotalKg:N0} kg, over the maximum of {mtow:N0} kg. FS Airlines aborts an overweight flight.");
+            w.Add(FormattableString.Invariant($"The take-off weight is {i.SimTotalKg:N0} kg, over the maximum of {mtow:N0} kg. FS Airlines aborts an overweight flight."));
         return w;
     }
 

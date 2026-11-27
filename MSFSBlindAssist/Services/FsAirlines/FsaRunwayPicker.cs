@@ -35,8 +35,8 @@ public static class FsaRunwayPicker
             var pick = runways.Where(r => Head(r) >= best - TieKts).OrderByDescending(Ils).ThenByDescending(r => r.Length).ThenByDescending(Head).First();
             double head = Head(pick);
             string reason = head >= 0
-                ? $"wind {w.dir:000} at {w.speed} knots, {head:0} knots of headwind"
-                : $"wind {w.dir:000} at {w.speed} knots, {Math.Abs(head):0} knots of tailwind on every runway";
+                ? FormattableString.Invariant($"wind {w.dir:000} at {w.speed} knots, {head:0} knots of headwind")
+                : FormattableString.Invariant($"wind {w.dir:000} at {w.speed} knots, {Math.Abs(head):0} knots of tailwind on every runway");
             return (pick, reason + (Ils(pick) ? ", ILS" : ""));
         }
         var calm = runways.OrderByDescending(Ils).ThenByDescending(r => r.Length).First();

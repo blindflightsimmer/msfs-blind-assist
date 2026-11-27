@@ -113,8 +113,11 @@ public static class FsaClientWindow
                 int n = (int)SendMessage(h, CB_GETCOUNT, IntPtr.Zero, IntPtr.Zero);
                 for (int i = 0; i < n && i < 100; i++)
                 {
+                    // CB_GETLBTEXT takes no buffer size: a length call that timed out (0) or failed (-1) must not size
+                    // the buffer, or the text call that does get through writes past its end
                     int len = (int)SendMessage(h, CB_GETLBTEXTLEN, (IntPtr)i, IntPtr.Zero);
-                    var sb = new StringBuilder(Math.Max(len, 0) + 2);
+                    if (len <= 0 || len > 1024) { items.Add(""); continue; }
+                    var sb = new StringBuilder(len + 16);
                     SendMessage(h, CB_GETLBTEXT, (IntPtr)i, sb);
                     items.Add(sb.ToString());
                 }

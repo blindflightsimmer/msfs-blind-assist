@@ -17,7 +17,7 @@ public partial class MainForm
         fsAirlinesService.FlightDestinationKnown += icao =>
         {
             if (!string.Equals(_rolloutCueDestination?.Icao, icao, StringComparison.OrdinalIgnoreCase))
-                _ = SetFsAirlinesDestinationAsync(icao);
+                _ = SetFsAirlinesDestinationAsync(icao, automatic: true);
         };
 
         // File menu, beside the First Officer: the window is reachable without the output-mode chord.
@@ -53,21 +53,24 @@ public partial class MainForm
     }
 
     /// <summary>BA's destination runway from the FS Airlines destination, chosen from its METAR wind — no dialog.</summary>
-    private async Task SetFsAirlinesDestinationAsync(string icao)
+    /// <param name="automatic">Set by a flight starting (no key pressed): everything it says is queued, never
+    /// interrupting taxi or landing guidance (FSA-5). The button's result may interrupt.</param>
+    private async Task SetFsAirlinesDestinationAsync(string icao, bool automatic = false)
     {
         if (fsAirlinesService == null) return;
+        void Say(string text) { if (automatic) announcer.AnnounceWithQueue(text); else announcer.AnnounceImmediate(text); }
         if (airportDataProvider == null || !airportDataProvider.DatabaseExists)
         {
-            announcer.AnnounceImmediate("Airport database not found, so the destination runway was not set.");
+            Say("Airport database not found, so the destination runway was not set.");
             return;
         }
         var pick = await fsAirlinesService.PickDestinationRunwayAsync(icao);
         if (pick is not { } p)
         {
-            announcer.AnnounceImmediate($"{icao} is not in your navigation database, so the destination runway was not set.");
+            Say($"{icao} is not in your navigation database, so the destination runway was not set.");
             return;
         }
-        ApplyDestinationRunway(p.runway, p.airport, manualLandingAssist: false, note: p.reason);
+        ApplyDestinationRunway(p.runway, p.airport, manualLandingAssist: false, note: p.reason, queued: automatic);
     }
 
     /// <summary>Output key, then Alt+A: one sentence — client state, the booked flight, the flight's phase.</summary>

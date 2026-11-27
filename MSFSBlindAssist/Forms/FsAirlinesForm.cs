@@ -326,7 +326,13 @@ public sealed partial class FsAirlinesForm : Form
                     combo.Tag = pc;
                     combo.Items.AddRange(c.Items.Cast<object>().ToArray());
                     if (c.SelectedIndex >= 0 && c.SelectedIndex < combo.Items.Count) combo.SelectedIndex = c.SelectedIndex;
-                    combo.SelectionChangeCommitted += (_, _) => { FsaClientWindow.SelectIndex(_svc.ClientWindow, c.Id, combo.SelectedIndex); _clientSignature = ""; };
+                    combo.SelectionChangeCommitted += (_, _) =>
+                    {
+                        IntPtr w = _svc.ClientWindow;
+                        int index = combo.SelectedIndex;
+                        _ = Task.Run(() => FsaClientWindow.SelectIndex(w, c.Id, index));   // never on the UI thread (FSA-2)
+                        _clientSignature = "";
+                    };
                     row.Controls.Add(combo);
                     _clientControls.Controls.Add(row);
                     break;
@@ -488,14 +494,14 @@ public sealed partial class FsAirlinesForm : Form
         if (b.Route is { } rt)
         {
             lines.Add($"Departs {Hhmm(rt.DepTime)}, arrives {Hhmm(rt.ArrTime)} (block time {Duration(rt.DurationMinutes)})");
-            if (rt.SimRate > 0) lines.Add($"Maximum sim rate {rt.SimRate:0.##} times");
+            if (rt.SimRate > 0) lines.Add(FormattableString.Invariant($"Maximum sim rate {rt.SimRate:0.##} times"));
         }
         if (b.Aircraft is { } ac)
-            lines.Add($"Aircraft {_svc.TypeName(ac)}, {ac.Registration}{(ac.Name.Length > 0 ? $" \"{ac.Name}\"" : "")}, condition {ac.Condition:0} percent, at {ac.Location}");
+            lines.Add(FormattableString.Invariant($"Aircraft {_svc.TypeName(ac)}, {ac.Registration}{(ac.Name.Length > 0 ? $" \"{ac.Name}\"" : "")}, condition {ac.Condition:0} percent, at {ac.Location}"));
         else lines.Add($"Aircraft number {b.AircraftId}");
         lines.Add($"Passengers {b.Passengers}" + (b.PaxBusiness + b.PaxFirst > 0
             ? $" (economy {b.PaxEconomy}, business {b.PaxBusiness}, first {b.PaxFirst})" : ""));
-        lines.Add($"Cargo {b.CargoKg:0} kg");
+        lines.Add(FormattableString.Invariant($"Cargo {b.CargoKg:0} kg"));
         if (b.AircraftId > 0)
         {
             var onBoard = await _svc.Api.GetAircraftPackagesAsync(b.AircraftId);
@@ -503,7 +509,7 @@ public sealed partial class FsAirlinesForm : Form
             {
                 var forHere = onBoard.Data.Where(p => p.Arrival == b.Arr).ToList();
                 lines.Add(onBoard.Data.Count == 0 ? "Packages on board: none"
-                    : $"Packages on board: {onBoard.Data.Count} ({onBoard.Data.Sum(p => p.SizeKg):N0} kg), {forHere.Count} for {b.Arr} paying {forHere.Sum(p => p.Payment):N0} v$");
+                    : FormattableString.Invariant($"Packages on board: {onBoard.Data.Count} ({onBoard.Data.Sum(p => p.SizeKg):N0} kg), {forHere.Count} for {b.Arr} paying {forHere.Sum(p => p.Payment):N0} v$"));
             }
         }
         if (_svc.Pilot is { } p) lines.Add($"You are at {p.Location}" + (p.Location != b.Dep ? $"; the flight departs {b.Dep}" : ""));
@@ -543,7 +549,7 @@ public sealed partial class FsAirlinesForm : Form
                       + (b.InProgressState != null ? $" In progress: {b.InProgressState}." : "");
         if (b.Route is { } rt) text += $" Departs {Hhmm(rt.DepTime)}, block time {Duration(rt.DurationMinutes)}.";
         if (b.Aircraft is { } ac) text += $" {_svc.TypeName(ac)} {ac.Registration}.";
-        text += $" {b.Passengers} passengers, {b.CargoKg:0} kilograms of cargo.";
+        text += FormattableString.Invariant($" {b.Passengers} passengers, {b.CargoKg:0} kilograms of cargo.");
         SayResult(text);
     }
 
@@ -589,8 +595,8 @@ public sealed partial class FsAirlinesForm : Form
         if (!login.Ok) { SayResult(login.Explain()); return; }
         // packages this pilot loaded onto the booked aircraft: offer to unload them first (they stay on it otherwise)
         if (await OfferUnloadAsync(b, beforeCancel: true) == false) return;
-        var r = await _svc.Api.CancelFlightAsync(login.Data!);
-        SayResult(r.Ok ? $"Booking cancelled.{(r.Data > 0 ? $" Fine {r.Data:N0} v$." : "")}" : r.Explain());
+        var r = await _svc.PilotCallAsync(p => _svc.Api.CancelFlightAsync(p));
+        SayResult(r.Ok ? FormattableString.Invariant($"Booking cancelled.{(r.Data > 0 ? FormattableString.Invariant($" Fine {r.Data:N0} v$.") : "")}") : r.Explain());
         await RefreshFlightAsync();
     }
 
@@ -710,7 +716,7 @@ public sealed partial class FsAirlinesForm : Form
             var login = await _svc.EnsureLoginAsync();
             if (login.Ok)
             {
-                var r = await _svc.Api.GetBookableRoutesAsync(login.Data!);
+                var r = await _svc.PilotCallAsync(p => _svc.Api.GetBookableRoutesAsync(p));
                 if (r.Ok) _bookable = r.Data;
                 else if (r.Status != "NOT FOUND") _bookStatus.Text = r.Explain() + ".";
                 if (r.Status == "NOT FOUND") _bookable = new List<FsaRoute>();
@@ -797,9 +803,7 @@ public sealed partial class FsAirlinesForm : Form
     private async Task BookSelectedAsync()
     {
         if (SelectedRoute() is not { } route) { SayResult("Choose a route first."); return; }
-        var login = await _svc.EnsureLoginAsync();
-        if (!login.Ok) { SayResult(login.Explain()); return; }
-        var acs = await _svc.Api.GetBookableAircraftAsync(login.Data!, route.Id);
+        var acs = await _svc.PilotCallAsync(p => _svc.Api.GetBookableAircraftAsync(p, route.Id));
         if (!acs.Ok || acs.Data is not { Count: > 0 } aircraft)
         {
             SayResult(acs.Ok || acs.Status == "NOT FOUND" ? $"No aircraft is available for {route.Number}." : acs.Explain());
@@ -809,11 +813,11 @@ public sealed partial class FsAirlinesForm : Form
         if (_svc.HasLogin) await _svc.TypesAsync();
         aircraft = aircraft.Select(x => fleetById.TryGetValue(x.Id, out var full) && x.TypeId == 0 ? x with { TypeId = full.TypeId, Icao = x.Icao.Length > 0 ? x.Icao : full.Icao } : x).ToList();
         using var pick = new FsaPickDialog($"Aircraft for {route.Number}", "Aircraft",
-            aircraft.Select(a => $"{_svc.TypeName(a)}, {a.Registration}{(a.Name.Length > 0 ? $" \"{a.Name}\"" : "")}, condition {a.Condition:0} percent, fuel {a.FuelKg:0} kg").ToList(),
+            aircraft.Select(a => FormattableString.Invariant($"{_svc.TypeName(a)}, {a.Registration}{(a.Name.Length > 0 ? $" \"{a.Name}\"" : "")}, condition {a.Condition:0} percent, fuel {a.FuelKg:0} kg")).ToList(),
             "&Book");
         if (pick.ShowDialog(this) != DialogResult.OK || pick.ChosenIndex < 0) return;
         var ac = aircraft[pick.ChosenIndex];
-        var r = await _svc.Api.BookFlightAsync(login.Data!, route.Id, ac.Id);
+        var r = await _svc.PilotCallAsync(p => _svc.Api.BookFlightAsync(p, route.Id, ac.Id));
         if (r.Ok)
         {
             SayResult($"Booked {route.Number}, {route.Dep} to {route.Arr}, with {ac.Registration}." + (string.IsNullOrWhiteSpace(r.Data) ? "" : " " + r.Data));
@@ -882,10 +886,10 @@ public sealed partial class FsAirlinesForm : Form
         var p = login.Data!;
         if (p.Location == icao) { SayResult($"You are already at {icao}."); return; }
         var cost = await _svc.Api.GetTransferCostAsync(p.Location, icao);
-        string costText = cost.Ok ? $"{cost.Data:N0} v$" : "an unknown amount";
+        string costText = cost.Ok ? FormattableString.Invariant($"{cost.Data:N0} v$") : "an unknown amount";
         if (MessageBox.Show(this, $"Move from {p.Location} to {icao}? It costs {costText}.", "FS Airlines",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
-        var r = await _svc.Api.TransferPilotAsync(p, icao);
+        var r = await _svc.PilotCallAsync(pilot => _svc.Api.TransferPilotAsync(pilot, icao));
         if (r.Ok)
         {
             SayResult($"Moved to {icao}.");
@@ -1015,7 +1019,7 @@ public sealed partial class FsAirlinesForm : Form
             .ToList();
         var fleetNames = _fleets.ToDictionary(f => f.Id, f => f.Name);
         _fleetList.SetLines(_shownAircraft.Select(a =>
-            $"{a.Registration}, {_svc.TypeName(a)}{(a.Name.Length > 0 ? $" \"{a.Name}\"" : "")}, at {a.Location}, condition {a.Condition:0} percent" +
+            FormattableString.Invariant($"{a.Registration}, {_svc.TypeName(a)}{(a.Name.Length > 0 ? $" \"{a.Name}\"" : "")}, at {a.Location}, condition {a.Condition:0} percent") +
             (fleetNames.TryGetValue(a.FleetId, out var fn) ? $", {fn}" : "")).ToList());
         _fleetList.AccessibleName = $"Aircraft, {_shownAircraft.Count} found";
     }
@@ -1084,7 +1088,7 @@ public sealed partial class FsAirlinesForm : Form
         _reportList.SetLines(_reports.Select(x =>
             $"{(x.When is DateTime t ? t.ToLocalTime().ToString("d MMM", CultureInfo.InvariantCulture) + ", " : "")}{x.Number}, {x.Dep} to {x.Arr}" +
             (x.PlannedArr.Length > 0 && x.PlannedArr != x.Arr ? $" (planned {x.PlannedArr})" : "") +
-            $", rating {x.Rating:0.#} percent, {AircraftTypes.Name(x.AircraftType)}").ToList());
+            FormattableString.Invariant($", rating {x.Rating:0.#} percent, {AircraftTypes.Name(x.AircraftType)}")).ToList());
         _reportList.AccessibleName = $"Recent flights, {_reports.Count}";
         _reportStatus.Text = $"{_reports.Count} recent flights.";
     }
@@ -1098,15 +1102,15 @@ public sealed partial class FsAirlinesForm : Form
         var lines = new List<string>
         {
             $"{d.Number}, {d.Dep} to {d.Arr}" + (d.PlannedArr.Length > 0 && d.PlannedArr != d.Arr ? $", planned {d.PlannedArr}" : ""),
-            $"Rating {d.Rating:0.#} percent",
+            FormattableString.Invariant($"Rating {d.Rating:0.#} percent"),
         };
         lines.AddRange(d.RatingReasons.Count == 0 ? new[] { "No penalties" } : d.RatingReasons.Select(x => "Penalty or event: " + x));
         if (d.LandingVs is int vs) lines.Add($"Touchdown {Math.Abs(vs)} feet per minute");
-        lines.Add($"Flight time {d.Hours:0.0} hours, distance {d.Distance:0} nautical miles");
-        lines.Add($"Passengers {d.Passengers}, cargo {d.CargoKg:0} kg");
-        lines.Add($"Fuel used {d.FuelUsed:0} kg");
-        lines.Add($"Salary {d.Salary:N0} v$, profit {d.Profit:N0} v$");
-        if (d.SimRate > 0) lines.Add($"Sim rate {d.SimRate:0.##}");
+        lines.Add(FormattableString.Invariant($"Flight time {d.Hours:0.0} hours, distance {d.Distance:0} nautical miles"));
+        lines.Add(FormattableString.Invariant($"Passengers {d.Passengers}, cargo {d.CargoKg:0} kg"));
+        lines.Add(FormattableString.Invariant($"Fuel used {d.FuelUsed:0} kg"));
+        lines.Add(FormattableString.Invariant($"Salary {d.Salary:N0} v$, profit {d.Profit:N0} v$"));
+        if (d.SimRate > 0) lines.Add(FormattableString.Invariant($"Sim rate {d.SimRate:0.##}"));
         if (d.Cheat) lines.Add("Flagged for review by FS Airlines");
         if (d.Comment.Length > 0) lines.Add("Comment: " + d.Comment);
         foreach (var (label, value) in d.Extra.Take(25)) lines.Add($"{label}: {value}");
@@ -1118,10 +1122,10 @@ public sealed partial class FsAirlinesForm : Form
 
     // ---------------- formatting ----------------
 
-    internal static string Hhmm(int t) => t < 0 ? "--:--" : $"{t / 100:00}:{t % 100:00}";
+    internal static string Hhmm(int t) => t < 0 ? "--:--" : FormattableString.Invariant($"{t / 100:00}:{t % 100:00}");
 
     internal static string Duration(int minutes) => minutes <= 0 ? "unknown length"
-        : minutes < 60 ? $"{minutes} minutes" : $"{minutes / 60} h {minutes % 60:00}";
+        : minutes < 60 ? $"{minutes} minutes" : FormattableString.Invariant($"{minutes / 60} h {minutes % 60:00}");
 
     internal static string DaysText(string days)
     {

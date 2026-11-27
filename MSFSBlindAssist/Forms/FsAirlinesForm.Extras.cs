@@ -66,7 +66,7 @@ public sealed partial class FsAirlinesForm
         if (!r.Ok || r.Data == null) { _pkgStatus.Text = r.Explain() + "."; return; }
         _pkgDestinations = r.Data;
         ApplyPackageFilter();
-        _pkgStatus.Text = $"{r.Data.Sum(d => d.Count):N0} packages waiting at {here}, for {r.Data.Count:N0} destinations.";
+        _pkgStatus.Text = FormattableString.Invariant($"{r.Data.Sum(d => d.Count):N0} packages waiting at {here}, for {r.Data.Count:N0} destinations.");
     }
 
     private void ApplyPackageFilter()
@@ -82,8 +82,8 @@ public sealed partial class FsAirlinesForm
         };
         _shownDestinations = q.ToList();
         _pkgDestList.SetLines(_shownDestinations.Select(d =>
-            $"{d.Icao} {d.City}, {d.DistanceNm:N0} nautical miles, bearing {d.Bearing:000}: {d.Count} packages, {d.TotalKg:N0} kg" +
-            (d.BySize.Count > 1 ? " (" + string.Join(", ", d.BySize.OrderBy(s => s.Key).Select(s => $"{s.Value} of {s.Key:N0} kg")) + ")" : "")).ToList());
+            FormattableString.Invariant($"{d.Icao} {d.City}, {d.DistanceNm:N0} nautical miles, bearing {d.Bearing:000}: {d.Count} packages, {d.TotalKg:N0} kg") +
+            (d.BySize.Count > 1 ? " (" + string.Join(", ", d.BySize.OrderBy(s => s.Key).Select(s => FormattableString.Invariant($"{s.Value} of {s.Key:N0} kg"))) + ")" : "")).ToList());
         _pkgDestList.AccessibleName = $"Destinations, {_shownDestinations.Count} found";
     }
 
@@ -94,9 +94,9 @@ public sealed partial class FsAirlinesForm
         var (page, error) = await _svc.PackagesAsync(d.Icao, 100000);
         if (page == null) { _pkgStatus.Text = (error ?? "The packages could not be read") + "."; return; }
         var list = page.Packages.Where(p => p.Destination.EndsWith(d.Icao, StringComparison.OrdinalIgnoreCase)).ToList();
-        _pkgList.SetLines(list.Select(p => $"{p.SizeKg:N0} kg, {(p.Priority ? "priority, " : "")}pays {p.Payment:N0} v$, since {p.Date}").ToList());
+        _pkgList.SetLines(list.Select(p => FormattableString.Invariant($"{p.SizeKg:N0} kg, {(p.Priority ? "priority, " : "")}pays {p.Payment:N0} v$, since {p.Date}")).ToList());
         _pkgList.AccessibleName = $"Packages to {d.Icao}, {list.Count}";
-        _pkgStatus.Text = $"{list.Count} packages to {d.Icao}: {list.Sum(p => p.SizeKg):N0} kg, paying {list.Sum(p => p.Payment):N0} v$, {list.Count(p => p.Priority)} priority.";
+        _pkgStatus.Text = FormattableString.Invariant($"{list.Count} packages to {d.Icao}: {list.Sum(p => p.SizeKg):N0} kg, paying {list.Sum(p => p.Payment):N0} v$, {list.Count(p => p.Priority)} priority.");
         _pkgList.Focus();
         if (_pkgList.Items.Count > 0) _pkgList.SelectedIndex = 0;
     }
@@ -117,15 +117,15 @@ public sealed partial class FsAirlinesForm
         {
             if (aircraftId != null) { SayResult("The booked aircraft is not at your airport, so it cannot take packages here."); return; }
             using var pick = new FsaPickDialog($"Load packages to {destIcao}", "Aircraft",
-                page.Aircraft.Select(a => $"{a.Label}, free payload {a.AvailableKg:N0} kg, packages up to {a.MaxPackageKg:N0} kg").ToList(), "&Choose");
+                page.Aircraft.Select(a => FormattableString.Invariant($"{a.Label}, free payload {a.AvailableKg:N0} kg, packages up to {a.MaxPackageKg:N0} kg")).ToList(), "&Choose");
             if (pick.ShowDialog(this) != DialogResult.OK || pick.ChosenIndex < 0) return;
             ac = page.Aircraft[pick.ChosenIndex];
         }
         var candidates = page.Packages.Where(p => p.Destination.EndsWith(destIcao, StringComparison.OrdinalIgnoreCase));
         var chosen = FsaPackagePicker.Pick(candidates, ac.AvailableKg, ac.MaxPackageKg);
-        if (chosen.Count == 0) { SayResult($"No packages to {destIcao} fit {ac.Label}: free payload {ac.AvailableKg:N0} kg, packages up to {ac.MaxPackageKg:N0} kg."); return; }
-        string summary = $"Load {chosen.Count} packages to {destIcao} onto {ac.Label}: {chosen.Sum(p => p.SizeKg):N0} kg of its {ac.AvailableKg:N0} kg free, " +
-                         $"paying {chosen.Sum(p => p.Payment):N0} v$, {chosen.Count(p => p.Priority)} of them priority?";
+        if (chosen.Count == 0) { SayResult(FormattableString.Invariant($"No packages to {destIcao} fit {ac.Label}: free payload {ac.AvailableKg:N0} kg, packages up to {ac.MaxPackageKg:N0} kg.")); return; }
+        string summary = FormattableString.Invariant($"Load {chosen.Count} packages to {destIcao} onto {ac.Label}: {chosen.Sum(p => p.SizeKg):N0} kg of its {ac.AvailableKg:N0} kg free, ") +
+                         FormattableString.Invariant($"paying {chosen.Sum(p => p.Payment):N0} v$, {chosen.Count(p => p.Priority)} of them priority?");
         if (MessageBox.Show(this, summary, "FS Airlines packages", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
         var (ok, message) = await _svc.LoadPackagesAsync(ac, chosen);
         _pkgStatus.Text = message;
@@ -146,8 +146,8 @@ public sealed partial class FsAirlinesForm
             return true;
         }
         double release = mine.Sum(m => m.ReleaseValue);
-        string text = $"You loaded {mine.Count} packages onto {b.Aircraft?.Registration} ({mine.Sum(m => m.Package.SizeKg):N0} kg). " +
-                      $"Unload them{(beforeCancel ? " before cancelling" : "")}? Releasing them costs {release:N0} v$.";
+        string text = FormattableString.Invariant($"You loaded {mine.Count} packages onto {b.Aircraft?.Registration} ({mine.Sum(m => m.Package.SizeKg):N0} kg). ") +
+                      FormattableString.Invariant($"Unload them{(beforeCancel ? " before cancelling" : "")}? Releasing them costs {release:N0} v$.");
         var answer = MessageBox.Show(this, text, "FS Airlines packages",
             beforeCancel ? MessageBoxButtons.YesNoCancel : MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
         if (answer == DialogResult.Cancel) return false;
@@ -235,9 +235,10 @@ public sealed partial class FsAirlinesForm
         try
         {
             var list = await Task.Run(() => _svc.NearbyAirports());
+            bool changed = !list.Select(n => n.line).SequenceEqual(_nearby.Select(n => n.line));
             _nearby = list;
             _nearbyAt = DateTime.UtcNow;
-            _controlsKey = "";   // rebuild the controls so the list appears
+            if (changed) _controlsKey = "";   // rebuild the controls only when the list really changed (focus is kept otherwise)
         }
         finally { _nearbyLoading = false; }
     }
@@ -245,7 +246,7 @@ public sealed partial class FsAirlinesForm
     private void AddDivertHelper(FsaPage page)
     {
         var nearby = _nearby;
-        if (nearby.Count == 0) _ = RefreshNearbyAsync();
+        _ = RefreshNearbyAsync();   // self-limited to every 30 s: the list follows the aircraft
         var edit = page.Controls.FirstOrDefault(c => c.Control.Kind == FsaControlKind.Edit && c.InContent && c.Control.Id != 116);
         _clientControls.Controls.Add(new Label { Text = "Nearby airports to divert to:", AutoSize = true, Margin = new Padding(3, 8, 3, 2) });
         var combo = Combo("Nearby airports to divert to", 600);

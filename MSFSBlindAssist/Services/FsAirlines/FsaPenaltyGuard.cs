@@ -97,7 +97,7 @@ public sealed class FsaPenaltyGuard
         if (_taxiStage == 0 && secs >= 15)
         {
             _taxiStage = 1;
-            said.Add($"Taxi speed {s.GroundSpeedKts:0} knots. FS Airlines penalises more than a minute above 25.");
+            said.Add(FormattableString.Invariant($"Taxi speed {s.GroundSpeedKts:0} knots. FS Airlines penalises more than a minute above 25."));
         }
         else if (_taxiStage == 1 && secs >= 45)
         {
@@ -119,7 +119,7 @@ public sealed class FsaPenaltyGuard
         if ((s.Utc - _overspeedSince.Value).TotalSeconds < 3) return;
         if ((s.Utc - _overspeedLastWarned).TotalSeconds < 30) return;
         _overspeedLastWarned = s.Utc;
-        said.Add($"Speed {s.IasKts:0}. FS Airlines limit is {limit:0} knots below 10,000 feet.");
+        said.Add(FormattableString.Invariant($"Speed {s.IasKts:0}. FS Airlines limit is {limit:0} knots below 10,000 feet."));
     }
 
     private void LowAltitude(FsaSample s, List<string> said)
@@ -130,7 +130,7 @@ public sealed class FsaPenaltyGuard
         if (far && s.AglFt < LowAltitudeAglFt && !_lowWarned)
         {
             _lowWarned = true;
-            said.Add($"Low altitude, {s.AglFt:0} feet above ground. FS Airlines penalises below 500 feet away from the airports.");
+            said.Add(FormattableString.Invariant($"Low altitude, {s.AglFt:0} feet above ground. FS Airlines penalises below 500 feet away from the airports."));
         }
         else if (s.AglFt > 700 || !far) _lowWarned = false;
     }
@@ -157,19 +157,24 @@ public sealed class FsaPenaltyGuard
         {
             if (_simRateWarned) return;
             _simRateWarned = true;
-            said.Add($"Sim rate {s.SimRate:0.##} times. This FS Airlines route allows {max:0.##} times; going over too often aborts the flight.");
+            said.Add(FormattableString.Invariant($"Sim rate {s.SimRate:0.##} times. This FS Airlines route allows {max:0.##} times; going over too often aborts the flight."));
         }
         else _simRateWarned = false;
     }
 
+    /// <summary>The client loaded fuel itself ("Set fuel tanks to"): start the refuel watch afresh.</summary>
+    public void ResetFuelBaseline() => _minFuelKg = null;
+
     private void Fuel(FsaSample s, List<string> said)
     {
-        if (s.FuelKg <= 0) return;
+        // refuelling is the client's IN-FLIGHT penalty: fuel loaded at the stand after Fly! (Fuel Up!, GSX) is not one,
+        // so the watch only runs airborne, from the first airborne sample
+        if (s.FuelKg <= 0 || s.OnGround) { if (s.OnGround) _minFuelKg = null; return; }
         _minFuelKg = _minFuelKg is double m ? Math.Min(m, s.FuelKg) : s.FuelKg;
         if (!_fuelWarned && s.FuelKg - _minFuelKg.Value > 100)
         {
             _fuelWarned = true;
-            said.Add($"Fuel went up by {s.FuelKg - _minFuelKg.Value:0} kilograms during the FS Airlines flight. The client treats that as refuelling in flight.");
+            said.Add(FormattableString.Invariant($"Fuel went up by {s.FuelKg - _minFuelKg.Value:0} kilograms during the FS Airlines flight. The client treats that as refuelling in flight."));
         }
     }
 

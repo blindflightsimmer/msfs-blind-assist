@@ -148,6 +148,26 @@ public class FsAirlinesPenaltyGuardTests
     }
 
     [Fact]
+    public void Fuel_loaded_at_the_stand_after_Fly_is_not_a_refuel()
+    {
+        var g = new FsaPenaltyGuard();
+        g.StartFlight();
+        Assert.Empty(g.Process(Ground(1, 0, fuel: 2000)));
+        Assert.Empty(g.Process(Ground(2, 0, fuel: 9000)));                 // Fuel Up! or GSX at the gate
+        Assert.Empty(g.Process(Air(3, 160, 2000, fuel: 8990)));            // airborne: the watch starts here
+        Assert.Single(g.Process(Air(4, 160, 2000, fuel: 9500)));           // a real in-flight rise
+    }
+
+    [Theory]
+    [InlineData("INVALID TOKEN", true)]
+    [InlineData("NO TOKEN", true)]
+    [InlineData("LOGIN", true)]
+    [InlineData("FLIGHT BOOKED", false)]
+    [InlineData("NOT FOUND", false)]
+    public void Token_refusals_are_recognised(string status, bool refused) =>
+        Assert.Equal(refused, FsAirlinesService.IsTokenRefused(status));
+
+    [Fact]
     public void Fuel_going_up_in_flight()
     {
         var g = new FsaPenaltyGuard();

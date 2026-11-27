@@ -195,8 +195,13 @@ public sealed class FsAirlinesService : IDisposable
 
     /// <summary>A message box the client opened is spoken once (its title, text and buttons); the Client tab
     /// shows it and answers it. Until answered the client does nothing else.</summary>
+    private IntPtr _answeredDialog;
+
     private void WatchDialog(FsaClientWindow.FsaDialog? dlg)
     {
+        // a question the pilot has just answered can still be in a snapshot taken before the click landed
+        if (dlg != null && dlg.Handle == _answeredDialog) return;
+        if (dlg == null) _answeredDialog = IntPtr.Zero;
         if (dlg?.Handle == _dialog?.Handle) { _dialog = dlg; return; }
         _dialog = dlg;
         if (dlg != null)
@@ -214,6 +219,7 @@ public sealed class FsAirlinesService : IDisposable
         var d = _dialog;
         if (d == null || buttonIndex < 0 || buttonIndex >= d.Buttons.Count) return false;
         bool ok = FsaClientWindow.PressDialogButton(d.Buttons[buttonIndex].handle);
+        _answeredDialog = d.Handle;
         _dialog = null;
         StateChanged?.Invoke(this, EventArgs.Empty);
         return ok;
@@ -228,6 +234,9 @@ public sealed class FsAirlinesService : IDisposable
         bool speak = S.FsAirlinesSpeakEvents;
         switch (e.Kind)
         {
+            case FsaLogEventKind.FuelSet:
+                Guard.ResetFuelBaseline();   // the client loaded fuel itself (Fuel Up!): not a refuel
+                break;
             case FsaLogEventKind.FlightStarted:
                 Guard.StartFlight();
                 _penaltiesSpoken.Clear();
@@ -383,16 +392,16 @@ public sealed class FsAirlinesService : IDisposable
         string? Value(string label) => label switch
         {
             "Parking Brakes" => f.ParkingBrake > 0.5 ? "set" : "released",
-            "Fuel" => $"{f.FuelLbs * 0.45359237:0} kg",
-            "Current weight" => $"{f.TotalWeightLbs * 0.45359237:0} kg",
-            "Speed (IAS)" => $"{f.IasKts:0} knots",
-            "Speed (GS)" => $"{f.GroundSpeedKts:0} knots",
-            "Altitude (above ground)" => $"{f.AglFt:0} ft",
-            "Altitude (std)" => $"{f.PressureAltitudeFt:0} ft",
+            "Fuel" => FormattableString.Invariant($"{f.FuelLbs * 0.45359237:0} kg"),
+            "Current weight" => FormattableString.Invariant($"{f.TotalWeightLbs * 0.45359237:0} kg"),
+            "Speed (IAS)" => FormattableString.Invariant($"{f.IasKts:0} knots"),
+            "Speed (GS)" => FormattableString.Invariant($"{f.GroundSpeedKts:0} knots"),
+            "Altitude (above ground)" => FormattableString.Invariant($"{f.AglFt:0} ft"),
+            "Altitude (std)" => FormattableString.Invariant($"{f.PressureAltitudeFt:0} ft"),
             "Sim Rate" => f.SimRate.ToString("0.##", CultureInfo.InvariantCulture),
             "Landing Gear" => f.GearHandle > 0.5 ? "Down" : "Up",
-            "Distance" when destApt != null => $"{FsaPenaltyGuard.DistanceNm(f.Latitude, f.Longitude, destApt.Latitude, destApt.Longitude):0.0} nautical miles",
-            "Bearing" when destApt != null => $"{BearingTrue(f.Latitude, f.Longitude, destApt.Latitude, destApt.Longitude):000} degrees true",
+            "Distance" when destApt != null => FormattableString.Invariant($"{FsaPenaltyGuard.DistanceNm(f.Latitude, f.Longitude, destApt.Latitude, destApt.Longitude):0.0} nautical miles"),
+            "Bearing" when destApt != null => FormattableString.Invariant($"{BearingTrue(f.Latitude, f.Longitude, destApt.Latitude, destApt.Longitude):000} degrees true"),
             _ => null,
         };
         var lines = page.Lines.Select(l =>
@@ -449,7 +458,32 @@ public sealed class FsAirlinesService : IDisposable
         return r;
     }
 
-    public void SignOut() { Pilot = null; Booked = null; Web.SignOut(); }
+    /// <summary>Signs out and forgets everything tied to the airline (a changed airline ID or key must not keep the
+    /// previous airline's routes, fleet or type weights).</summary>
+    public void SignOut()
+    {
+        Pilot = null; Booked = null; Web.SignOut();
+        _routes = null; _aircraft = null; _fleets = null; _mtowByType.Clear();
+    }
+
+    /// <summary>The server's words for a refused or expired pilot token.</summary>
+    internal static bool IsTokenRefused(string status) =>
+        status.Contains("TOKEN", StringComparison.OrdinalIgnoreCase) || status.Contains("LOGIN", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// A pilot call (book, cancel, transfer, bookable routes or aircraft) with a fresh sign-in and ONE retry when the
+    /// server refuses the token: the token is kept for the session, and it expires.
+    /// </summary>
+    public async Task<FsaResult<T>> PilotCallAsync<T>(Func<FsaPilot, Task<FsaResult<T>>> call)
+    {
+        var login = await EnsureLoginAsync();
+        if (!login.Ok) return new(login.Status, default, login.Explain());
+        var r = await call(login.Data!);
+        if (r.Ok || !IsTokenRefused(r.Status)) return r;
+        login = await EnsureLoginAsync(force: true);
+        if (!login.Ok) return new(login.Status, default, login.Explain());
+        return await call(login.Data!);
+    }
 
     /// <summary>The booked or in-progress flight's briefing from the website (what the API lacks: estimated fuel,
     /// passengers by class, weights, destination frequencies and runways, FS Airlines' own SimBrief link).</summary>
@@ -492,13 +526,14 @@ public sealed class FsAirlinesService : IDisposable
         var login = await EnsureLoginAsync();
         if (!login.Ok) return new(login.Status, null, login.Explain());
         var r = await Api.GetBookedFlightsAsync();
-        if (!r.Ok || r.Data == null) return new(r.Status, null, r.Explain());
-        var mine = r.Data.FirstOrDefault(b => b.userId == Pilot!.PilotId);
+        // "NOT FOUND" is how the API answers an EMPTY list (no bookings in the airline): carry on to the active flights
+        if (!r.Ok && r.Status != "NOT FOUND") return new(r.Status, null, r.Explain());
+        var mine = (r.Data ?? new()).FirstOrDefault(b => b.userId == Pilot!.PilotId);
         string? inProgress = null;
         if (mine.number == null)
         {
             // pressing Fly! moves the booking to the active flights (measured 2026-11-27)
-            var active = await Api.GetActiveFlightsAsync();
+            var active = await Api.GetActiveFlightsAsync();   // "NOT FOUND" (none) leaves Data null
             var a = active.Data?.FirstOrDefault(x => x.userId == Pilot!.PilotId) ?? default;
             if (a.number != null)
             {
@@ -635,7 +670,7 @@ public sealed class FsAirlinesService : IDisposable
         {
             int loaded = onBoard.Data.Count(p => packages.Any(x => x.Id == p.Id));
             return (loaded > 0, loaded == packages.Count
-                ? $"Loaded {loaded} packages, {packages.Sum(p => p.SizeKg):N0} kg."
+                ? FormattableString.Invariant($"Loaded {loaded} packages, {packages.Sum(p => p.SizeKg):N0} kg.")
                 : $"Loaded {loaded} of {packages.Count} packages. FS Airlines said: {r.message}");
         }
         return r;
@@ -729,23 +764,23 @@ public sealed class FsAirlinesService : IDisposable
             $"{Str("name")} {Str("surname")}, {rank}" + (Str("va_user") is { Length: > 0 } id ? $", pilot {id}" : ""),
             $"FS Airlines rating: {Str("fsa_rating")}",
             $"Location: {AirportName(_airports(), Str("location"))}",
-            $"Budget: {Dbl("budget"):N0} v$",
-            $"Flights: {flights:N0}",
-            $"Flight time: {Math.Floor(hours):N0} hours {Math.Round((hours - Math.Floor(hours)) * 60):00} minutes",
+            FormattableString.Invariant($"Budget: {Dbl("budget"):N0} v$"),
+            FormattableString.Invariant($"Flights: {flights:N0}"),
+            FormattableString.Invariant($"Flight time: {Math.Floor(hours):N0} hours {Math.Round((hours - Math.Floor(hours)) * 60):00} minutes"),
         };
         // the profile's "rating" is the SUM of the flight ratings (86,950 over 873 flights = 99.6, matching the reports)
-        if (flights > 0) lines.Add($"Average flight rating: {Dbl("rating") / flights:0.0} percent");
-        lines.Add($"Distance flown: {Dbl("distance"):N0} nautical miles");
-        lines.Add($"Passengers carried: {Dbl("pax"):N0}");
-        lines.Add($"Cargo carried: {Dbl("cargo_kg") / 1000:N0} tonnes");
-        lines.Add($"Packages delivered: {Dbl("packages_kg") / 1000:N0} tonnes");
+        if (flights > 0) lines.Add(FormattableString.Invariant($"Average flight rating: {Dbl("rating") / flights:0.0} percent"));
+        lines.Add(FormattableString.Invariant($"Distance flown: {Dbl("distance"):N0} nautical miles"));
+        lines.Add(FormattableString.Invariant($"Passengers carried: {Dbl("pax"):N0}"));
+        lines.Add(FormattableString.Invariant($"Cargo carried: {Dbl("cargo_kg") / 1000:N0} tonnes"));
+        lines.Add(FormattableString.Invariant($"Packages delivered: {Dbl("packages_kg") / 1000:N0} tonnes"));
         if (Dbl("lastactive") > 100000)
             lines.Add($"Last active: {DateTimeOffset.FromUnixTimeSeconds((long)Dbl("lastactive")).LocalDateTime:d MMM yyyy, HH:mm}");
         var recent = await Api.GetFlightReportsAsync(Pilot.PilotId, 10);
         if (recent.Ok && recent.Data is { Count: > 0 } r)
         {
-            lines.Add($"Last {r.Count} flights: average rating {r.Average(x => x.Rating):0.0} percent, {r.Sum(x => x.Hours):0.0} hours");
-            lines.Add($"Last flight: {r[0].Number}, {r[0].Dep} to {r[0].Arr}, rating {r[0].Rating:0.#} percent");
+            lines.Add(FormattableString.Invariant($"Last {r.Count} flights: average rating {r.Average(x => x.Rating):0.0} percent, {r.Sum(x => x.Hours):0.0} hours"));
+            lines.Add(FormattableString.Invariant($"Last flight: {r[0].Number}, {r[0].Dep} to {r[0].Arr}, rating {r[0].Rating:0.#} percent"));
         }
         return (lines, null);
     }
@@ -766,7 +801,7 @@ public sealed class FsAirlinesService : IDisposable
             if (dist > radiusNm) continue;
             var rwys = db.GetRunways(icao);
             double longest = rwys.Count > 0 ? rwys.Max(r => r.Length) : 0;
-            result.Add((icao, dist, $"{icao} {apt.Name}, {dist:N0} nautical miles" + (longest > 0 ? $", longest runway {longest:N0} feet" : "")));
+            result.Add((icao, dist, FormattableString.Invariant($"{icao} {apt.Name}, {dist:N0} nautical miles") + (longest > 0 ? FormattableString.Invariant($", longest runway {longest:N0} feet") : "")));
         }
         return result.OrderBy(r => r.dist).Take(max).Select(r => (r.icao, r.line)).ToList();
     }

@@ -244,7 +244,7 @@ public partial class MainForm
     /// <paramref name="note"/> says why that runway was chosen).
     /// </summary>
     internal void ApplyDestinationRunway(MSFSBlindAssist.Database.Models.Runway runway, MSFSBlindAssist.Database.Models.Airport airport,
-        bool manualLandingAssist, string? note)
+        bool manualLandingAssist, string? note, bool queued = false)
     {
         if (airportDataProvider == null) return;
         simConnectManager.SetDestinationRunway(runway, airport);
@@ -262,10 +262,11 @@ public partial class MainForm
         _rolloutCueLatest = MSFSBlindAssist.Navigation.RolloutCueSource.Destination;
         RefreshRolloutCueArming(force: true);
         string why = note != null ? $" ({note})" : "";
+        Action<string> say = queued ? announcer.AnnounceWithQueue : announcer.AnnounceImmediate;
         if (manualLandingAssist)
-            announcer.AnnounceImmediate($"Destination runway set: {airport.ICAO} Runway {runway.RunwayID}{why}. Manual landing assist armed.");
+            say($"Destination runway set: {airport.ICAO} Runway {runway.RunwayID}{why}. Manual landing assist armed.");
         else
-            announcer.AnnounceImmediate($"Destination runway set: {airport.ICAO} Runway {runway.RunwayID}{why}");
+            say($"Destination runway set: {airport.ICAO} Runway {runway.RunwayID}{why}");
     }
 
     private void ShowMETARReportDialog()
