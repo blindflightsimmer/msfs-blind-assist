@@ -476,7 +476,7 @@ The buttons are:
 
 The **Book** tab lists the airline's flights you can book from where you are. Filter them by departure, destination, country, flight length and the days they operate. Press Book, or Enter on a flight, choose from the aircraft actually available, and the flight is booked. **Move me to the departure airport** moves you there, after telling you the cost.
 
-At the bottom, **Book a charter** books a flight of your own: choose an aircraft at your airport, type the destination's ICAO code (BA says the airport's name as you type), and if you want, limit the passengers or cargo. BA reads you a summary and books only when you say Yes.
+At the bottom, **Book a charter** books a flight of your own. The Aircraft list fills in by itself when you open the tab, with the airline's aircraft at your airport. If one of them is the same type as the aircraft you have loaded in the simulator, it is already selected; otherwise nothing is selected and you choose one. **Refresh charter aircraft list** reads the list again and keeps your choice. Type the destination's ICAO code (BA says the airport's name as you type), and if you want, limit the passengers or cargo. BA reads you a summary, including the aircraft's registration and type, and books only when you say Yes.
 
 ### Packages {#fsa-packages}
 

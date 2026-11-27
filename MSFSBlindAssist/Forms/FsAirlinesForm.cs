@@ -75,7 +75,10 @@ public sealed partial class FsAirlinesForm : Form
         {
             case 0: await PollClientAsync(force: true); break;
             case 1: if (_flightList.Items.Count == 0) await RefreshFlightAsync(); break;
-            case 2: if (_routes == null) await LoadRoutesAsync(); break;
+            case 2:
+                if (_routes == null) await LoadRoutesAsync();
+                if (_charterList.Count == 0 && !IsDisposed) await LoadCharterAircraftAsync();
+                break;
             case 3: if (_pkgDestinations == null) await LoadPackageDestinationsAsync(); break;
             case 4: if (_fleet == null) await LoadFleetAsync(); break;
             case 5: if (_reports == null) await LoadReportsAsync(); break;
@@ -626,6 +629,7 @@ public sealed partial class FsAirlinesForm : Form
     private readonly CheckBox _limitCargo = new() { Text = "Limit cargo to (kg)", AutoSize = true, FlatStyle = FlatStyle.System };
     private readonly NumericUpDown _limitCargoValue = new() { Minimum = 0, Maximum = 200000, Increment = 500, Width = 100, Enabled = false, AccessibleName = "Cargo limit in kilograms" };
     private List<FsaCharterAircraft> _charterList = new();
+    private List<string> _charterTypes = new();
     private int? _charterPreselect;
 
     private TabPage BuildBookTab()
@@ -653,27 +657,16 @@ public sealed partial class FsAirlinesForm : Form
         move.Click += async (_, _) => await TransferAsync(SelectedRoute()?.Dep);
         var refresh = new Button { Text = "&Refresh", AutoSize = true };
         refresh.Click += async (_, _) => await LoadRoutesAsync(refresh: true);
-        // Charters are not in FS Airlines' API: they are booked on the website's own Book Flight page
-        // (crew centre, status=book_flight). While a flight is booked or in progress that page shows its
-        // briefing instead of the booking form.
-        var charter = new Button { Text = "Book a &charter on the website", AutoSize = true, AccessibleDescription = "Opens FS Airlines' Book Flight page in your browser. While you have a flight booked it shows that flight's briefing instead." };
-        charter.Click += async (_, _) =>
-        {
-            var (va, _) = FsAirlinesService.Credentials();
-            var login = await _svc.EnsureLoginAsync();
-            string url = "https://www.fsairlines.net/crewcenter/index.php?status=book_flight&status2=logged&va=" + va.ToString(CultureInfo.InvariantCulture)
-                         + (login.Ok ? "&p=" + login.Data!.PilotId.ToString(CultureInfo.InvariantCulture) : "");
-            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-        };
-        buttons.Controls.Add(book); buttons.Controls.Add(move); buttons.Controls.Add(charter); buttons.Controls.Add(refresh);
+        buttons.Controls.Add(book); buttons.Controls.Add(move); buttons.Controls.Add(refresh);
         col.Controls.Add(buttons);
 
         // ---- charter: the website's own wizard, driven from here ----
+        // The aircraft list loads with the tab; this button only re-reads it, keeping the selection.
         col.Controls.Add(Heading("Book a charter"));
         var c1 = Row();
         c1.Controls.Add(new Label { Text = "Aircraft:", AutoSize = true, Margin = new Padding(3, 6, 3, 3) }); c1.Controls.Add(_charterAircraft);
-        var loadAc = new Button { Text = "&Load charter aircraft", AutoSize = true };
-        loadAc.Click += async (_, _) => await LoadCharterAircraftAsync();
+        var loadAc = new Button { Text = "Refresh charter aircraft &list", AutoSize = true };
+        loadAc.Click += async (_, _) => await LoadCharterAircraftAsync(speak: true);
         c1.Controls.Add(loadAc);
         var c2 = Row();
         c2.Controls.Add(new Label { Text = "Destination ICAO:", AutoSize = true, Margin = new Padding(3, 6, 3, 3) }); c2.Controls.Add(_charterDest); c2.Controls.Add(_charterDestName);
@@ -827,25 +820,42 @@ public sealed partial class FsAirlinesForm : Form
         else SayResult(r.Explain() + (string.IsNullOrWhiteSpace(r.Data) ? "." : ": " + r.Data));
     }
 
-    private async Task LoadCharterAircraftAsync()
+    /// <param name="speak">True when the pilot pressed Refresh: the result is spoken. A load that comes with the
+    /// tab only writes the status box, so it never talks over the screen reader reading the tab.</param>
+    private async Task LoadCharterAircraftAsync(bool speak = false)
     {
+        int? previous = _charterAircraft.SelectedIndex >= 0 && _charterAircraft.SelectedIndex < _charterList.Count
+            ? _charterList[_charterAircraft.SelectedIndex].Id : null;
         _bookStatus.Text = "Loading the aircraft you can charter...";
         var (dep, list, error) = await _svc.CharterAircraftAsync();
         if (IsDisposed) return;
-        if (list == null || list.Count == 0) { _bookStatus.Text = (error ?? "No aircraft can be chartered from your airport") + "."; _charterAircraft.Items.Clear(); return; }
-        _charterList = list;
+        if (list == null || list.Count == 0)
+        {
+            _bookStatus.Text = (error ?? "No aircraft can be chartered from your airport") + ".";
+            _charterList = new();
+            _charterTypes = new();
+            _charterAircraft.Items.Clear();
+            if (speak) SayResult(_bookStatus.Text);
+            return;
+        }
         var fleet = (await _svc.AircraftAsync())?.ToDictionary(a => a.Id) ?? new Dictionary<int, FsaAircraft>();
         if (_svc.HasLogin) await _svc.TypesAsync();
+        if (IsDisposed) return;
+        _charterList = list;
+        _charterTypes = new();
         _charterAircraft.Items.Clear();
         foreach (var a in list)
         {
             string type = fleet.TryGetValue(a.Id, out var full) ? _svc.TypeName(full) : AircraftTypes.Name(a.Icao);
+            _charterTypes.Add(type);
             _charterAircraft.Items.Add($"{a.Registration}, {type}, condition {a.Condition}, fuel {a.Fuel}" + (a.Operator.Length > 0 ? $", {a.Operator}" : ""));
         }
-        int pre = _charterPreselect is int id ? list.FindIndex(a => a.Id == id) : -1;
-        _charterAircraft.SelectedIndex = pre >= 0 ? pre : 0;
+        int pick = FsaCharterPick.Choose(list, _charterPreselect, previous, _svc.SimAircraftIcao);
+        _charterAircraft.SelectedIndex = pick;
         _charterPreselect = null;
-        _bookStatus.Text = $"{list.Count} aircraft you can charter from {dep ?? "your airport"}.";
+        string chosen = pick >= 0 ? $" Selected: {list[pick].Registration}, {_charterTypes[pick]}." : " Choose one in the Aircraft list.";
+        _bookStatus.Text = $"{list.Count} aircraft you can charter from {dep ?? "your airport"}.{chosen}";
+        if (speak) SayResult(_bookStatus.Text);
     }
 
     private async Task BookCharterAsync()
@@ -855,9 +865,10 @@ public sealed partial class FsAirlinesForm : Form
         string dest = _charterDest.Text.Trim().ToUpperInvariant();
         if (dest.Length < 3) { SayResult("Enter the destination's ICAO code."); _charterDest.Focus(); return; }
         var ac = _charterList[_charterAircraft.SelectedIndex];
+        string acType = _charterAircraft.SelectedIndex < _charterTypes.Count ? _charterTypes[_charterAircraft.SelectedIndex] : ac.Icao;
         int? pax = _limitPax.Checked ? (int)_limitPaxValue.Value : null;
         int? cargo = _limitCargo.Checked ? (int)_limitCargoValue.Value : null;
-        string summary = $"Book a charter with {ac.Registration} to {dest}" + (_charterDestName.Text.Length > 0 && !_charterDestName.Text.StartsWith("Not found") ? $" ({_charterDestName.Text})" : "")
+        string summary = $"Book a charter with {ac.Registration}, {acType}, to {dest}" + (_charterDestName.Text.Length > 0 && !_charterDestName.Text.StartsWith("Not found") ? $" ({_charterDestName.Text})" : "")
                          + $", passengers {(pax is int p ? $"limited to {p}" : "not limited")}, cargo {(cargo is int c ? $"limited to {c} kg" : "not limited")}?";
         if (MessageBox.Show(this, summary, "FS Airlines charter", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
         _bookStatus.Text = "Booking the charter...";

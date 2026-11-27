@@ -724,6 +724,9 @@ public sealed class FsAirlinesService : IDisposable
     /// The silent check before Fly!: the booking against the simulator now. Null when there is nothing to compare
     /// (no sign-in, no booking, no sim frame) — the press then goes ahead without a word.
     /// </summary>
+    /// <summary>The simulator aircraft's ICAO type ("A359"), or empty before one is detected.</summary>
+    public string SimAircraftIcao => _sim.CurrentAircraftIcaoType ?? "";
+
     public async Task<List<string>?> ReadyCheckAsync()
     {
         if (!HasLogin || LastFrame is not { } f || (DateTime.UtcNow - _lastFrameUtc).TotalSeconds > 10) return null;
