@@ -203,6 +203,19 @@ public class UserSettings
         // ATC speech, so the pilot reviews the pre-filled dialog before guidance begins.
         public bool SayIntentionsAutoStartTaxiGuidance { get; set; } = false;
 
+        // FS Airlines (Services/FsAirlines). Off until the pilot turns it on. The airline defaults to BVI virtual
+        // and its key (FsaDefaults); VaId 0 / an empty key mean "use the default". The password is stored only
+        // DPAPI-protected (FsaSecret), never plain.
+        public bool FsAirlinesEnabled { get; set; } = false;
+        public bool FsAirlinesSpeakEvents { get; set; } = true;
+        public bool FsAirlinesPenaltyGuard { get; set; } = true;
+        public bool FsAirlinesSpeakReport { get; set; } = true;
+        public bool FsAirlinesFixClientLabels { get; set; } = true;
+        public int FsAirlinesVaId { get; set; } = 0;
+        public string FsAirlinesApiKey { get; set; } = "";
+        public string FsAirlinesUsername { get; set; } = "";
+        public string FsAirlinesPasswordProtected { get; set; } = "";
+
         // iFly 737 MAX8 Settings — the SP1 EFB HTTP server port (iFly Manager
         // default 8084; user-configurable there since hotfix 1.1.0.1).
         public int IFlyEfbPort { get; set; } = 8084;

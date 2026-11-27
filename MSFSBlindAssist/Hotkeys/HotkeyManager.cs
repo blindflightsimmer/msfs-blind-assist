@@ -182,6 +182,10 @@ public class HotkeyManager : IDisposable
         private const int HOTKEY_SI_ASSIGNED_STATUS = 9217;
         private const int HOTKEY_SI_BUILD_TAXI_ROUTE = 9218;
 
+        // FS Airlines (Output mode): the FS Airlines window and a quick spoken status
+        private const int HOTKEY_FSA_WINDOW = 9280;
+        private const int HOTKEY_FSA_STATUS = 9281;
+
         /// <summary>Ctrl+Shift+Y as its registration constants PLUS the human-readable
         /// chord the hotkey guides print. ONE definition on purpose:
         /// HotkeyGuideSayIntentionsChordTests asserts every guide against this string,
@@ -555,6 +559,12 @@ public class HotkeyManager : IDisposable
                         case HOTKEY_SI_ASSIGNED_STATUS:
                             TriggerHotkey(HotkeyAction.SayIntentionsAssignedStatus);
                             break;
+                        case HOTKEY_FSA_WINDOW:
+                            TriggerHotkey(HotkeyAction.ShowFsAirlines);
+                            break;
+                        case HOTKEY_FSA_STATUS:
+                            TriggerHotkey(HotkeyAction.FsAirlinesStatus);
+                            break;
                     }
                     DeactivateOutputHotkeyMode();
                     return true;
@@ -835,6 +845,10 @@ public class HotkeyManager : IDisposable
             RegisterHotKey(windowHandle, HOTKEY_SI_LAST_TRANSMISSION, MOD_CONTROL, 0x53);                // Ctrl+S (Last SI transmission)
             RegisterHotKey(windowHandle, HOTKEY_SI_ASSIGNED_STATUS, MOD_CONTROL | MOD_SHIFT, 0x53);      // Ctrl+Shift+S (SI assigned gate/runway)
 
+            // FS Airlines (Output mode)
+            RegisterHotKey(windowHandle, HOTKEY_FSA_WINDOW, MOD_CONTROL | MOD_SHIFT, 0x41);   // Ctrl+Shift+A (FS Airlines window)
+            RegisterHotKey(windowHandle, HOTKEY_FSA_STATUS, MOD_ALT, 0x41);                   // Alt+A (FS Airlines status)
+
             // Auto-timeout disabled - hotkey mode stays active until used or escape pressed
 
             OutputHotkeyModeChanged?.Invoke(this, new HotkeyModeEventArgs(HotkeyModeStatus.Activated));
@@ -939,6 +953,8 @@ public class HotkeyManager : IDisposable
             UnregisterHotKey(windowHandle, HOTKEY_READ_GSX_TOOLTIP);
             UnregisterHotKey(windowHandle, HOTKEY_SI_LAST_TRANSMISSION);
             UnregisterHotKey(windowHandle, HOTKEY_SI_ASSIGNED_STATUS);
+            UnregisterHotKey(windowHandle, HOTKEY_FSA_WINDOW);
+            UnregisterHotKey(windowHandle, HOTKEY_FSA_STATUS);
 
             OutputHotkeyModeChanged?.Invoke(this, new HotkeyModeEventArgs(wasCancelled ? HotkeyModeStatus.Cancelled : HotkeyModeStatus.Deactivated));
         }
@@ -1417,6 +1433,8 @@ public class HotkeyManager : IDisposable
         ReadGsxTooltip,
         SayIntentionsLastTransmission,
         SayIntentionsAssignedStatus,
+        ShowFsAirlines,
+        FsAirlinesStatus,
         SayIntentionsBuildTaxiRoute,
         ShowAircraftWindows,   // Ctrl+Shift+F (input) — the aircraft's own window list (the Fenix windows)
     }

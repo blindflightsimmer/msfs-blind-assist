@@ -812,6 +812,9 @@ public partial class MainForm : Form
         // 1,000-foot crossing callouts, fed by the always-on INDICATED ALTITUDE var.
         altitudeCalloutAnnouncer = new MSFSBlindAssist.Services.AltitudeCalloutAnnouncer(announcer);
 
+        // FS Airlines support (off until switched on in Settings): client log, penalty guard, the FS Airlines window.
+        InitFsAirlines();
+
         // Initialize taxi guidance manager
         taxiGuidanceManager = new TaxiGuidanceManager(announcer);
 
@@ -1377,6 +1380,9 @@ public partial class MainForm : Form
 
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
+        fsAirlinesForm?.Close();
+        fsAirlinesService?.Dispose();
+
         // Stop and dispose all timers to prevent them firing during/after shutdown
         eventBatchTimer?.Stop();
         eventBatchTimer?.Dispose();

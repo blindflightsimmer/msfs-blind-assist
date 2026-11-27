@@ -147,6 +147,8 @@ public partial class MainForm
             : AnnouncementMode.ScreenReader;
         announcer.SetAnnouncementMode(mode);
         RestartNearestCityAnnouncementTimer();
+        fsAirlinesService?.SignOut();   // a changed username or password must sign in afresh
+        fsAirlinesService?.Refresh();
 
         if (activeSkyWeatherMonitor != null)
         {

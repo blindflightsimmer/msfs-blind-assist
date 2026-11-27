@@ -39,6 +39,9 @@ public partial class MainForm
             // endpoints. Building a taxi route is NOT offline — it needs a position.
             HotkeyAction.SayIntentionsLastTransmission,
             HotkeyAction.SayIntentionsAssignedStatus,
+            // FS Airlines works from the client and the website; neither needs the simulator.
+            HotkeyAction.ShowFsAirlines,
+            HotkeyAction.FsAirlinesStatus,
             // Muting VATSIM chatter has nothing to do with the simulator. Without this
             // the pilot gets "Not connected to simulator, please wait" while trying to
             // silence a busy frequency.
@@ -464,6 +467,12 @@ public partial class MainForm
                 break;
             case HotkeyAction.SayIntentionsAssignedStatus:
                 _ = AnnounceSayIntentionsAssignedStatusAsync();
+                break;
+            case HotkeyAction.ShowFsAirlines:
+                ShowFsAirlinesWindow();
+                break;
+            case HotkeyAction.FsAirlinesStatus:
+                _ = AnnounceFsAirlinesStatusAsync();
                 break;
             case HotkeyAction.SayIntentionsBuildTaxiRoute:
                 _ = BuildTaxiRouteFromSayIntentionsAsync();

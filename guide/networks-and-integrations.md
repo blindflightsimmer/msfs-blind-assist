@@ -15,12 +15,13 @@ Chapter 1 of 1 in [Part 7: Networks and Integrations](index.md#part-6-networks-a
 - [SayIntentions](#sayintentions)
 - [VATSIM](#vatsim)
 - [Volanta](#volanta)
+- [FS Airlines](#fsairlines)
 - [ActiveSky](#integrations-activesky)
 - [AI Providers](#integrations-ai)
 
 </nav>
 
-MSFS Blind Assist works alongside several other programs that many pilots already use: SayIntentions for AI air traffic control, vPilot for flying on the VATSIM network, Volanta for flight tracking, ActiveSky for weather, and an AI provider (Google Gemini or Anthropic Claude) for reading displays and describing routes. None of them is required. Each one simply adds something when it is there.
+MSFS Blind Assist works alongside several other programs that many pilots already use: SayIntentions for AI air traffic control, vPilot for flying on the VATSIM network, Volanta for flight tracking, FS Airlines for running a virtual airline, ActiveSky for weather, and an AI provider (Google Gemini or Anthropic Claude) for reading displays and describing routes. None of them is required. Each one simply adds something when it is there.
 
 <div class="table-wrap" markdown="1">
 
@@ -29,6 +30,7 @@ MSFS Blind Assist works alongside several other programs that many pilots alread
 | SayIntentions | Reads the last ATC call, shows your gate and runways, turns a taxi clearance into a taxi route | Output Ctrl+S, Output Ctrl+Shift+S, Input Ctrl+Shift+Y |
 | vPilot (VATSIM) | Speaks connections, private messages, radio messages and SELCAL alerts | Output Alt+V to mute |
 | Volanta | Shows Volanta's live map as text: traffic, friends, online ATC | Output Shift+O |
+| FS Airlines | Reads the FSAirlines client, speaks your flight's events, warns before penalties, books flights, charters and packages | Output Ctrl+Shift+A, Output Alt+A |
 | ActiveSky | Richer weather in the weather windows and announcements | (see the Weather chapter) |
 | Gemini or Claude | AI display reading, scene description, route briefing | (see Core Concepts) |
 
@@ -375,6 +377,141 @@ The same button then reads **Log out of Volanta**. Pressing it logs you out and 
 - **You hear "Volanta's login page cannot open: the web map is not running. The status above says why."** Read the Connection tab's status for the reason.
 - **Your own flight shows as traffic.** Log in to Volanta; once logged in, BA recognises your flight and leaves it out.
 - **Positions look a little old.** Volanta's positions can be a minute or more out of date. BA moves airborne traffic forward along its heading and speed for up to three minutes to make up for this, but treat distances as approximate. This is not a collision-avoidance tool; for traffic near you in the air, use [TCAS Traffic](takeoff-climb-and-cruise.md#tcas).
+
+## FS Airlines {#fsairlines}
+
+### What it is {#fsa-what}
+
+FS Airlines (fsairlines.net) runs virtual airlines: you book flights, fly them with the FSAirlines client running beside the simulator, and the client sends a report with your rating, pay and penalties. The client's window is hard to use with a screen reader: most of what it shows is painted as a picture, and its buttons and boxes are poorly labeled.
+
+BA's FS Airlines support does four things:
+
+- it reads the FSAirlines client for you, page by page, and lets you press its buttons and fill in its boxes from an accessible window;
+- it speaks what happens during your flight: the flight starting, each phase, your touchdown rate, penalties, and the report;
+- it warns you before FS Airlines penalizes you, for example for taxiing too fast;
+- it brings the airline's website into the same window: your booked flight and its briefing, booking flights and charters, cargo packages, the fleet, your reports and your career.
+
+BA never changes the FSAirlines client or sends anything in its place. It reads what the client shows and presses its controls, the way you would with a mouse.
+
+### When to use it {#fsa-when}
+
+Use it whenever you fly an FS Airlines flight. The website parts (booking, packages, fleet, reports, career) also work with the simulator closed.
+
+### Turning it on {#fsa-setup}
+
+FS Airlines support is off until you turn it on:
+
+1. Open Settings and go to the **FS Airlines** tab.
+2. Tick **Enable FS Airlines support**.
+3. Type your FS Airlines username and password. They are only needed for the website parts, and the password is stored encrypted so that only your Windows account can read it.
+4. Press **Test connection and sign-in**. The status box below it says which airline BA reached and whether your sign-in worked.
+5. Press OK.
+
+BA comes set up for the BVI virtual airline. To use it with another airline, type that airline's ID in **Airline ID** and an API key from that airline in **Airline API key**. An airline's administrator creates keys in the airline's settings on the FS Airlines website, under Api Key Management; ask for a developer key.
+
+### The keys {#fsa-keys}
+
+<div class="table-wrap" markdown="1">
+
+| Key | What it does |
+|---|---|
+| Output Ctrl+Shift+A | Open the FS Airlines window (also File, FS Airlines) |
+| Output Alt+A | Say the FS Airlines status: whether the client is running, its page, the flight state, any penalties so far, and your booked flight |
+
+</div>
+
+Both keys work without the simulator.
+
+### What you will hear {#fsa-hear}
+
+While the FSAirlines client runs, BA says *"FS Airlines client connected."* and then, during a flight:
+
+- *"FS Airlines flight started."*, then each phase as the client records it: *"FS Airlines: Taxi."*, *"FS Airlines: Climb."* and so on;
+- your touchdown rate as FS Airlines measured it, for example *"FS Airlines touchdown rate 497 feet per minute."*, with *"That counts as a hard landing."* above 600;
+- any penalty the client shows, for example *"FS Airlines penalty: Hard landing."*;
+- *"End flight is available in the FS Airlines client."* once you can end the flight;
+- *"FS Airlines report uploaded."*, then the report itself: the rating and every penalty or event;
+- a question the client asks, such as *"FS Airlines client asks: Abort flight?"*, which you answer from the Client tab.
+
+Before the client penalizes you, BA warns you:
+
+- taxiing above 25 knots: FS Airlines penalizes more than a minute of it, so BA warns after 15 seconds and again after 45;
+- more than 250 knots below 10,000 feet (300 knots for a heavy jet in its first 30 minutes);
+- below 500 feet above the ground more than 5 miles from both airports;
+- a sim rate above the route's limit (going over too often aborts the flight);
+- fuel going up during the flight, which the client treats as refueling in flight;
+- the parking brake not set once you have stopped after landing.
+
+None of this interrupts taxi or landing guidance: it waits its turn.
+
+When your flight starts, BA also sets its destination runway for you, choosing the runway with the most headwind from the destination's weather, and says which one and why.
+
+### The Client tab {#fsa-client}
+
+The first tab of the FS Airlines window shows the client's current page: its title, every line it shows, and your pilot details. Below them are the client's own buttons, boxes and dropdowns with proper names, each named after the line it sits on. Pressing one presses the client's. When the client moves to a new page, the cursor moves to the new page's lines.
+
+- On **Confirm Flight**, the client's two Change buttons become *Offload passengers to fit maximum take-off weight* and *Offload cargo to fit maximum take-off weight*. They remove passengers or cargo at once, and only going Back and pressing Fly! again undoes that, so BA asks first.
+- **Fly!** first checks your aircraft against the booking: the aircraft type, being at the departure airport, the fuel, the zero fuel weight and the maximum take-off weight. If something does not match, one box lists it; OK presses Fly! anyway, Cancel does not. When everything matches you hear nothing.
+- On the **Flying** page, figures such as speed, altitude and fuel come from the simulator, because the client's small print cannot be read reliably.
+- On the **divert** page, a list of the nearest airports appears, with their distance and longest runway, and a button that types your choice into the client.
+- When the client asks a question, it appears at the top of the controls with its buttons.
+
+BA also gives the client's own window proper labels, so its buttons and check boxes make sense if you use it directly.
+
+### Your booked flight {#fsa-my-flight}
+
+The **My flight** tab shows your booked flight, or the one in progress: the route, times, aircraft and registration, passengers, cargo and any packages on board. Below it is the briefing from the FS Airlines website: estimated fuel, passengers by class, weights, the destination's frequencies and runways.
+
+The buttons are:
+
+- **Brief me**: the flight in one sentence;
+- **Weather at both airports**;
+- **Plan in SimBrief**: opens SimBrief with the flight filled in;
+- **Use as BA destination**: sets BA's destination runway at once;
+- **Load packages for this flight**;
+- **Unload my packages**;
+- **Cancel booking**: FS Airlines charges a fine, and if you loaded packages onto the aircraft BA offers to unload them first.
+
+### Booking flights and charters {#fsa-booking}
+
+The **Book** tab lists the airline's flights you can book from where you are. Filter them by departure, destination, country, flight length and the days they operate. Press Book, or Enter on a flight, choose from the aircraft actually available, and the flight is booked. **Move me to the departure airport** moves you there, after telling you the cost.
+
+At the bottom, **Book a charter** books a flight of your own: choose an aircraft at your airport, type the destination's ICAO code (BA says the airport's name as you type), and if you want, limit the passengers or cargo. BA reads you a summary and books only when you say Yes.
+
+### Packages {#fsa-packages}
+
+FS Airlines has paid cargo packages waiting at airports. The **Packages** tab lists every destination with packages waiting at your airport, with the distance, bearing, number of packages and their weight. Sort by most weight, most packages or nearest, and limit the distance.
+
+- **Show packages** (or Enter) lists each package's size, whether it is priority, and its pay.
+- **Load packages onto an aircraft** fills an aircraft with the best paying packages that fit it, priority ones first, after you confirm.
+- **Charter there** takes you to the charter booking with that destination filled in.
+
+### Fleet, reports and career {#fsa-fleet}
+
+- **Fleet** lists the airline's aircraft by exact type (for example Airbus A350-900ULR), with where each is parked and its condition. Filter by fleet, type, location and condition, or search. **Aircraft details** (or Enter) gives the type's weights, range and speeds, and that aircraft's cabin layout and condition. You can also show flights from an aircraft's airport, charter with it, or move to it.
+- **Reports** lists your recent flights; Enter opens one with its rating, penalties, touchdown, fuel and pay.
+- **Career** shows your rank, rating, flights, hours, average rating, and the distance, passengers, cargo and packages you have carried.
+
+### Settings {#fsa-settings}
+
+The **FS Airlines** tab of Settings holds:
+
+- **Enable FS Airlines support** (off by default);
+- **Speak FS Airlines flight events**;
+- **Warn before FS Airlines penalties**;
+- **Speak the flight report after it is uploaded**;
+- **Fix the FS Airlines client's screen reader labels**;
+- the airline ID and API key, blank for BVI virtual;
+- your FS Airlines username and password, and the **Test connection and sign-in** button.
+
+### If something goes wrong {#fsa-troubleshooting}
+
+- **"FS Airlines support is off."** Turn it on in Settings, FS Airlines tab.
+- **The Client tab says the client is not running.** Start the FSAirlines client; BA finds it within a few seconds.
+- **"Could not read the FS Airlines client's window."** BA reads the client with Windows' own text recognition. Make sure the client's window is not minimized.
+- **The website tabs say to sign in.** Enter your username and password on the FS Airlines tab of Settings and press Test connection and sign-in.
+- **"FS Airlines refused the airline's key."** The key has been replaced or is for another airline. Ask the airline for a new developer key and enter it in Settings.
+- **Something else seems wrong.** BA writes what it does to its debug log in your logs folder (see [Logs and Getting Help](getting-started.md#logs-and-help)). Your key and password are never written to it.
 
 ## ActiveSky {#integrations-activesky}
 

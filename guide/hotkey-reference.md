@@ -152,6 +152,8 @@ What each one includes (per tank, centre of gravity) depends on the aircraft; se
 - **Output Ctrl+Shift+S** — Open the SayIntentions flight information window.
 - **Output Alt+V** — Mute or unmute [VATSIM](networks-and-integrations.md#vatsim) announcements.
 - **Output Shift+O** — Open the [Volanta](networks-and-integrations.md#volanta) window.
+- **Output Ctrl+Shift+A** — Open the [FS Airlines](networks-and-integrations.md#fsairlines) window (turn FS Airlines support on in Settings first).
+- **Output Alt+A** — Say the FS Airlines status: the client, its page, the flight state and your booked flight.
 
 ### Input: teleport and planning {#input-teleport-and-planning}
 

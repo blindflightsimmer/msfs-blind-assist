@@ -165,6 +165,7 @@ Part 5 is about the airport, from the gate to the runway and back: knowing where
    - [SayIntentions](networks-and-integrations.md#sayintentions)
    - [VATSIM](networks-and-integrations.md#vatsim)
    - [Volanta](networks-and-integrations.md#volanta)
+   - [FS Airlines](networks-and-integrations.md#fsairlines)
    - [ActiveSky](networks-and-integrations.md#integrations-activesky)
    - [AI Providers](networks-and-integrations.md#integrations-ai)
 

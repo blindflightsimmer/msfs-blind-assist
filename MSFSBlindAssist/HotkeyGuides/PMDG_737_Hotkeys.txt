@@ -191,6 +191,14 @@ Displays and Windows:
   Shift+B    SimBrief Briefing
   Shift+C    First Officer window (checklists and flows)
 
+FS Airlines (turn on in Settings, FS Airlines tab):
+  Ctrl+Shift+A  Open the FS Airlines window. Tabs: Client (the FS Airlines
+                client's current page read out line by line, with its buttons,
+                boxes and dropdowns properly named; pressing one presses the
+                client's), My flight, Book, Packages, Fleet, Reports and
+                Career. F5 refreshes, Escape closes. Also on the File menu.
+  Alt+A         FS Airlines status: client, page, flight state and booked flight.
+
 INPUT MODE - PMDG EFB Tablet:
   Shift+T    PMDG EFB Tablet - Captain tablet
   Ctrl+Shift+T  PMDG EFB Tablet - First Officer tablet

@@ -324,6 +324,9 @@ public partial class SimConnectManager
             SIMCONNECT_DATATYPE.FLOAT64, 0.0f, (uint)11);
         sc.RegisterDataDefineStruct<FlareAssistData>(DATA_DEFINITIONS.FLARE_ASSIST_DATA);
 
+        // FS Airlines penalty guard (SimConnectManager.FsAirlines.cs), 1 Hz while the client runs.
+        RegisterFsaGuardDefinition(sc);
+
         // Register wind data for wind information
         sc.AddToDataDefinition(DATA_DEFINITIONS.WIND_DATA, "AMBIENT WIND DIRECTION", "degrees",
             SIMCONNECT_DATATYPE.FLOAT64, 0.0f, (uint)0);

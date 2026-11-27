@@ -283,6 +283,8 @@ public partial class MainForm
 
         if (status.StartsWith("Connected to"))
         {
+            // a reconnect drops every data request; the FS Airlines frame must be asked for again
+            fsAirlinesService?.Refresh();
             // Start event batching timer for high-volume variable updates
             eventBatchTimer?.Start();
             Log.Debug("MainForm", "Event batching timer started");

@@ -836,6 +836,10 @@ public partial class SimConnectManager
                 });
                 break;
 
+            case DATA_REQUESTS.REQUEST_FSA_GUARD: // FS Airlines penalty guard frame
+                DispatchFsaGuardData(data);
+                break;
+
             case (DATA_REQUESTS)508: // Manual-landing flare/rollout assist — consolidated frame
                 FlareAssistData faData = (FlareAssistData)data.dwData[0];
 

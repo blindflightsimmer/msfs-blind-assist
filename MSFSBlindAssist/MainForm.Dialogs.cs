@@ -235,29 +235,37 @@ public partial class MainForm
         if (dialog.ShowDialog(this) == DialogResult.OK)
         {
             if (dialog.SelectedRunway != null && dialog.SelectedAirport != null)
-            {
-                simConnectManager.SetDestinationRunway(dialog.SelectedRunway, dialog.SelectedAirport);
-                // Destination just set → ready its online taxiway names + gate aliases, OSM buildings
-                // and scenery NOW, in the air or on the ground, so they are in hand well before the
-                // approach (instead of waiting until ILS guidance or the landing-exit planner opens).
-                _airportWarmUp?.AtDestination(dialog.SelectedAirport.ICAO);
-
-                // The destination arms the landing assist (RefreshRolloutCueArming): the manual-landing
-                // checkbox adds the flare tones, and with RolloutCenterlineToneEnabled the rollout
-                // centerline cue is armed even without it. A re-selection always re-applies — the
-                // pilot's latest choice wins.
-                _rolloutCueDestination = new MSFSBlindAssist.Navigation.RolloutCueDestination(
-                    dialog.SelectedRunway, dialog.SelectedAirport.ICAO,
-                    airportDataProvider.GetRunways(dialog.SelectedAirport.ICAO), dialog.ManualLandingAssist,
-                    dialog.SelectedAirport);
-                _rolloutCueLatest = MSFSBlindAssist.Navigation.RolloutCueSource.Destination;
-                RefreshRolloutCueArming(force: true);
-                if (dialog.ManualLandingAssist)
-                    announcer.AnnounceImmediate($"Destination runway set: {dialog.SelectedAirport.ICAO} Runway {dialog.SelectedRunway.RunwayID}. Manual landing assist armed.");
-                else
-                    announcer.AnnounceImmediate($"Destination runway set: {dialog.SelectedAirport.ICAO} Runway {dialog.SelectedRunway.RunwayID}");
-            }
+                ApplyDestinationRunway(dialog.SelectedRunway, dialog.SelectedAirport, dialog.ManualLandingAssist, null);
         }
+    }
+
+    /// <summary>
+    /// Sets BA's destination runway: the dialog's OK, and FS Airlines' automatic destination (no dialog;
+    /// <paramref name="note"/> says why that runway was chosen).
+    /// </summary>
+    internal void ApplyDestinationRunway(MSFSBlindAssist.Database.Models.Runway runway, MSFSBlindAssist.Database.Models.Airport airport,
+        bool manualLandingAssist, string? note)
+    {
+        if (airportDataProvider == null) return;
+        simConnectManager.SetDestinationRunway(runway, airport);
+        // Destination just set → ready its online taxiway names + gate aliases, OSM buildings
+        // and scenery NOW, in the air or on the ground, so they are in hand well before the
+        // approach (instead of waiting until ILS guidance or the landing-exit planner opens).
+        _airportWarmUp?.AtDestination(airport.ICAO);
+
+        // The destination arms the landing assist (RefreshRolloutCueArming): the manual-landing
+        // checkbox adds the flare tones, and with RolloutCenterlineToneEnabled the rollout
+        // centerline cue is armed even without it. A re-selection always re-applies — the
+        // pilot's latest choice wins.
+        _rolloutCueDestination = new MSFSBlindAssist.Navigation.RolloutCueDestination(
+            runway, airport.ICAO, airportDataProvider.GetRunways(airport.ICAO), manualLandingAssist, airport);
+        _rolloutCueLatest = MSFSBlindAssist.Navigation.RolloutCueSource.Destination;
+        RefreshRolloutCueArming(force: true);
+        string why = note != null ? $" ({note})" : "";
+        if (manualLandingAssist)
+            announcer.AnnounceImmediate($"Destination runway set: {airport.ICAO} Runway {runway.RunwayID}{why}. Manual landing assist armed.");
+        else
+            announcer.AnnounceImmediate($"Destination runway set: {airport.ICAO} Runway {runway.RunwayID}{why}");
     }
 
     private void ShowMETARReportDialog()

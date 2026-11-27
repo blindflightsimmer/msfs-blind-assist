@@ -38,6 +38,7 @@ public class SettingsForm : Form
         AddPanel(new VatsimPanel(vatsimStatus));
         AddPanel(new GeoNamesPanel(locationDataDownloader));
         AddPanel(new SimBriefPanel());
+        AddPanel(new FsAirlinesPanel());
         AddPanel(new AiSettingsPanel());
         AddPanel(new AudioPanel());
         AddPanel(new HandFlyPanel());
