@@ -98,7 +98,7 @@ Other things you may hear:
 - *"Approaching from opposite direction. Fly heading 093 to extend outbound."* You are on the wrong side of the airport. Fly that heading to get out onto the approach side, then turn back.
 - *"No ILS available for runway 27L at EGLL."* The database has no ILS for that runway. Use Visual Guidance or Output Ctrl+D instead.
 
-Separately from this report, BA says *"Glideslope alive"* on its own when your NAV 1 receiver starts picking up a glideslope signal, and *"Glideslope lost"* when the signal goes away. Hearing "Glideslope alive" after tuning an ILS tells you the receiver has the signal; it does not mean the autopilot has captured it. You can mute it in the Monitor Manager (Output Ctrl+M), where it is listed as Glideslope.
+Separately from this report, BA says *"Glideslope alive"* on its own when your NAV 1 receiver starts picking up a glideslope signal, and *"Glideslope lost"* when the signal goes away. Hearing "Glideslope alive" after tuning an ILS tells you the receiver has the signal; it does not mean the autopilot has captured it. You can mute it in the Monitor Manager (Output Ctrl+M), where it is listed as Glideslope. The Leonardo Maddog X is different: there BA says *"Localizer alive"* and *"Glideslope alive"* as each needle starts to move, and nothing when a signal is lost.
 
 ### Approach capability (Output Ctrl+0) {#land-ctrl-0}
 

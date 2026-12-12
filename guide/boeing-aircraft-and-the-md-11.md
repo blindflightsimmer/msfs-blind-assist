@@ -18,10 +18,11 @@ Chapter 2 of 2 in [Part 8: Aircraft Guides](index.md#part-7-aircraft-guides) of 
 - [iFly 737 MAX8](#boeing-ifly737)
 - [BlueBird 757-200](#boeing-bbs757)
 - [TFDi MD-11](#boeing-md11)
+- [Leonardo Maddog X](#boeing-maddog)
 
 </nav>
 
-This chapter covers the PMDG 737 (NG3 family), the PMDG 777, the HorizonSim 787-9, the iFly 737 MAX8, the BlueBird 757-200 and the TFDi Design MD-11, describing only what differs on each. The complete key list for every aircraft is in the [Hotkey Reference](hotkey-reference.md), and the shared autopilot window behaviour is in [Autopilot Windows](takeoff-climb-and-cruise.md#autopilot-windows). All but the HorizonSim 787-9 have a [First Officer](first-officer.md) on Output Shift+C.
+This chapter covers the PMDG 737 (NG3 family), the PMDG 777, the HorizonSim 787-9, the iFly 737 MAX8, the BlueBird 757-200, the TFDi Design MD-11 and the Leonardo Maddog X (MD-82, MD-83 and MD-88), describing only what differs on each. The complete key list for every aircraft is in the [Hotkey Reference](hotkey-reference.md), and the shared autopilot window behaviour is in [Autopilot Windows](takeoff-climb-and-cruise.md#autopilot-windows). All but the HorizonSim 787-9 have a [First Officer](first-officer.md) on Output Shift+C.
 
 ## PMDG 737 (NG3) {#boeing-pmdg737}
 
@@ -1116,6 +1117,88 @@ Also announced as they change: autopilot and autothrottle engagement, the captai
 - **Tests are held for you.** Every test button on the MD-11 is hold-to-test, so BA holds it for three seconds and announces the lights as they come on. The exception is the annunciator light test, which stays a short tap — held, it would light every annunciator at once. The fire test is one button for the whole aircraft, labelled **Engine and APU Fire Test**: it lights all three engine FIRE lights, the APU FIRE light and the master warning.
 - **Minimums and radio.** A typed minimums value always goes to the baro minimums. If the mode switch is on Radio, the display keeps showing the radio value until you switch it to Baro.
 - **The FMA is on the PFD only.** For PROF, approach and land modes, use Output Alt+P.
+
+## Leonardo Maddog X (MD-82, MD-83, MD-88) {#boeing-maddog}
+
+BA supports Leonardo's Fly the Maddog X 20th for Microsoft Flight Simulator 2024, with one profile for the MD-82, the MD-83 and the MD-88. The panels, the autopilot windows, both CDUs, the tablet and the First Officer work the same on all three. The MD-83 alone has auxiliary fuel tank pumps; on the other two BA says they are not fitted.
+
+### Before you fly {#boeing-maddog-before}
+
+- **The MobiFlight WASM module** works every cockpit control (see [What You Need](getting-started.md#gs-requirements)).
+- **The autopilot flies what is armed, not what is selected.** An altitude is captured only when it is armed, and turning the knob disarms it, so BA always says *"armed"* or *"not armed"* with the altitude.
+
+### How the panels are organized {#boeing-maddog-panels}
+
+Press Ctrl+1 for the Sections list and Ctrl+2 for the Panels list. There are four sections:
+
+- **Glareshield:** the autopilot and flight modes, warnings, thrust ratings, both EFIS panels and the exterior lights.
+- **Overhead:** electrical, ground service, APU, fuel and ignition, engine start, anti-ice, air conditioning, pressurization, signs, lights, tests, transfer selectors, doors and calls, recorders, fire detection and cargo fire.
+- **Main Instrument Panel:** the overhead annunciator's buttons, hydraulics, gear and brakes, engine instruments, fire handles, fuel quantities, altimeters and speed bugs.
+- **Pedestal:** flaps, slats and spoilers, autobrake, fuel levers, trim, weather radar, transponder, radios, audio and the takeoff computer.
+
+If a control does not move, BA says so. Some switches move only with the right power or with a guard open.
+
+### Autopilot: the value windows {#boeing-maddog-autopilot}
+
+BA turns the real knobs for you, then reads the window back.
+
+- **Input Ctrl+H** sets the heading, with buttons for heading select, heading hold, NAV, VOR LOC, ILS and AUTOLAND.
+- **Input Ctrl+S** sets the autothrottle speed: knots, or Mach typed as 0.76.
+- **Input Ctrl+A** sets the altitude and arms it.
+- **Input Ctrl+V** engages vertical speed mode, then sets the vertical speed.
+- **Input Ctrl+P** opens the **Maddog Autopilot** window: every button of the flight guidance panel and every thrust rating, each with its live state, plus autoland, TO/GA and the two disconnects.
+
+**Output Ctrl+0** reads the whole flight mode annunciator. Every mode change is also spoken by itself.
+
+### Radios, altimeters and speed bugs {#boeing-maddog-radios}
+
+- **Input Ctrl+N** opens the radios. The first box sets the ILS frequency and course on both receivers in one entry, for example 110.30/271. The window also has NAV 1 and 2, ADF 1 and 2, COM 1 and 2 (type S to swap) and the transponder code.
+- **Input Ctrl+B** sets all three altimeters, in hectopascals or inches, with buttons for standard and for the local pressure.
+- The **Altimeters and Speed Bugs** panel opens a window for the four speed bugs, the V1, VR and V2 call-outs and the decision height.
+
+### Autoland, in short {#boeing-maddog-autoland}
+
+1. Set the ILS frequency and course on both receivers with Input Ctrl+N.
+2. With the autopilot on, press **Input Shift+P** for ILS, or AUTOLAND in the Ctrl+P window.
+3. Listen for the localizer and glideslope captures, then for Land as an armed mode, then for Autoland as the active one. An ILS capture alone is not an autoland.
+4. *"No autoland"* or *"No flare"* means the aircraft will not flare: take over.
+
+### The CDU {#boeing-maddog-cdu}
+
+**Input Shift+M** opens the **Maddog CDU** window. It reads the aircraft's own screen as text, for the Honeywell FMS and for the Canadian Marconi one, whichever your airline option fits. **Alt+U** changes between the captain's and the first officer's unit. The last line names the lights that are lit: EXEC means a change is waiting and is not active until you press it.
+
+On the LEGS pages, speed and altitude limits are read in words, such as *"at or above 6000 feet"*, and the FMS's own forecast figures are called *"predicted"*. All the window's keys are in the [Hotkey Reference](hotkey-reference.md#hk-maddog).
+
+### The tablet {#boeing-maddog-efb}
+
+**Input Shift+T** opens the captain's tablet as a page you read in browse mode. A Pages list at the end goes straight to takeoff and landing performance, weight and balance, the flight folder, doors and stairs, ground services, maintenance, setup and airline options, documents, and the tablet's settings. Type into a field and press Enter.
+
+- **Get my latest SimBrief plan** uses the SimBrief name in BA's settings. Then press **Load a flight plan into the tablet**, and in the FMS enter the company route BA names.
+- **Instant load** puts the fuel and payload in the aircraft.
+- On a performance page, **Set the speed bugs** turns the bugs to the results and, for takeoff, gives V1, VR and V2 to the call-outs.
+- **Documents** opens Leonardo's manuals in your own PDF reader.
+
+The tablet's Navigraph charts page is not covered.
+
+### The First Officer {#boeing-maddog-fo}
+
+**Output Shift+C** opens the [First Officer](first-officer.md), with Leonardo's normal procedures from powering up to securing the aircraft. It starts the engines one at a time, right engine first, watches each start and stops it if something is wrong. It never moves the parking brake, the gear lever or the fire handles.
+
+### Aircraft-specific hotkeys and callouts {#boeing-maddog-hotkeys}
+
+- **Output Alt+E** reads every message now lit on the overhead annunciator, in words. New messages are spoken as they appear.
+- **Output Alt+S** reads EPR, N1, N2, EGT and fuel flow for both engines.
+- **Output L** reads the flap lever, the real flap angle and the slats, each on its own.
+- **Output Shift+1 to Shift+4** read the speed bugs, and **Shift+5** the V1, VR and V2 used for the call-outs.
+- **Output Shift+D** reads the distance to top of descent. If no CDU shows it, BA takes the first officer's CDU to its PROGRESS page to find it.
+- *"V1"*, *"Rotate"* and *"V2"* are called on the takeoff roll. The speeds come from the FMS takeoff page, the tablet or the speeds window.
+- Also spoken: localizer and glideslope alive, the warning and caution lights, and changes of gear, flaps, spoilers and parking brake. Silence any of them with Output Ctrl+M.
+
+### Things to know {#boeing-maddog-quirks}
+
+- **Engine start and the ignition switch.** In this aircraft the starter does not turn with the ignition on SYSTEM A. Use SYSTEM B, as the First Officer does. BA warns you if you pick a starter on A.
+- **Speed bugs move in steps of 2 knots.**
+- **NO AUTOLAND flashes on the ground** during the autoland self-test. That is normal.
 
 <nav class="guide-nav" aria-label="Guide chapters" markdown="1">
 

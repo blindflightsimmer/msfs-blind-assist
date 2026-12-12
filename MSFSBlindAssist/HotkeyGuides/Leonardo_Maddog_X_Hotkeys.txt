@@ -1,0 +1,207 @@
+LEONARDO MADDOG X (MD-82, MD-83, MD-88) HOTKEY REFERENCE
+
+Leonardo's Fly the Maddog X 20th for Microsoft Flight Simulator 2024. Choose it from
+the Aircraft menu. One profile covers the MD-82, MD-83 and MD-88.
+
+Application Navigation:
+  Ctrl+1     Focus Sections List
+  Ctrl+2     Focus Panels List
+  Ctrl+3     Focus Status Display field of the current panel (refreshes it if empty)
+
+Tip: Press the same bracket key again to cancel a mode you activated by accident.
+
+OUTPUT MODE - Press right bracket to activate
+
+Flight guidance:
+  Shift+H    Selected heading, and the roll mode with anything armed beside it
+  Shift+S    Autothrottle speed or Mach, the throttle mode, and the thrust rating
+  Shift+A    Selected altitude, "armed" or "not armed", and the pitch mode.
+             The selected altitude is only captured when it is armed.
+  Shift+V    Vertical speed. In IAS or MACH it reads the speed the autopilot's
+             pitch is holding, which is not the autothrottle's speed.
+  Ctrl+0     The whole flight mode annunciator: autopilot, autothrottle, thrust,
+             roll, pitch, what is armed, and the warning lights beside it (no
+             autoland, autopilot trim, heading, horizon and ILS fail, monitor)
+
+Speeds:
+  Shift+1 to Shift+4   Speed bugs 1 to 4
+  Shift+5    V1, VR and V2 used for the takeoff call-outs
+
+Flight plan:
+  D          Distance to destination
+  Shift+D    Distance to top of descent. It is read from a CDU that shows it;
+             otherwise the first officer's CDU is taken to PROGRESS to find it.
+
+Altitude and airspeed:
+  Q          Altitude AGL
+  A          Altitude MSL
+  S          Indicated airspeed
+  T          True airspeed
+  G          Ground speed
+  M          Mach number
+  V          Vertical speed
+  H          Magnetic heading
+  U          True heading
+
+Aircraft:
+  F          Fuel: total and each tank
+  W          Gross weight in pounds
+  Shift+W    Gross weight in kilograms
+  L          Flaps: the lever, the real flap angle and the slats, each on its own,
+             and on the ground the takeoff flap selector
+  Shift+G    Landing gear lever and lights
+  B          Altimeter in inches and hectopascals, "standard" when it is. The first
+             officer's and standby altimeters are added when they differ.
+
+Displays:
+  Alt+E      Overhead annunciator: every warning message now lit, in words
+  Alt+S      Engine instruments: EPR, N1, N2, EGT and fuel flow for both engines
+  Alt+P      Read the PFD (AI vision, needs a Gemini or Claude API key)
+  Alt+N      Read the navigation display (AI vision)
+  Alt+D      Describe the outside scene (AI vision)
+
+Weather:
+  I          Wind
+  O          Outside temperature
+
+Position:
+  C          Nearest city
+
+Flying tools:
+  Ctrl+H     Hand Fly mode on or off
+  Ctrl+V     Visual Guidance on or off
+  Ctrl+T     Takeoff Assist on or off
+  Ctrl+D     Distance to the selected runway
+  Ctrl+I     ILS guidance report
+  Ctrl+Shift+R  Last landing rate
+  Ctrl+Shift+G  Last landing peak g-force
+  1 to 5     Read waypoint tracking slots 1 to 5
+
+Taxiing and surroundings:
+  Y          Taxi status
+  Ctrl+Y     Repeat the current taxi instruction
+  Alt+Y      Where Am I (taxiway, gate or runway)
+  Alt+L      Look Around (where you are, the apron or concourse you are in, and the nearest buildings with direction and distance)
+  Ctrl+Shift+L  Surroundings window (everything nearby as a list, with the airport's fuel and frequencies)
+                In its Frequencies list, Enter tunes the selected frequency into COM 1 standby
+                and Shift+Enter tunes it straight into COM 1 active; COM 1 is read back to confirm.
+  Alt+G      Nearest ground traffic
+
+Traffic and weather windows:
+  R          Tracked TCAS traffic
+  Ctrl+R     TCAS traffic window
+  Shift+R    Weather radar window
+  Shift+O    Open Volanta window (Volanta users and network pilots around you,
+             your Volanta friends and online ATC; also Extras > Volanta)
+
+Monitor Manager:
+  Ctrl+M     Choose which background announcements are spoken.
+
+First Officer:
+  Shift+C    First Officer window (flows and checklists)
+
+Time:
+  Z          Local time
+  Shift+Z    Zulu time
+
+Guides:
+  Shift+K    Open this Hotkey List
+
+VATSIM:
+  Alt+V      Mute or unmute VATSIM announcements (vPilot)
+
+INPUT MODE - Press left bracket to activate
+
+Typing a value (the knob is turned for you, then the window is read back):
+  Ctrl+H     Heading. Dialog buttons: heading select, heading hold, NAV, VOR LOC,
+             ILS and AUTOLAND.
+  Ctrl+S     Autothrottle speed: knots, or Mach as 0.76. Dialog buttons: SPD SEL,
+             MACH SEL, EPR LIM, FMS OVRD, autothrottle and IAS MACH.
+  Ctrl+A     Altitude. It is armed for you and "armed" or "not armed" is spoken.
+             Dialog buttons: arm, altitude hold, VNAV, VERT SPD, IAS MACH, autopilot.
+  Ctrl+V     Vertical speed. Vertical speed mode is engaged first.
+  Ctrl+B     Altimeters: hectopascals or inches. Sets all three. Dialog buttons:
+             standard, and the local pressure.
+  Ctrl+N     Radios: ILS frequency and course on BOTH receivers in one entry, for
+             example 110.30/271 (autoland needs both), NAV 1, NAV 2, ADF 1 and 2,
+             COM 1 and 2 (S swaps), and the transponder code.
+
+Flight guidance buttons:
+  Shift+A or Ctrl+O   Autopilot on or off
+  Ctrl+J     Autothrottle on or off
+  Ctrl+L     VOR LOC
+  Shift+P    ILS
+  Ctrl+1     Heading select (pull)      Shift+1    Heading hold (push)
+  Ctrl+2     Arm the altitude (pull)    Shift+2    Altitude hold
+  Ctrl+3     SPD SEL                    Shift+3    IAS MACH
+  Ctrl+4     VERT SPD                   Shift+4    VNAV
+  Ctrl+P     Autopilot window: every one of these plus AUTOLAND, NAV, TURB, MACH
+             SEL, EPR LIM, FMS OVRD, the thrust ratings, TO/GA and the two
+             disconnects, each with its live state.
+
+Flight planning and taxiing:
+  Shift+D    Select the destination runway
+  Shift+F    Waypoint tracking window
+  Shift+R    Runway teleport
+  Shift+G    Gate teleport
+  Shift+Y    Taxi Assist form
+  Y          Continue past the hold short point
+  Ctrl+Y     Stop taxi guidance
+  Shift+X    Landing exit planner
+
+CDU:
+  Shift+M    Open the CDU window (the FMS).
+               Ctrl+1-6      Left line select keys
+               Alt+1-6       Right line select keys
+               Type into the scratchpad field and press Enter
+               Alt+S                  Jump to the scratchpad field
+               Alt+Home               Back to the screen
+               Page Up, Page Down     Previous, next page
+               Backspace CLR, Delete DEL
+               Alt+I INIT REF, Alt+R RTE, Alt+L LEGS, Alt+D DEP ARR, Alt+T DIR INTC,
+               Alt+H HOLD, Alt+P PROG, Alt+F FIX, Alt+C CLB, Alt+Z CRZ,
+               Alt+N DES (VNAV on the Canadian Marconi unit), Alt+M MENU, Alt+E EXEC
+               Alt+U                  Change between the captain's and first
+                                      officer's CDU
+             On LEGS, speed and altitude limits are read in words ("at or above
+             6000 feet"); the FMS's own figures are called "predicted". The last line
+             names the lit lights: EXEC means a change is waiting and not active.
+
+EFB:
+  Shift+T    Open the tablet. The Pages list at the end goes straight to a page:
+             takeoff and landing performance, weight and balance, flight folder,
+             doors and stairs, ground services, maintenance, setup and airline
+             options, documents and the tablet's settings. Type into a field and press
+             Enter. Opening the window switches the captain's tablet on.
+             - "Get my latest SimBrief plan" (weight and balance, or flight folder) uses
+               the SimBrief name in this app's settings. Then press "Load a flight
+               plan into the tablet", and in the FMS enter the company route named.
+             - "Instant load" puts the fuel and payload in the aircraft.
+             - On a performance page, "Set the speed bugs" turns the bugs to the
+               results, and for takeoff also gives V1, VR and V2 to the call-outs.
+             - Documents opens Leonardo's manuals in your own PDF reader.
+             The Navigraph charts page is not covered.
+
+Autoland, in short:
+  1. Ctrl+N: the ILS frequency and course on both receivers.
+  2. Shift+P for ILS, or AUTOLAND in the Ctrl+P window, with the autopilot on.
+  3. "Localizer capture", "Glideslope capture", then "Land" as an ARMED mode, then
+     "Autoland" as the active one. ILS capture alone is not an autoland.
+  4. "No autoland" or "No flare" means it will not flare: take over.
+     During the self test on the ground NO AUTOLAND flashes normally.
+
+Spoken by themselves (all in Ctrl+M):
+  - Flight mode changes, autopilot and autothrottle on and off.
+  - Master warning and caution, fire, GPWS, windshear, reversers, brake
+    temperature, FMS message and EXEC lights as they light.
+  - Each new overhead annunciator message, in words.
+  - Switch, lever, gear, parking brake, spoiler and speedbrake changes.
+  - V1, Rotate and V2, from the FMS takeoff page, the tablet or the speeds window.
+  - Localizer alive and glideslope alive.
+
+Notes:
+  - Cockpit controls need the MobiFlight WASM module.
+  - Speed bugs move in steps of 2 knots.
+  - The panel "Altimeters and Speed Bugs" opens the window for the bugs, the call-out
+    speeds and the decision height; "Takeoff Computer" sets center of gravity, flap
+    and the stabilizer trim.

@@ -233,6 +233,12 @@ public class FoCutGuardSweepTests
         },
         () => new Md11State());
 
+    private static Profile<MSFSBlindAssist.FirstOfficer.Maddog.MaddogActionExecutor, MSFSBlindAssist.FirstOfficer.Maddog.MaddogStateEvaluator> Maddog() => new("Maddog X",
+        MSFSBlindAssist.FirstOfficer.Maddog.MaddogChecklistDefinitions.Build(),
+        MSFSBlindAssist.FirstOfficer.Maddog.MaddogFlowDefinitions.Build(),
+        (g, r) => LVar(new MSFSBlindAssist.FirstOfficer.Maddog.MaddogStateEvaluator(), g, r),
+        () => new MSFSBlindAssist.FirstOfficer.Maddog.MaddogStateEvaluator());
+
     private static Profile<MSFSBlindAssist.FirstOfficer.BBS757.Bbs757FoActionExecutor, B757State> Bbs757() => new("BlueBird 757",
         MSFSBlindAssist.FirstOfficer.BBS757.Bbs757FoChecklistDefinitions.Build(),
         MSFSBlindAssist.FirstOfficer.BBS757.Bbs757FoFlowDefinitions.Build(),
@@ -277,6 +283,9 @@ public class FoCutGuardSweepTests
     [Fact]
     public void BlueBird_757() => Sweep(Bbs757());
 
+    [Fact]
+    public void Maddog_X() => Sweep(Maddog());
+
     // ---- The flows that power the aircraft down or set it up cold open with BOTH guards ---------
 
     // The fields a guard wait reads: air/ground (the stock flag, the 737s' and 777's synthetic copy
@@ -312,6 +321,7 @@ public class FoCutGuardSweepTests
         AssertOpensWithGroundAndEnginesGuards(Pmdg777().Flows, "SECURE", "PMDG 777");
         AssertOpensWithGroundAndEnginesGuards(Md11().Flows, "SHUTDOWN", "MD-11");
         AssertOpensWithGroundAndEnginesGuards(Bbs757().Flows, "SECURE", "BlueBird 757");
+        AssertOpensWithGroundAndEnginesGuards(Maddog().Flows, "SECURE", "Maddog X");
     }
 
     [Fact]

@@ -12,6 +12,7 @@
 - `HorizonSim787Definition` — HorizonSim 787-9
 - `IFly737MAXDefinition` — iFly 737 MAX8
 - `TFDiMD11Definition` — TFDi MD-11
+- `MaddogXDefinition` — Leonardo Maddog X (MD-82, MD-83, MD-88)
 
 The reference for a new aircraft is the compiled template, `tests/MSFSBlindAssist.Tests/Walkthroughs/YourAircraftDefinition.cs`; the workflows that use it are in [adding-features.md](adding-features.md#workflow-5-adding-new-aircraft). A block below that uses the template's `Your…` names is a word-for-word copy of it, checked by `WalkthroughTemplateTests`. The other blocks are shortened copies of a real definition.
 

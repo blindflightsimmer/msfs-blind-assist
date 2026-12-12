@@ -1,0 +1,43 @@
+# Leonardo Maddog X — rules in full
+
+Each section is the complete text of one rule. Its one-line form, under the same ID, is in `.claude/rules/maddog.md`, which Claude Code loads when it reads the Maddog's code. Background: [docs/maddog.md](../maddog.md).
+
+## MDX-1
+
+- Write the Maddog only through `MaddogRpn` + `SendAsync`, one event per variable per frame, 90 ms apart and sequence-prefixed; a command parameter is 0-127 only. Judge a control by the variable it moves (`MoveAsync`), never by the write.
+- The module consumes one event per frame from `L:maddogEventIDParam` and from each `*_event` variable, so two writes in one frame are one write. A command is `16777216 * parameter + id`; above 127 the product leaves the signed 32-bit range and the command is lost. Nothing is echoed for a command that did nothing (an unpowered or guarded switch), so `MoveAsync` reads the control back and says when it did not move. The sequence prefix is there because two identical calculator strings in a row are dropped by MobiFlight. Measured live on the MD-82, 2026-12-12. → [maddog.md](../maddog.md)
+
+## MDX-2
+
+- Give a button a release ONLY when it is a hold-to-test button (`MaddogControl.Hold`): parameter 0 is a second press on every other Maddog button.
+- The terrain display went on and straight off again until the release was dropped. The hold-to-test buttons (fire loop test, annunciator test and others) are marked in the generated map. → [maddog.md](../maddog.md)
+
+## MDX-3
+
+- Never move the Maddog's parking brake, gear lever, fire handles, CSD disconnects, cargo discharge or trim stop switches from the First Officer or a probe: released, the aircraft rolls at idle.
+- Releasing the parking brake rolled the parked aircraft even with the engines at idle. The others cannot be undone in flight (a disconnected CSD stays disconnected, a fire handle shuts the engine down). `MaddogFoTests` pins the list the First Officer never writes. → [maddog.md](../maddog.md)
+
+## MDX-4
+
+- The Maddog's starter does not turn with the ignition selector on SYSTEM A: the First Officer starts on SYSTEM B, and picking a starter on A warns. Its EGT limits (`MaddogStartLaw`) are the simulator's measured ones, not the book's.
+- Measured twice on build 283: on SYSTEM A the start valve light comes on and N2 stays at zero; OFF, B, BOTH and OVERRIDE turn. The aircraft exports no EGT, so the stock figure is read: a normal start peaks at 567 and idles at 538, above the book's 475 and 480, and the book's limits aborted a healthy start. `MaddogStartLaw` uses 625 and 590. → [maddog.md](../maddog.md)
+
+## MDX-5
+
+- Altitude SELECTED is not altitude ARMED on the Maddog: turning the knob disarms it. Every altitude readout says "armed" or "not armed", and the altitude entry arms it and reads that back.
+- Only an armed altitude is captured. The armed window is the flight mode annunciator's own (`FmaArmPitch` 5 or 6). In the same way VERT SPD is engaged before a value is turned, because the wheel sets whatever pitch mode is flying, and in IAS or MACH the autopilot holds its own speed, not the autothrottle's. → [maddog.md](../maddog.md)
+
+## MDX-6
+
+- Read the Maddog's altimeters from their own digit drums (`HgStrip`), never `KOHLSMAN SETTING HG:2` or `:3`, which are dead. Its knobs accelerate, so turn them slowly and read back after each burst (`TurnBaroAsync`, `KnobNotches`).
+- Slow altimeter notches (about 220 ms apart) move 0.005 inches, quick ones 0.04. Light knobs: 1.5 for the first notch, 12 for each one 90 ms behind it, about 2 at 160 ms; the EFIS brightness knobs stop at 75. Picks on one control run one at a time and the latest wins (`LatestAsync`), because arrowing through a list picks every position on the way. → [maddog.md](../maddog.md)
+
+## MDX-7
+
+- The Maddog tablet never says which page it shows: `MaddogEfbBridge` navigates itself, from home. Command 70111 (power) is a TOGGLE whatever its parameter: send it only while `IsAwake` reads the tablet dark.
+- The tablet is read from the module's NanoVG context (`NvgContextReader`, read-only). Captions are part of page pictures, only values are text, so each page is a table of places (`MaddogEfbPages`). It is pressed through the tablet canvas's own mouse handlers in the Coherent view, and typed into with command 70113. Pressed at a bad moment the tablet stays black with its tiles drawn and dead to touch; the same press recovers it. → [maddog.md](../maddog.md)
+
+## MDX-8
+
+- Find the Maddog's annunciator messages by structure (`MaddogMemory`), read-only, never at a fixed address: the MD-82, MD-83 and MD-88 are three modules and every update moves them.
+- The messages are not exported. The table is found by its first text and its record shape (85 messages; 87 on the MD-83). Not found after an update means no messages are spoken; everything else keeps working. `NvgContextReader` finds the simulator's drawing contexts the same way. → [maddog.md](../maddog.md)

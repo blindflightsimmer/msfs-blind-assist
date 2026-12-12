@@ -155,6 +155,7 @@ Several aircraft get spoken *"V1"*, *"Rotate"* and *"V2"* calls on the takeoff r
 | FlyByWire A380 | BA | The PERF page |
 | iFly 737 MAX 8 | BA | The FMC |
 | TFDi MD-11 | BA, plus *"N1 70 percent"* | The FMS |
+| Leonardo Maddog X | BA | The FMS takeoff page, the tablet or the speeds window |
 | Fenix A320 | BA (the Fenix also calls *"V1"* itself, so you hear it twice) | The MCDU PERF TAKE OFF page |
 
 </div>

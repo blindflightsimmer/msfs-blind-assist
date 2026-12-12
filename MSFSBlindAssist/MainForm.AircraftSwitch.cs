@@ -159,6 +159,7 @@ public partial class MainForm
             "IFLY_737MAX8" => new IFly737MAXDefinition(),
             "TFDI_MD11" => new TFDiMD11Definition(),
             "BBS_757" => new BBS757Definition(),
+            MaddogXDefinition.Code => new MaddogXDefinition(),
             // Future aircraft will be added here
             _ => new FlyByWireA320Definition() // Default to A320
         };
@@ -324,8 +325,9 @@ public partial class MainForm
                 }
                 EnsurePMDGProgPageMonitor();
             }
-            else if (currentAircraft?.AircraftCode == "TFDI_MD11")
+            else if (currentAircraft is TFDiMD11Definition or MaddogXDefinition)
             {
+                // (The Maddog X likewise: its two CDU screens are client data areas of its own.)
                 // The MD-11 is NOT an IPMDGAircraft, but it still reads a SimConnect client data
                 // area — its MCDU text export. InitializePMDG is the shared client-data hook (it
                 // registers the MD11MCDU manager); without this call the manager is never created
@@ -1159,7 +1161,7 @@ public partial class MainForm
         // Not `newAircraft?.` — every caller passes a freshly constructed definition and this method
         // dereferences the parameter unconditionally hundreds of lines earlier. The null-conditional
         // told the compiler otherwise, which is what put a CS8602 on the plain dereference below it.
-        if ((newAircraft is IPMDGAircraft || newAircraft.AircraftCode == "TFDI_MD11")
+        if ((newAircraft is IPMDGAircraft or TFDiMD11Definition or MaddogXDefinition)
             && simConnectManager.IsConnected)
         {
             simConnectManager.InitializePMDG(newAircraft);
@@ -1328,6 +1330,7 @@ public partial class MainForm
         ifly737MaxMenuItem.Checked = false;
         tfdiMd11MenuItem.Checked = false;
         bbs757MenuItem.Checked = false;
+        maddogMenuItem.Checked = false;
 
         // Set the check on the current aircraft's menu item.
         // NOTE: HeadwindA330Definition derives from FlyByWireA320Definition, so it MUST
@@ -1371,6 +1374,10 @@ public partial class MainForm
         else if (currentAircraft is BBS757Definition)
         {
             bbs757MenuItem.Checked = true;
+        }
+        else if (currentAircraft is MaddogXDefinition)
+        {
+            maddogMenuItem.Checked = true;
         }
     }
 

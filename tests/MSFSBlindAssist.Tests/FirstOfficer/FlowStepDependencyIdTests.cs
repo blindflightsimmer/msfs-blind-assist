@@ -27,7 +27,7 @@ public class FlowStepDependencyIdTests
     {
         new object[] { "PMDG 737" }, new object[] { "PMDG 777" }, new object[] { "Fenix A320" },
         new object[] { "FBW A32NX" }, new object[] { "FBW A380" }, new object[] { "Headwind A330" },
-        new object[] { "iFly 737 MAX8" }, new object[] { "BlueBird 757" },
+        new object[] { "iFly 737 MAX8" }, new object[] { "BlueBird 757" }, new object[] { "Maddog X" },
     };
 
     // (flow id, ordered steps as (id, requiresStepId, requiresStepSkipText)) for one profile.
@@ -42,6 +42,7 @@ public class FlowStepDependencyIdTests
             "Headwind A330" => Project(HwA330.HwA330FlowDefinitions.Build()),
             "iFly 737 MAX8" => Project(IFly737.IFly737FlowDefinitions.Build()),
             "BlueBird 757" => Project(B757.Bbs757FoFlowDefinitions.Build()),
+            "Maddog X" => Project(MSFSBlindAssist.FirstOfficer.Maddog.MaddogFlowDefinitions.Build()),
             _ => throw new System.ArgumentException(profile),
         };
 

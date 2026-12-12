@@ -977,3 +977,12 @@ its phase and auto managers run whether the window is visible or hidden (Escape 
 apply from then on. Escape or closing the window gives focus back to the window it was opened
 from, usually the simulator (`NativeForeground`, which exists because the CLR refuses a P/Invoke in
 a generic type).
+
+## Leonardo Maddog X
+
+**Leonardo Maddog X (MD-82, MD-83, MD-88) First Officer (2026-12-12):** `FirstOfficer/Maddog/`, registered for `LSH_MADDOG`. Eighteen flows and the
+read-back checklists from Leonardo's normal procedures and expanded checklist. Every write goes through `MaddogXDefinition.MoveAsync`, the panels' own
+path, and is read back. The engine start is `MaddogStartLaw`, one engine at a time, right first: fuel on at maximum motoring, starter off at 40
+percent, and the manual's abort cases; its temperature limits are the simulator's own, measured. It never moves the parking brake, gear lever, fire handles, CSD disconnects, cargo
+discharge or trim stop switches. The whole ground cycle has been run live on the MD-82; nothing has been flown.
+Plan: [maddog-first-officer-test-plan.md](maddog-first-officer-test-plan.md). Pinned by `MaddogFoTests`.

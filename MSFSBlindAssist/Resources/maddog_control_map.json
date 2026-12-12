@@ -1,0 +1,7068 @@
+{
+ "generator": "tools/maddog-gen/generate.py",
+ "package_version": "2.1.283",
+ "sections": [
+  {
+   "name": "Glareshield",
+   "panels": [
+    "Warnings",
+    "Thrust Rating Panel",
+    "EFIS Captain",
+    "EFIS First Officer",
+    "Exterior Lights"
+   ]
+  },
+  {
+   "name": "Overhead",
+   "panels": [
+    "Electrical",
+    "Ground Service",
+    "APU",
+    "Fuel and Ignition",
+    "Engine Start",
+    "Anti-Ice",
+    "Air Conditioning",
+    "Pressurization",
+    "Signs and Emergency Lights",
+    "Interior Lights",
+    "Flight Controls and Warning Tests",
+    "Transfer Selectors",
+    "Door and Calls",
+    "Recorders",
+    "Fire Detection",
+    "Cargo Fire"
+   ]
+  },
+  {
+   "name": "Main Instrument Panel",
+   "panels": [
+    "Overhead Annunciator",
+    "Hydraulics",
+    "Landing Gear and Brakes",
+    "Engine Instruments",
+    "Fire Handles"
+   ]
+  },
+  {
+   "name": "Pedestal",
+   "panels": [
+    "Flaps, Slats and Spoilers",
+    "Autobrake",
+    "Fuel Levers and Crossfeeds",
+    "Trim",
+    "Weather Radar",
+    "Transponder and TCAS",
+    "ADF Receivers",
+    "Audio Captain",
+    "Audio First Officer"
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "key": "MDX_B_MASTER_WARN",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Master warning reset",
+   "kind": "button",
+   "click": "CM1_glear:1"
+  },
+  {
+   "key": "MDX_B_MASTER_CAUT",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Master caution reset",
+   "kind": "button",
+   "click": "CM1_glear:2"
+  },
+  {
+   "key": "MDX_B_FMA_RESET",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "FMA reset",
+   "kind": "button",
+   "set": 70059,
+   "param": 1
+  },
+  {
+   "key": "MDX_B_GS_INHIBIT",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Below glideslope inhibit",
+   "kind": "button",
+   "click": "CM1_belowgs:0"
+  },
+  {
+   "key": "MDX_B_STICK_PUSHER",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Stick pusher inhibit",
+   "kind": "button",
+   "click": "CM1_glear:3"
+  },
+  {
+   "key": "MDX_B_FIRE_BELL_OFF",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Fire bell off",
+   "kind": "button",
+   "click": "fire:3",
+   "hold": 300
+  },
+  {
+   "key": "MDX_CM1_masterwarn_adv1",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Master warning",
+   "kind": "status",
+   "var": "CM1_masterwarn_adv1"
+  },
+  {
+   "key": "MDX_CM1_mastercaut_adv1",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Master caution",
+   "kind": "status",
+   "var": "CM1_mastercaut_adv1"
+  },
+  {
+   "key": "MDX_CM1_stickpush_adv1",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Stick pusher",
+   "kind": "status",
+   "var": "CM1_stickpush_adv1"
+  },
+  {
+   "key": "MDX_CM1_belowgs_adv1",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Below glideslope",
+   "kind": "status",
+   "var": "CM1_belowgs_adv1"
+  },
+  {
+   "key": "MDX_CM1_gpws_adv1",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "GPWS pull up",
+   "kind": "status",
+   "var": "CM1_gpws_adv1"
+  },
+  {
+   "key": "MDX_CM1_wndshr_adv1",
+   "section": "Glareshield",
+   "panel": "Warnings",
+   "label": "Windshear",
+   "kind": "status",
+   "var": "CM1_wndshr_adv1"
+  },
+  {
+   "key": "MDX_B_TRP_TO",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Takeoff thrust rating select",
+   "kind": "button",
+   "set": 69740,
+   "param": 1
+  },
+  {
+   "key": "MDX_B_TRP_TOFLX",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Takeoff flex thrust rating select",
+   "kind": "button",
+   "set": 69740,
+   "param": 2
+  },
+  {
+   "key": "MDX_B_TRP_GA",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Go around thrust rating select",
+   "kind": "button",
+   "set": 69740,
+   "param": 6
+  },
+  {
+   "key": "MDX_B_TRP_MCT",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Maximum continuous thrust rating select",
+   "kind": "button",
+   "set": 69740,
+   "param": 5
+  },
+  {
+   "key": "MDX_B_TRP_CL",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Climb thrust rating select",
+   "kind": "button",
+   "set": 69740,
+   "param": 3
+  },
+  {
+   "key": "MDX_B_TRP_CR",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Cruise thrust rating select",
+   "kind": "button",
+   "set": 69740,
+   "param": 4
+  },
+  {
+   "key": "MDX_B_TRP_EPRSEL",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "EPR select thrust rating select",
+   "kind": "button",
+   "set": 69740,
+   "param": 7
+  },
+  {
+   "key": "MDX_B_TRP_TEMP_UP",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Assumed temperature or EPR, up one",
+   "kind": "button",
+   "click": "trp:0",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_TRP_TEMP_DN",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Assumed temperature or EPR, down one",
+   "kind": "button",
+   "click": "trp:0",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_TRP_TEST",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Thrust rating panel test",
+   "kind": "button",
+   "click": "trp:7",
+   "hold": 1500
+  },
+  {
+   "key": "MDX_trp_to_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Takeoff rating",
+   "kind": "status",
+   "var": "trp_to_adv1"
+  },
+  {
+   "key": "MDX_trp_toflx_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Takeoff flex rating",
+   "kind": "status",
+   "var": "trp_toflx_adv1"
+  },
+  {
+   "key": "MDX_trp_ga_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Go around rating",
+   "kind": "status",
+   "var": "trp_ga_adv1"
+  },
+  {
+   "key": "MDX_trp_mct_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Maximum continuous rating",
+   "kind": "status",
+   "var": "trp_mct_adv1"
+  },
+  {
+   "key": "MDX_trp_cl_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Climb rating",
+   "kind": "status",
+   "var": "trp_cl_adv1"
+  },
+  {
+   "key": "MDX_trp_cr_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Cruise rating",
+   "kind": "status",
+   "var": "trp_cr_adv1"
+  },
+  {
+   "key": "MDX_trp_eprsel_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "EPR select rating",
+   "kind": "status",
+   "var": "trp_eprsel_adv1"
+  },
+  {
+   "key": "MDX_trp_nomode_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "No mode light",
+   "kind": "status",
+   "var": "trp_nomode_adv1"
+  },
+  {
+   "key": "MDX_art_guard1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Automatic reserve thrust guard",
+   "kind": "select",
+   "var": "art_guard1",
+   "click": "art:0",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed"
+    },
+    {
+     "value": 1,
+     "label": "Open"
+    }
+   ]
+  },
+  {
+   "key": "MDX_art_switch1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Automatic reserve thrust",
+   "kind": "select",
+   "var": "art_switch1",
+   "click": "art:1",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Auto"
+    },
+    {
+     "value": 1,
+     "label": "Off"
+    }
+   ]
+  },
+  {
+   "key": "MDX_art_ready_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Automatic reserve thrust ready",
+   "kind": "status",
+   "var": "art_ready_adv1"
+  },
+  {
+   "key": "MDX_art_fired_adv1",
+   "section": "Glareshield",
+   "panel": "Thrust Rating Panel",
+   "label": "Automatic reserve thrust on",
+   "kind": "status",
+   "var": "art_fired_adv1"
+  },
+  {
+   "key": "MDX_CM1_ctrl_mode_knob1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Navigation display mode",
+   "kind": "select",
+   "var": "CM1_ctrl_mode_knob1",
+   "set": 69912,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Rose",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Arc",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Map",
+     "param": 2
+    },
+    {
+     "value": 3,
+     "label": "Plan",
+     "param": 3
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_ctrl_range_knob1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Navigation display range",
+   "kind": "select",
+   "var": "CM1_ctrl_range_knob1",
+   "set": 69911,
+   "positions": [
+    {
+     "value": 0,
+     "label": "10 miles",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "20 miles",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "40 miles",
+     "param": 2
+    },
+    {
+     "value": 3,
+     "label": "80 miles",
+     "param": 3
+    },
+    {
+     "value": 4,
+     "label": "160 miles",
+     "param": 4
+    },
+    {
+     "value": 5,
+     "label": "320 miles",
+     "param": 5
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_ctrl_navrad_switch1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Navigation source",
+   "kind": "select",
+   "var": "CM1_ctrl_navrad_switch1",
+   "set": 70010,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Navigation",
+     "param": 1
+    },
+    {
+     "value": 1,
+     "label": "Radio",
+     "param": 0
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_ctrl_adf1_knob1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "ADF 1 pointer",
+   "kind": "select",
+   "var": "CM1_ctrl_adf1_knob1",
+   "set": 69913,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_ctrl_adf2_knob1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "ADF 2 pointer",
+   "kind": "select",
+   "var": "CM1_ctrl_adf2_knob1",
+   "set": 69914,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_ctrl_WPT_adv1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Waypoints on the display",
+   "kind": "select",
+   "var": "CM1_ctrl_WPT_adv1",
+   "set": 69915,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_ctrl_DATA_adv1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Route data on the display",
+   "kind": "select",
+   "var": "CM1_ctrl_DATA_adv1",
+   "set": 69916,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_ctrl_ARPT_adv1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Airports on the display",
+   "kind": "select",
+   "var": "CM1_ctrl_ARPT_adv1",
+   "set": 69917,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_ctrl_NAID_adv1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Navaids on the display",
+   "kind": "select",
+   "var": "CM1_ctrl_NAID_adv1",
+   "set": 69918,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_CM1_DH_UP",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Decision height up one",
+   "kind": "button",
+   "click": "CM1_efisctrl:0",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_CM1_DH_DN",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Decision height down one",
+   "kind": "button",
+   "click": "CM1_efisctrl:0",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_CM1_EFIS_TEST",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "EFIS test",
+   "kind": "button",
+   "click": "CM1_efisctrl:4",
+   "hold": 1500
+  },
+  {
+   "key": "MDX_CM1_rmi_switch1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "RMI single pointer",
+   "kind": "select",
+   "var": "CM1_rmi_switch1",
+   "set": 69945,
+   "positions": [
+    {
+     "value": 0,
+     "label": "VOR",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "ADF",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_rmi_switch2",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "RMI double pointer",
+   "kind": "select",
+   "var": "CM1_rmi_switch2",
+   "set": 69946,
+   "positions": [
+    {
+     "value": 0,
+     "label": "VOR",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "ADF",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_staticair_switch1",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Static air",
+   "kind": "select",
+   "var": "CM1_staticair_switch1",
+   "click": "CM1_lateral:9",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Normal"
+    },
+    {
+     "value": 1,
+     "label": "Alternate"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_efisctrl_knob4",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "PFD brightness",
+   "kind": "level",
+   "var": "CM1_efisctrl_knob4",
+   "click": "CM1_efisctrl:3",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 19,
+     "label": "25 percent"
+    },
+    {
+     "value": 38,
+     "label": "50 percent"
+    },
+    {
+     "value": 57,
+     "label": "75 percent"
+    },
+    {
+     "value": 75,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_efisctrl_knob2",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Navigation display brightness",
+   "kind": "level",
+   "var": "CM1_efisctrl_knob2",
+   "click": "CM1_efisctrl:1",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 19,
+     "label": "25 percent"
+    },
+    {
+     "value": 38,
+     "label": "50 percent"
+    },
+    {
+     "value": 57,
+     "label": "75 percent"
+    },
+    {
+     "value": 75,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_efisctrl_knob3",
+   "section": "Glareshield",
+   "panel": "EFIS Captain",
+   "label": "Weather radar picture brightness",
+   "kind": "level",
+   "var": "CM1_efisctrl_knob3",
+   "click": "CM1_efisctrl:2",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 19,
+     "label": "25 percent"
+    },
+    {
+     "value": 38,
+     "label": "50 percent"
+    },
+    {
+     "value": 57,
+     "label": "75 percent"
+    },
+    {
+     "value": 75,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_ctrl_mode_knob1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Navigation display mode",
+   "kind": "select",
+   "var": "CM2_ctrl_mode_knob1",
+   "set": 69924,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Rose",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Arc",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Map",
+     "param": 2
+    },
+    {
+     "value": 3,
+     "label": "Plan",
+     "param": 3
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_ctrl_range_knob1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Navigation display range",
+   "kind": "select",
+   "var": "CM2_ctrl_range_knob1",
+   "set": 69923,
+   "positions": [
+    {
+     "value": 0,
+     "label": "10 miles",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "20 miles",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "40 miles",
+     "param": 2
+    },
+    {
+     "value": 3,
+     "label": "80 miles",
+     "param": 3
+    },
+    {
+     "value": 4,
+     "label": "160 miles",
+     "param": 4
+    },
+    {
+     "value": 5,
+     "label": "320 miles",
+     "param": 5
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_ctrl_navrad_switch1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Navigation source",
+   "kind": "select",
+   "var": "CM2_ctrl_navrad_switch1",
+   "set": 70011,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Navigation",
+     "param": 1
+    },
+    {
+     "value": 1,
+     "label": "Radio",
+     "param": 0
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_ctrl_adf1_knob1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "ADF 1 pointer",
+   "kind": "select",
+   "var": "CM2_ctrl_adf1_knob1",
+   "set": 69925,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_ctrl_adf2_knob1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "ADF 2 pointer",
+   "kind": "select",
+   "var": "CM2_ctrl_adf2_knob1",
+   "set": 69926,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_ctrl_WPT_adv1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Waypoints on the display",
+   "kind": "select",
+   "var": "CM2_ctrl_WPT_adv1",
+   "set": 69927,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_ctrl_DATA_adv1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Route data on the display",
+   "kind": "select",
+   "var": "CM2_ctrl_DATA_adv1",
+   "set": 69928,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_ctrl_ARPT_adv1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Airports on the display",
+   "kind": "select",
+   "var": "CM2_ctrl_ARPT_adv1",
+   "set": 69929,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_ctrl_NAID_adv1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Navaids on the display",
+   "kind": "select",
+   "var": "CM2_ctrl_NAID_adv1",
+   "set": 69930,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_CM2_DH_UP",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Decision height up one",
+   "kind": "button",
+   "click": "CM2_efisctrl:0",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_CM2_DH_DN",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Decision height down one",
+   "kind": "button",
+   "click": "CM2_efisctrl:0",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_CM2_EFIS_TEST",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "EFIS test",
+   "kind": "button",
+   "click": "CM2_efisctrl:4",
+   "hold": 1500
+  },
+  {
+   "key": "MDX_CM2_rmi_switch1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "RMI single pointer",
+   "kind": "select",
+   "var": "CM2_rmi_switch1",
+   "set": 69947,
+   "positions": [
+    {
+     "value": 0,
+     "label": "VOR",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "ADF",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_rmi_switch2",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "RMI double pointer",
+   "kind": "select",
+   "var": "CM2_rmi_switch2",
+   "set": 69948,
+   "positions": [
+    {
+     "value": 0,
+     "label": "VOR",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "ADF",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_staticair_switch1",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Static air",
+   "kind": "select",
+   "var": "CM2_staticair_switch1",
+   "click": "CM2_lateral:9",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Normal"
+    },
+    {
+     "value": 1,
+     "label": "Alternate"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_efisctrl_knob4",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "PFD brightness",
+   "kind": "level",
+   "var": "CM2_efisctrl_knob4",
+   "click": "CM2_efisctrl:3",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 19,
+     "label": "25 percent"
+    },
+    {
+     "value": 38,
+     "label": "50 percent"
+    },
+    {
+     "value": 57,
+     "label": "75 percent"
+    },
+    {
+     "value": 75,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_efisctrl_knob2",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Navigation display brightness",
+   "kind": "level",
+   "var": "CM2_efisctrl_knob2",
+   "click": "CM2_efisctrl:1",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 19,
+     "label": "25 percent"
+    },
+    {
+     "value": 38,
+     "label": "50 percent"
+    },
+    {
+     "value": 57,
+     "label": "75 percent"
+    },
+    {
+     "value": 75,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_efisctrl_knob3",
+   "section": "Glareshield",
+   "panel": "EFIS First Officer",
+   "label": "Weather radar picture brightness",
+   "kind": "level",
+   "var": "CM2_efisctrl_knob3",
+   "click": "CM2_efisctrl:2",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 19,
+     "label": "25 percent"
+    },
+    {
+     "value": 38,
+     "label": "50 percent"
+    },
+    {
+     "value": 57,
+     "label": "75 percent"
+    },
+    {
+     "value": 75,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_winglightl_switch1",
+   "section": "Glareshield",
+   "panel": "Exterior Lights",
+   "label": "Left wing landing light",
+   "kind": "select",
+   "var": "CM1_winglightl_switch1",
+   "set": 69642,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Retracted",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Extended, off",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Extended, on",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_winglightr_switch1",
+   "section": "Glareshield",
+   "panel": "Exterior Lights",
+   "label": "Right wing landing light",
+   "kind": "select",
+   "var": "CM1_winglightr_switch1",
+   "set": 69643,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Retracted",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Extended, off",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Extended, on",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_noselight_switch1",
+   "section": "Glareshield",
+   "panel": "Exterior Lights",
+   "label": "Nose lights",
+   "kind": "select",
+   "var": "CM1_noselight_switch1",
+   "set": 69644,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Dim",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Bright",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_floodlightl_switch1",
+   "section": "Glareshield",
+   "panel": "Exterior Lights",
+   "label": "Left ground flood light",
+   "kind": "select",
+   "var": "CM2_floodlightl_switch1",
+   "set": 69645,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_floodlightr_switch1",
+   "section": "Glareshield",
+   "panel": "Exterior Lights",
+   "label": "Right ground flood light",
+   "kind": "select",
+   "var": "CM2_floodlightr_switch1",
+   "set": 69646,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_wingnacl_switch1",
+   "section": "Glareshield",
+   "panel": "Exterior Lights",
+   "label": "Wing and nacelle lights",
+   "kind": "select",
+   "var": "CM2_wingnacl_switch1",
+   "set": 69647,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Right only",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Both",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_anticollision_switch1",
+   "section": "Glareshield",
+   "panel": "Exterior Lights",
+   "label": "Anti-collision light",
+   "kind": "select",
+   "var": "CM2_anticollision_switch1",
+   "set": 69648,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_strobe_switch1",
+   "section": "Glareshield",
+   "panel": "Exterior Lights",
+   "label": "Position and strobe lights",
+   "kind": "select",
+   "var": "CM2_strobe_switch1",
+   "set": 69649,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Position",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Position and strobe",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_logo_light_switch1",
+   "section": "Glareshield",
+   "panel": "Exterior Lights",
+   "label": "Logo lights",
+   "kind": "select",
+   "var": "ovhd_logo_light_switch1",
+   "set": 69650,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_batt_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Battery",
+   "kind": "select",
+   "var": "ovhd_batt_switch1",
+   "set": 69833,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "On and locked",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_L_gen_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Left generator",
+   "kind": "select",
+   "var": "ovhd_L_gen_switch1",
+   "click": "overhead:30",
+   "set": 69816,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Reset",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "On",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_gen_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Right generator",
+   "kind": "select",
+   "var": "ovhd_R_gen_switch1",
+   "click": "overhead:32",
+   "set": 69818,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Reset",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "On",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_apu_gen_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "APU generator",
+   "kind": "select",
+   "var": "ovhd_apu_gen_switch1",
+   "click": "overhead:31",
+   "set": 69817,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Reset",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_L_apu_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "APU power, left bus",
+   "kind": "select",
+   "var": "ovhd_L_apu_switch1",
+   "set": 69820,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_apu_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "APU power, right bus",
+   "kind": "select",
+   "var": "ovhd_R_apu_switch1",
+   "set": 69821,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_L_ext_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "External power, left bus",
+   "kind": "select",
+   "var": "ovhd_L_ext_switch1",
+   "set": 69822,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_ext_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "External power, right bus",
+   "kind": "select",
+   "var": "ovhd_R_ext_switch1",
+   "set": 69823,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ac_busxtie_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "AC bus crosstie",
+   "kind": "select",
+   "var": "ovhd_ac_busxtie_switch1",
+   "set": 69825,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Auto",
+     "param": 1
+    },
+    {
+     "value": 1,
+     "label": "Open",
+     "param": 0
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_dc_busxtie_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "DC bus crosstie",
+   "kind": "select",
+   "var": "ovhd_dc_busxtie_switch1",
+   "set": 69826,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Open",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Closed",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_galley_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Galley power",
+   "kind": "select",
+   "var": "ovhd_galley_switch1",
+   "set": 69824,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_emerg_pwr_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Emergency power",
+   "kind": "select",
+   "var": "ovhd_emerg_pwr_switch1",
+   "set": 69835,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ac_volts_sel_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "AC and DC meter selector",
+   "kind": "select",
+   "var": "ovhd_ac_volts_sel_switch1",
+   "set": 69819,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Position 1",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Position 2",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Position 3",
+     "param": 2
+    },
+    {
+     "value": 3,
+     "label": "Position 4",
+     "param": 3
+    },
+    {
+     "value": 4,
+     "label": "Position 5",
+     "param": 4
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_L_csd_guard_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Left CSD disconnect guard",
+   "kind": "select",
+   "var": "ovhd_L_csd_guard_switch1",
+   "click": "overhead:25",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed"
+    },
+    {
+     "value": 1,
+     "label": "Open"
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_CSD_L",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Left CSD disconnect (cannot be reconnected in flight)",
+   "kind": "button",
+   "click": "overhead:26",
+   "hold": 600
+  },
+  {
+   "key": "MDX_ovhd_R_csd_guard_switch1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Right CSD disconnect guard",
+   "kind": "select",
+   "var": "ovhd_R_csd_guard_switch1",
+   "click": "overhead:27",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed"
+    },
+    {
+     "value": 1,
+     "label": "Open"
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_CSD_R",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Right CSD disconnect (cannot be reconnected in flight)",
+   "kind": "button",
+   "click": "overhead:28",
+   "hold": 600
+  },
+  {
+   "key": "MDX_B_XTIE_RESET",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "AC crosstie lockout reset",
+   "kind": "button",
+   "set": 70014,
+   "param": 1
+  },
+  {
+   "key": "MDX_ovhd_apu_bus_adv1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "APU power available",
+   "kind": "status",
+   "var": "ovhd_apu_bus_adv1"
+  },
+  {
+   "key": "MDX_ovhd_ext_bus_adv1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "External power available",
+   "kind": "status",
+   "var": "ovhd_ext_bus_adv1"
+  },
+  {
+   "key": "MDX_ovhd_L_apu_bus_adv1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Left bus on APU",
+   "kind": "status",
+   "var": "ovhd_L_apu_bus_adv1"
+  },
+  {
+   "key": "MDX_ovhd_R_apu_bus_adv1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Right bus on APU",
+   "kind": "status",
+   "var": "ovhd_R_apu_bus_adv1"
+  },
+  {
+   "key": "MDX_ovhd_L_ext_bus_adv1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Left bus on external power",
+   "kind": "status",
+   "var": "ovhd_L_ext_bus_adv1"
+  },
+  {
+   "key": "MDX_ovhd_R_ext_bus_adv1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Right bus on external power",
+   "kind": "status",
+   "var": "ovhd_R_ext_bus_adv1"
+  },
+  {
+   "key": "MDX_ovhd_emerg_pwr_adv1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "Emergency power in use",
+   "kind": "status",
+   "var": "ovhd_emerg_pwr_adv1"
+  },
+  {
+   "key": "MDX_ovhd_acvolts_needle1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "AC volts",
+   "kind": "status",
+   "var": "ovhd_acvolts_needle1",
+   "unit": "volts"
+  },
+  {
+   "key": "MDX_ovhd_freq_cps_needle1",
+   "section": "Overhead",
+   "panel": "Electrical",
+   "label": "AC frequency",
+   "kind": "status",
+   "var": "ovhd_freq_cps_needle1",
+   "unit": "hertz"
+  },
+  {
+   "key": "MDX_ovhd_gnd_apu_switch1",
+   "section": "Overhead",
+   "panel": "Ground Service",
+   "label": "Ground service bus from APU",
+   "kind": "select",
+   "var": "ovhd_gnd_apu_switch1",
+   "set": 69793,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_gnd_ext_switch1",
+   "section": "Overhead",
+   "panel": "Ground Service",
+   "label": "Ground service bus from external power",
+   "kind": "select",
+   "var": "ovhd_gnd_ext_switch1",
+   "set": 69794,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_interphone_switch1",
+   "section": "Overhead",
+   "panel": "Ground Service",
+   "label": "Maintenance interphone",
+   "kind": "select",
+   "var": "ovhd_interphone_switch1",
+   "set": 69795,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_gnd_apu_avail_adv1",
+   "section": "Overhead",
+   "panel": "Ground Service",
+   "label": "APU power available to ground service",
+   "kind": "status",
+   "var": "ovhd_gnd_apu_avail_adv1"
+  },
+  {
+   "key": "MDX_ovhd_gnd_ext_avail_adv1",
+   "section": "Overhead",
+   "panel": "Ground Service",
+   "label": "External power available to ground service",
+   "kind": "status",
+   "var": "ovhd_gnd_ext_avail_adv1"
+  },
+  {
+   "key": "MDX_ovhd_gnd_apu_adv1",
+   "section": "Overhead",
+   "panel": "Ground Service",
+   "label": "Ground service on APU",
+   "kind": "status",
+   "var": "ovhd_gnd_apu_adv1"
+  },
+  {
+   "key": "MDX_ovhd_gnd_ext_adv1",
+   "section": "Overhead",
+   "panel": "Ground Service",
+   "label": "Ground service on external power",
+   "kind": "status",
+   "var": "ovhd_gnd_ext_adv1"
+  },
+  {
+   "key": "MDX_ovhd_apu_master_switch1",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU master",
+   "kind": "select",
+   "var": "ovhd_apu_master_switch1",
+   "set": 69831,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Run",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Start",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_apu_air_switch1",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU air",
+   "kind": "select",
+   "var": "ovhd_apu_air_switch1",
+   "set": 69830,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Air conditioning colder",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_apu_prof_switch1",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU profile",
+   "kind": "select",
+   "var": "ovhd_apu_prof_switch1",
+   "set": 69834,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Normal",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Economy",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_apu_doors_guard_switch1",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU doors guard",
+   "kind": "select",
+   "var": "ovhd_apu_doors_guard_switch1",
+   "click": "overhead:44",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed"
+    },
+    {
+     "value": 100,
+     "label": "Open"
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_apu_doors_switch1",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU doors",
+   "kind": "select",
+   "var": "ovhd_apu_doors_switch1",
+   "set": 69832,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Position 1",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Position 2",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Position 3",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_apu_fire_cont_switch1",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU fire control",
+   "kind": "select",
+   "var": "ovhd_apu_fire_cont_switch1",
+   "click": "overhead:47",
+   "set": 69829,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 1
+    },
+    {
+     "value": 0,
+     "label": "Off and agent arm",
+     "param": 0
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_APU_AGENT1",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU fire agent 1 discharge",
+   "kind": "button",
+   "click": "overhead:48"
+  },
+  {
+   "key": "MDX_B_APU_AGENT2",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU fire agent 2 discharge",
+   "kind": "button",
+   "click": "overhead:49"
+  },
+  {
+   "key": "MDX_ovhd_apu_temp_needle1",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU exhaust temperature gauge",
+   "kind": "status",
+   "var": "ovhd_apu_temp_needle1",
+   "unit": "number"
+  },
+  {
+   "key": "MDX_ovhd_apu_needle2",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU speed gauge",
+   "kind": "status",
+   "var": "ovhd_apu_needle2",
+   "unit": "percent"
+  },
+  {
+   "key": "MDX_eoap_b_adv3",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU starter on",
+   "kind": "status",
+   "var": "eoap_b_adv3"
+  },
+  {
+   "key": "MDX_eoap_b_adv7",
+   "section": "Overhead",
+   "panel": "APU",
+   "label": "APU fire",
+   "kind": "status",
+   "var": "eoap_b_adv7"
+  },
+  {
+   "key": "MDX_ovhd_L_aft_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Left tank aft pump",
+   "kind": "select",
+   "var": "ovhd_L_aft_pump_switch1",
+   "set": 69842,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_L_fwd_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Left tank forward pump",
+   "kind": "select",
+   "var": "ovhd_L_fwd_pump_switch1",
+   "set": 69848,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ctr_aft_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Center tank aft pump",
+   "kind": "select",
+   "var": "ovhd_ctr_aft_pump_switch1",
+   "set": 69843,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 2,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ctr_fwd_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Center tank forward pump",
+   "kind": "select",
+   "var": "ovhd_ctr_fwd_pump_switch1",
+   "set": 69849,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 2,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_aft_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Right tank aft pump",
+   "kind": "select",
+   "var": "ovhd_R_aft_pump_switch1",
+   "set": 69844,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_fwd_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Right tank forward pump",
+   "kind": "select",
+   "var": "ovhd_R_fwd_pump_switch1",
+   "set": 69850,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_aux_fwd_A_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Forward auxiliary tank pump A, MD-83",
+   "kind": "select",
+   "var": "ovhd_aux_fwd_A_pump_switch1",
+   "click": "overhead:129",
+   "set": 70003,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_aux_fwd_B_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Forward auxiliary tank pump B, MD-83",
+   "kind": "select",
+   "var": "ovhd_aux_fwd_B_pump_switch1",
+   "click": "overhead:130",
+   "set": 70004,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_aux_aft_A_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Aft auxiliary tank pump A, MD-83",
+   "kind": "select",
+   "var": "ovhd_aux_aft_A_pump_switch1",
+   "click": "overhead:131",
+   "set": 70005,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_aux_aft_B_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Aft auxiliary tank pump B, MD-83",
+   "kind": "select",
+   "var": "ovhd_aux_aft_B_pump_switch1",
+   "click": "overhead:132",
+   "set": 70006,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_start_pump_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Start pump",
+   "kind": "select",
+   "var": "ovhd_start_pump_switch1",
+   "set": 69836,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ign_switch1",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Engine ignition",
+   "kind": "select",
+   "var": "ovhd_ign_switch1",
+   "set": 69837,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "System A",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "System B",
+     "param": 2
+    },
+    {
+     "value": 3,
+     "label": "Both",
+     "param": 3
+    },
+    {
+     "value": 4,
+     "label": "Override",
+     "param": 4
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_FUEL_HEAT_L",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Left fuel heat",
+   "kind": "button",
+   "click": "overhead:2"
+  },
+  {
+   "key": "MDX_B_FUEL_HEAT_R",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Right fuel heat",
+   "kind": "button",
+   "click": "overhead:3"
+  },
+  {
+   "key": "MDX_eoap_a_adv5",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Left fuel heat on",
+   "kind": "status",
+   "var": "eoap_a_adv5"
+  },
+  {
+   "key": "MDX_eoap_c_adv5",
+   "section": "Overhead",
+   "panel": "Fuel and Ignition",
+   "label": "Right fuel heat on",
+   "kind": "status",
+   "var": "eoap_c_adv5"
+  },
+  {
+   "key": "MDX_ovhd_L_eng_guard_switch1",
+   "section": "Overhead",
+   "panel": "Engine Start",
+   "label": "Left engine start guard",
+   "kind": "select",
+   "var": "ovhd_L_eng_guard_switch1",
+   "click": "overhead:4",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed"
+    },
+    {
+     "value": 1,
+     "label": "Open"
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_L_eng_start_switch1",
+   "section": "Overhead",
+   "panel": "Engine Start",
+   "label": "Left engine start switch",
+   "kind": "select",
+   "var": "ovhd_L_eng_start_switch1",
+   "click": "overhead:5",
+   "set": 69840,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 1
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_eng_guard_switch1",
+   "section": "Overhead",
+   "panel": "Engine Start",
+   "label": "Right engine start guard",
+   "kind": "select",
+   "var": "ovhd_R_eng_guard_switch1",
+   "click": "overhead:6",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed"
+    },
+    {
+     "value": 1,
+     "label": "Open"
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_eng_start_switch1",
+   "section": "Overhead",
+   "panel": "Engine Start",
+   "label": "Right engine start switch",
+   "kind": "select",
+   "var": "ovhd_R_eng_start_switch1",
+   "click": "overhead:7",
+   "set": 69841,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 1
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_pneu_press_needle1",
+   "section": "Overhead",
+   "panel": "Engine Start",
+   "label": "Pneumatic pressure",
+   "kind": "status",
+   "var": "ovhd_pneu_press_needle1",
+   "unit": "psi"
+  },
+  {
+   "key": "MDX_ovhd_meter_sel_switch1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Pitot heat and meter selector",
+   "kind": "select",
+   "var": "ovhd_meter_sel_switch1",
+   "set": 69854,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 9,
+     "label": "Captain",
+     "param": 1
+    },
+    {
+     "value": 8,
+     "label": "First officer",
+     "param": 2
+    },
+    {
+     "value": 7,
+     "label": "Auxiliary",
+     "param": 3
+    },
+    {
+     "value": 6,
+     "label": "Rudder limiter",
+     "param": 4
+    },
+    {
+     "value": 5,
+     "label": "Stall",
+     "param": 5
+    },
+    {
+     "value": 4,
+     "label": "RAT probe",
+     "param": 6
+    },
+    {
+     "value": 3,
+     "label": "Tail",
+     "param": 7
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_L_airfoil_switch1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Left airfoil ice protection",
+   "kind": "select",
+   "var": "ovhd_L_airfoil_switch1",
+   "set": 69855,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_airfoil_switch1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Right airfoil ice protection",
+   "kind": "select",
+   "var": "ovhd_R_airfoil_switch1",
+   "set": 69855,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 2
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 3
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_TAIL_DEICE",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Tail de-ice",
+   "kind": "button",
+   "click": "overhead:20"
+  },
+  {
+   "key": "MDX_ovhd_wind_anti_fog_switch1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Windshield anti-fog",
+   "kind": "select",
+   "var": "ovhd_wind_anti_fog_switch1",
+   "set": 69857,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_wind_anti_ice_switch1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Windshield anti-ice",
+   "kind": "select",
+   "var": "ovhd_wind_anti_ice_switch1",
+   "set": 69858,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_L_eng_antiice_switch1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Left engine anti-ice",
+   "kind": "select",
+   "var": "ovhd_L_eng_antiice_switch1",
+   "set": 69859,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_eng_antiice_switch1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Right engine anti-ice",
+   "kind": "select",
+   "var": "ovhd_R_eng_antiice_switch1",
+   "set": 69860,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ice_fod_switch1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Ice FOD alert",
+   "kind": "select",
+   "var": "ovhd_ice_fod_switch1",
+   "set": 69887,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Test",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Reset",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_wiper_switch1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Windshield wipers",
+   "kind": "select",
+   "var": "ovhd_wiper_switch1",
+   "set": 69862,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Park",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Slow",
+     "param": 2
+    },
+    {
+     "value": 3,
+     "label": "Fast",
+     "param": 3
+    }
+   ]
+  },
+  {
+   "key": "MDX_eoap_a_adv4",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Left engine anti-ice on",
+   "kind": "status",
+   "var": "eoap_a_adv4"
+  },
+  {
+   "key": "MDX_eoap_c_adv4",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Right engine anti-ice on",
+   "kind": "status",
+   "var": "eoap_c_adv4"
+  },
+  {
+   "key": "MDX_eoap_b_adv4",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Wing anti-ice on",
+   "kind": "status",
+   "var": "eoap_b_adv4"
+  },
+  {
+   "key": "MDX_eoap_b_adv5",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Tail de-ice on",
+   "kind": "status",
+   "var": "eoap_b_adv5"
+  },
+  {
+   "key": "MDX_eoap_b_adv6",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Tail compartment temperature high",
+   "kind": "status",
+   "var": "eoap_b_adv6"
+  },
+  {
+   "key": "MDX_ovhd_heater_cur_needle1",
+   "section": "Overhead",
+   "panel": "Anti-Ice",
+   "label": "Heater current gauge",
+   "kind": "status",
+   "var": "ovhd_heater_cur_needle1",
+   "unit": "number"
+  },
+  {
+   "key": "MDX_ovhd_L_airsupply_switch1",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Left air conditioning supply",
+   "kind": "select",
+   "var": "ovhd_L_airsupply_switch1",
+   "set": 69875,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "High pressure bleed off",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Auto",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_airsupply_switch1",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Right air conditioning supply",
+   "kind": "select",
+   "var": "ovhd_R_airsupply_switch1",
+   "set": 69876,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "High pressure bleed off",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Auto",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_aircond_shut_switch1",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Air conditioning shutoff",
+   "kind": "select",
+   "var": "ovhd_aircond_shut_switch1",
+   "set": 69866,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Auto",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Override",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ram_air_switch1",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Ram air",
+   "kind": "select",
+   "var": "ovhd_ram_air_switch1",
+   "set": 69865,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 1
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 0
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_radio_rack_switch1",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Radio rack cooling",
+   "kind": "select",
+   "var": "ovhd_radio_rack_switch1",
+   "set": 69878,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Venturi",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Fan",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_CKPT_WARM",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Cockpit temperature warmer",
+   "kind": "button",
+   "click": "overhead:53",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_CKPT_COLD",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Cockpit temperature colder",
+   "kind": "button",
+   "click": "overhead:53",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_ovhd_ckpt_temp_knob1",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Cockpit temperature knob",
+   "kind": "status",
+   "var": "ovhd_ckpt_temp_knob1",
+   "unit": "number"
+  },
+  {
+   "key": "MDX_B_CABIN_WARM",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Cabin temperature warmer",
+   "kind": "button",
+   "click": "overhead:56",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_CABIN_COLD",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Cabin temperature colder",
+   "kind": "button",
+   "click": "overhead:56",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_ovhd_cabin_temp_knob1",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Cabin temperature knob",
+   "kind": "status",
+   "var": "ovhd_cabin_temp_knob1",
+   "unit": "number"
+  },
+  {
+   "key": "MDX_ovhd_temp_needle1",
+   "section": "Overhead",
+   "panel": "Air Conditioning",
+   "label": "Cabin temperature gauge",
+   "kind": "status",
+   "var": "ovhd_temp_needle1",
+   "unit": "degrees"
+  },
+  {
+   "key": "MDX_ovhd_press_cabin_stby_switch1",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Cabin pressure controller",
+   "kind": "select",
+   "var": "ovhd_press_cabin_stby_switch1",
+   "click": "overhead:57",
+   "set": 69870,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Primary",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Standby",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_LDG_ALT_UP",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Landing altitude up",
+   "kind": "button",
+   "click": "overhead:60",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_LDG_ALT_DN",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Landing altitude down",
+   "kind": "button",
+   "click": "overhead:60",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_LDG_BARO_UP",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Landing barometric setting up",
+   "kind": "button",
+   "click": "overhead:59",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_LDG_BARO_DN",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Landing barometric setting down",
+   "kind": "button",
+   "click": "overhead:59",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_CAB_RATE_UP",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Cabin rate limit up",
+   "kind": "button",
+   "click": "overhead:58",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_CAB_RATE_DN",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Cabin rate limit down",
+   "kind": "button",
+   "click": "overhead:58",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_PRESS_LOCKOUT",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Cabin pressure transfer lockout reset",
+   "kind": "button",
+   "click": "overhead:121"
+  },
+  {
+   "key": "MDX_B_FLOW_TEST",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Flow light test",
+   "kind": "button",
+   "click": "overhead:122",
+   "hold": 1000
+  },
+  {
+   "key": "MDX_B_PRESS_LEVER",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Cabin pressure manual control lever",
+   "kind": "button",
+   "click": "pedestal:14"
+  },
+  {
+   "key": "MDX_ovhd_press_cabin_stby_adv1",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Standby controller on",
+   "kind": "status",
+   "var": "ovhd_press_cabin_stby_adv1"
+  },
+  {
+   "key": "MDX_ovhd_press_cabin_flow_adv1",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Flow light",
+   "kind": "status",
+   "var": "ovhd_press_cabin_flow_adv1"
+  },
+  {
+   "key": "MDX_ovhd_press_cabin_transfer_adv1",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Transfer lockout",
+   "kind": "status",
+   "var": "ovhd_press_cabin_transfer_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cab_alt_needle1",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Cabin altitude gauge",
+   "kind": "status",
+   "var": "ovhd_cab_alt_needle1",
+   "unit": "number"
+  },
+  {
+   "key": "MDX_ovhd_cabin_climb_needle1",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Cabin climb gauge",
+   "kind": "status",
+   "var": "ovhd_cabin_climb_needle1",
+   "unit": "number"
+  },
+  {
+   "key": "MDX_eoap_c_adv6",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Cabin altitude warning",
+   "kind": "status",
+   "var": "eoap_c_adv6"
+  },
+  {
+   "key": "MDX_eoap_c_adv3",
+   "section": "Overhead",
+   "panel": "Pressurization",
+   "label": "Cabin oxygen on",
+   "kind": "status",
+   "var": "eoap_c_adv3"
+  },
+  {
+   "key": "MDX_ovhd_seat_belt_switch1",
+   "section": "Overhead",
+   "panel": "Signs and Emergency Lights",
+   "label": "Seat belt signs",
+   "kind": "select",
+   "var": "ovhd_seat_belt_switch1",
+   "set": 69853,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Auto",
+     "param": 2
+    },
+    {
+     "value": 2,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_no_smoke_switch1",
+   "section": "Overhead",
+   "panel": "Signs and Emergency Lights",
+   "label": "No smoking signs",
+   "kind": "select",
+   "var": "ovhd_no_smoke_switch1",
+   "set": 69852,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Auto",
+     "param": 2
+    },
+    {
+     "value": 2,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_emer_light_switch1",
+   "section": "Overhead",
+   "panel": "Signs and Emergency Lights",
+   "label": "Emergency lights",
+   "kind": "select",
+   "var": "ovhd_emer_light_switch1",
+   "set": 69851,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Armed",
+     "param": 2
+    },
+    {
+     "value": 2,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_emer_light_adv1",
+   "section": "Overhead",
+   "panel": "Signs and Emergency Lights",
+   "label": "Emergency lights not armed",
+   "kind": "status",
+   "var": "ovhd_emer_light_adv1"
+  },
+  {
+   "key": "MDX_ovhd_panel_light_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Overhead panel lights",
+   "kind": "level",
+   "var": "ovhd_panel_light_knob1",
+   "click": "overhead:78",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_flood_light_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Overhead flood lights",
+   "kind": "level",
+   "var": "ovhd_flood_light_knob1",
+   "click": "overhead:79",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_thstorm_switch1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Thunderstorm lights",
+   "kind": "select",
+   "var": "ovhd_thstorm_switch1",
+   "set": 69890,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ckpt_flood_switch1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Cockpit flood lights",
+   "kind": "select",
+   "var": "ovhd_ckpt_flood_switch1",
+   "set": 69891,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Alternate thunderstorm",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ckt_bkr_switch1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Circuit breaker lights",
+   "kind": "select",
+   "var": "ovhd_ckt_bkr_switch1",
+   "set": 69892,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Dim",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Bright",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_stby_comp_switch1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Standby compass light",
+   "kind": "select",
+   "var": "ovhd_stby_comp_switch1",
+   "set": 69893,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Dim",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Bright",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_panel_light_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Captain panel lights",
+   "kind": "level",
+   "var": "CM1_panel_light_knob1",
+   "click": "CM1_lateral:10",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_panel_flood_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Captain flood lights, inner knob",
+   "kind": "level",
+   "var": "CM1_panel_flood_knob1",
+   "click": "CM1_lateral:12",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_panel_flood_knob2",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Captain flood lights, outer knob",
+   "kind": "level",
+   "var": "CM1_panel_flood_knob2",
+   "click": "CM1_lateral:13",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_map_light_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Captain map light",
+   "kind": "level",
+   "var": "CM1_map_light_knob1",
+   "click": "CM1_lateral:21",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_panel_light_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "First officer panel lights",
+   "kind": "level",
+   "var": "CM2_panel_light_knob1",
+   "click": "CM2_lateral:10",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_panel_flood_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "First officer flood lights, inner knob",
+   "kind": "level",
+   "var": "CM2_panel_flood_knob1",
+   "click": "CM2_lateral:12",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_panel_flood_knob2",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "First officer flood lights, outer knob",
+   "kind": "level",
+   "var": "CM2_panel_flood_knob2",
+   "click": "CM2_lateral:13",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_map_light_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "First officer map light",
+   "kind": "level",
+   "var": "CM2_map_light_knob1",
+   "click": "CM2_lateral:21",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_center_panel_light_knob2",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Center instrument panel lights",
+   "kind": "level",
+   "var": "center_panel_light_knob2",
+   "click": "radio:35",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_center_panel_light_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Pedestal panel lights",
+   "kind": "level",
+   "var": "center_panel_light_knob1",
+   "click": "radio:34",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_center_flood_light_knob1",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Center flood lights",
+   "kind": "level",
+   "var": "center_flood_light_knob1",
+   "click": "radio:37",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 25,
+     "label": "25 percent"
+    },
+    {
+     "value": 50,
+     "label": "50 percent"
+    },
+    {
+     "value": 75,
+     "label": "75 percent"
+    },
+    {
+     "value": 100,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_LIGHTS_TEST",
+   "section": "Overhead",
+   "panel": "Interior Lights",
+   "label": "Annunciator lights test",
+   "kind": "button",
+   "set": 69863,
+   "param": 1,
+   "hold": 2000
+  },
+  {
+   "key": "MDX_ovhd_yaw_damp_switch1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Yaw damper",
+   "kind": "select",
+   "var": "ovhd_yaw_damp_switch1",
+   "set": 69883,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "On",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Override",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_mach_trim_comp_switch1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Mach trim compensator",
+   "kind": "select",
+   "var": "ovhd_mach_trim_comp_switch1",
+   "set": 69885,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Normal",
+     "param": 1
+    },
+    {
+     "value": 1,
+     "label": "Override",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_antiskid_switch1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Anti-skid",
+   "kind": "select",
+   "var": "ovhd_antiskid_switch1",
+   "set": 69881,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Armed",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Test",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_STALL_TEST1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Stall system 1 test",
+   "kind": "button",
+   "set": 69882,
+   "param": 1,
+   "hold": 3000
+  },
+  {
+   "key": "MDX_B_STALL_TEST2",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Stall system 2 test",
+   "kind": "button",
+   "set": 69882,
+   "param": 2,
+   "hold": 3000
+  },
+  {
+   "key": "MDX_B_VMO_TEST1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Maximum speed warning 1 test",
+   "kind": "button",
+   "set": 69884,
+   "param": 1,
+   "hold": 2000
+  },
+  {
+   "key": "MDX_B_VMO_TEST2",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Maximum speed warning 2 test",
+   "kind": "button",
+   "set": 69884,
+   "param": 2,
+   "hold": 2000
+  },
+  {
+   "key": "MDX_B_WINDSHEAR_TEST",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Windshear test",
+   "kind": "button",
+   "set": 69894,
+   "param": 1,
+   "hold": 1500
+  },
+  {
+   "key": "MDX_ovhd_ground_prox_guard_switch1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Ground proximity guard",
+   "kind": "select",
+   "var": "ovhd_ground_prox_guard_switch1",
+   "click": "overhead:93",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed"
+    },
+    {
+     "value": 1,
+     "label": "Open"
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ground_prox_switch1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Ground proximity warning",
+   "kind": "select",
+   "var": "ovhd_ground_prox_switch1",
+   "click": "overhead:94",
+   "set": 69895,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Flap override",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Test",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_EGPWS_ON1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Terrain on captain display",
+   "kind": "button",
+   "click": "CM1_egpws:0"
+  },
+  {
+   "key": "MDX_B_EGPWS_ON2",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Terrain on first officer display",
+   "kind": "button",
+   "click": "CM2_egpws:0"
+  },
+  {
+   "key": "MDX_B_EGPWS_OVRD",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Terrain override",
+   "kind": "button",
+   "click": "CM1_egpws:2"
+  },
+  {
+   "key": "MDX_CM1_egpws_on_adv1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Terrain shown to the captain",
+   "kind": "status",
+   "var": "CM1_egpws_on_adv1"
+  },
+  {
+   "key": "MDX_CM1_egpws_ovrd_adv1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Terrain override on",
+   "kind": "status",
+   "var": "CM1_egpws_ovrd_adv1"
+  },
+  {
+   "key": "MDX_CM1_egpws_inop_adv1",
+   "section": "Overhead",
+   "panel": "Flight Controls and Warning Tests",
+   "label": "Terrain inoperative",
+   "kind": "status",
+   "var": "CM1_egpws_inop_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cadc_knob1",
+   "section": "Overhead",
+   "panel": "Transfer Selectors",
+   "label": "Air data computer selector",
+   "kind": "select",
+   "var": "ovhd_cadc_knob1",
+   "set": 69806,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Both on 1",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Both on 2",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_fd_cmd_knob1",
+   "section": "Overhead",
+   "panel": "Transfer Selectors",
+   "label": "Flight director command selector",
+   "kind": "select",
+   "var": "ovhd_fd_cmd_knob1",
+   "set": 69807,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Both on 1",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Both on 2",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_fms_knob1",
+   "section": "Overhead",
+   "panel": "Transfer Selectors",
+   "label": "FMS selector",
+   "kind": "select",
+   "var": "ovhd_fms_knob1",
+   "set": 69809,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Both on 1",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Both on 2",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_efis_knob1",
+   "section": "Overhead",
+   "panel": "Transfer Selectors",
+   "label": "EFIS selector",
+   "kind": "select",
+   "var": "ovhd_efis_knob1",
+   "set": 69810,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Both on 1",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Both on 2",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_radio_nav_knob1",
+   "section": "Overhead",
+   "panel": "Transfer Selectors",
+   "label": "Radio navigation selector",
+   "kind": "select",
+   "var": "ovhd_radio_nav_knob1",
+   "set": 69811,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Both on 1",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Both on 2",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_ahrs_knob1",
+   "section": "Overhead",
+   "panel": "Transfer Selectors",
+   "label": "AHRS selector",
+   "kind": "select",
+   "var": "ovhd_ahrs_knob1",
+   "set": 69808,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Normal",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "Captain on auxiliary",
+     "param": 2
+    },
+    {
+     "value": 2,
+     "label": "First officer on auxiliary",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_eng_sync_knob1",
+   "section": "Overhead",
+   "panel": "Transfer Selectors",
+   "label": "Engine synchronizer",
+   "kind": "select",
+   "var": "ovhd_eng_sync_knob1",
+   "set": 69812,
+   "positions": [
+    {
+     "value": 0,
+     "label": "N1",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "N2",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_door_knob1",
+   "section": "Overhead",
+   "panel": "Door and Calls",
+   "label": "Flight deck door",
+   "kind": "select",
+   "var": "ovhd_door_knob1",
+   "set": 69861,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Unlocked",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Auto",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Deny",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_ATT_CALL",
+   "section": "Overhead",
+   "panel": "Door and Calls",
+   "label": "Attendant call",
+   "kind": "button",
+   "click": "overhead:80"
+  },
+  {
+   "key": "MDX_B_ATT_RESET",
+   "section": "Overhead",
+   "panel": "Door and Calls",
+   "label": "Attendant call reset",
+   "kind": "button",
+   "click": "overhead:81"
+  },
+  {
+   "key": "MDX_B_MECH_CALL",
+   "section": "Overhead",
+   "panel": "Door and Calls",
+   "label": "Mechanic call",
+   "kind": "button",
+   "click": "overhead:118",
+   "hold": 800
+  },
+  {
+   "key": "MDX_B_PA",
+   "section": "Overhead",
+   "panel": "Door and Calls",
+   "label": "Public address",
+   "kind": "button",
+   "click": "overhead:134"
+  },
+  {
+   "key": "MDX_ovhd_door_autolock_adv1",
+   "section": "Overhead",
+   "panel": "Door and Calls",
+   "label": "Door auto unlock light",
+   "kind": "status",
+   "var": "ovhd_door_autolock_adv1"
+  },
+  {
+   "key": "MDX_ovhd_door_lockfail_adv1",
+   "section": "Overhead",
+   "panel": "Door and Calls",
+   "label": "Door lock fail light",
+   "kind": "status",
+   "var": "ovhd_door_lockfail_adv1"
+  },
+  {
+   "key": "MDX_ovhd_att_call_adv1",
+   "section": "Overhead",
+   "panel": "Door and Calls",
+   "label": "Attendant call light",
+   "kind": "status",
+   "var": "ovhd_att_call_adv1"
+  },
+  {
+   "key": "MDX_ovhd_pa_adv1",
+   "section": "Overhead",
+   "panel": "Door and Calls",
+   "label": "Public address light",
+   "kind": "status",
+   "var": "ovhd_pa_adv1"
+  },
+  {
+   "key": "MDX_B_CVR_TEST",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "Cockpit voice recorder test",
+   "kind": "button",
+   "click": "overhead:99",
+   "hold": 2000
+  },
+  {
+   "key": "MDX_B_CVR_ERASE",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "Cockpit voice recorder erase",
+   "kind": "button",
+   "click": "overhead:100"
+  },
+  {
+   "key": "MDX_B_FDR_TEST",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "Flight recorder ground test",
+   "kind": "button",
+   "set": 69805,
+   "param": 1,
+   "hold": 2000
+  },
+  {
+   "key": "MDX_B_FDR_EVENT",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "Flight recorder event",
+   "kind": "button",
+   "click": "overhead:77"
+  },
+  {
+   "key": "MDX_B_FDR_INSERT",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "Flight recorder insert",
+   "kind": "button",
+   "click": "overhead:76"
+  },
+  {
+   "key": "MDX_ovhd_cvr_test_adv1",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "Voice recorder test light",
+   "kind": "status",
+   "var": "ovhd_cvr_test_adv1"
+  },
+  {
+   "key": "MDX_ovhd_fdr_dfdr_adv1",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "DFDR light",
+   "kind": "status",
+   "var": "ovhd_fdr_dfdr_adv1"
+  },
+  {
+   "key": "MDX_ovhd_fdr_fdau_adv1",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "FDAU light",
+   "kind": "status",
+   "var": "ovhd_fdr_fdau_adv1"
+  },
+  {
+   "key": "MDX_ovhd_fdr_pmr_adv1",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "PMR light",
+   "kind": "status",
+   "var": "ovhd_fdr_pmr_adv1"
+  },
+  {
+   "key": "MDX_ovhd_fdr_tapelow_adv1",
+   "section": "Overhead",
+   "panel": "Recorders",
+   "label": "Tape low light",
+   "kind": "status",
+   "var": "ovhd_fdr_tapelow_adv1"
+  },
+  {
+   "key": "MDX_ovhd_L_eng_loop_switch1",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "Left engine fire loops",
+   "kind": "select",
+   "var": "ovhd_L_eng_loop_switch1",
+   "set": 69796,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Loop A",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Both",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Loop B",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_R_eng_loop_switch1",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "Right engine fire loops",
+   "kind": "select",
+   "var": "ovhd_R_eng_loop_switch1",
+   "set": 69797,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Loop A",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Both",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Loop B",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_apu_loop_switch1",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "APU fire loops",
+   "kind": "select",
+   "var": "ovhd_apu_loop_switch1",
+   "set": 69798,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Loop A",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Both",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Loop B",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_LOOP_A_TEST",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "Fire loop A test",
+   "kind": "button",
+   "click": "fire:2",
+   "hold": 2500
+  },
+  {
+   "key": "MDX_B_LOOP_B_TEST",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "Fire loop B test",
+   "kind": "button",
+   "click": "fire:4",
+   "hold": 2500
+  },
+  {
+   "key": "MDX_ovhd_L_eng_loopA_adv1",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "Left engine loop A light",
+   "kind": "status",
+   "var": "ovhd_L_eng_loopA_adv1"
+  },
+  {
+   "key": "MDX_ovhd_L_eng_loopB_adv1",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "Left engine loop B light",
+   "kind": "status",
+   "var": "ovhd_L_eng_loopB_adv1"
+  },
+  {
+   "key": "MDX_ovhd_R_eng_loopA_adv1",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "Right engine loop A light",
+   "kind": "status",
+   "var": "ovhd_R_eng_loopA_adv1"
+  },
+  {
+   "key": "MDX_ovhd_R_eng_loopB_adv1",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "Right engine loop B light",
+   "kind": "status",
+   "var": "ovhd_R_eng_loopB_adv1"
+  },
+  {
+   "key": "MDX_ovhd_apu_loopA_adv1",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "APU loop A light",
+   "kind": "status",
+   "var": "ovhd_apu_loopA_adv1"
+  },
+  {
+   "key": "MDX_ovhd_apu_loopB_adv1",
+   "section": "Overhead",
+   "panel": "Fire Detection",
+   "label": "APU loop B light",
+   "kind": "status",
+   "var": "ovhd_apu_loopB_adv1"
+  },
+  {
+   "key": "MDX_B_CARGO_TEST",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Cargo fire test",
+   "kind": "button",
+   "click": "overhead:111",
+   "hold": 2500
+  },
+  {
+   "key": "MDX_B_CARGO_RESET",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Cargo fire reset",
+   "kind": "button",
+   "click": "overhead:113"
+  },
+  {
+   "key": "MDX_ovhd_cargo_mask_knob1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Cargo fire compartment selector",
+   "kind": "select",
+   "var": "ovhd_cargo_mask_knob1",
+   "set": 69801,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Forward",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Mid",
+     "param": 2
+    },
+    {
+     "value": 3,
+     "label": "Aft",
+     "param": 3
+    }
+   ]
+  },
+  {
+   "key": "MDX_ovhd_cargo_dsch_guard_switch1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Cargo agent 1 guard",
+   "kind": "select",
+   "var": "ovhd_cargo_dsch_guard_switch1",
+   "click": "overhead:114",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed"
+    },
+    {
+     "value": 1,
+     "label": "Open"
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_CARGO_DSCH1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Cargo agent 1 discharge",
+   "kind": "button",
+   "click": "overhead:115"
+  },
+  {
+   "key": "MDX_ovhd_cargo_dsch_guard_switch2",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Cargo agent 2 guard",
+   "kind": "select",
+   "var": "ovhd_cargo_dsch_guard_switch2",
+   "click": "overhead:116",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed"
+    },
+    {
+     "value": 1,
+     "label": "Open"
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_CARGO_DSCH2",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Cargo agent 2 discharge",
+   "kind": "button",
+   "click": "overhead:117"
+  },
+  {
+   "key": "MDX_ovhd_cargo_fire_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Cargo fire",
+   "kind": "status",
+   "var": "ovhd_cargo_fire_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_armed_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Cargo agent armed",
+   "kind": "status",
+   "var": "ovhd_cargo_armed_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_fwd_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Forward compartment selected",
+   "kind": "status",
+   "var": "ovhd_cargo_fwd_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_mid_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Mid compartment selected",
+   "kind": "status",
+   "var": "ovhd_cargo_mid_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_aft_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Aft compartment selected",
+   "kind": "status",
+   "var": "ovhd_cargo_aft_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_fwd_det_A_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Forward smoke loop A",
+   "kind": "status",
+   "var": "ovhd_cargo_fwd_det_A_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_fwd_det_B_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Forward smoke loop B",
+   "kind": "status",
+   "var": "ovhd_cargo_fwd_det_B_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_mid_det_A_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Mid smoke loop A",
+   "kind": "status",
+   "var": "ovhd_cargo_mid_det_A_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_mid_det_B_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Mid smoke loop B",
+   "kind": "status",
+   "var": "ovhd_cargo_mid_det_B_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_aft_det_A_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Aft smoke loop A",
+   "kind": "status",
+   "var": "ovhd_cargo_aft_det_A_adv1"
+  },
+  {
+   "key": "MDX_ovhd_cargo_aft_det_B_adv1",
+   "section": "Overhead",
+   "panel": "Cargo Fire",
+   "label": "Aft smoke loop B",
+   "kind": "status",
+   "var": "ovhd_cargo_aft_det_B_adv1"
+  },
+  {
+   "key": "MDX_B_EOAP_UP",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Cue up",
+   "kind": "button",
+   "click": "eoap:1"
+  },
+  {
+   "key": "MDX_B_EOAP_DOWN",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Cue down",
+   "kind": "button",
+   "click": "eoap:0"
+  },
+  {
+   "key": "MDX_B_EOAP_ELEC",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Electrical messages",
+   "kind": "button",
+   "click": "eoap:2"
+  },
+  {
+   "key": "MDX_B_EOAP_ICE",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Ice messages",
+   "kind": "button",
+   "click": "eoap:3"
+  },
+  {
+   "key": "MDX_B_EOAP_ENG",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Engine messages",
+   "kind": "button",
+   "click": "eoap:4"
+  },
+  {
+   "key": "MDX_B_EOAP_CTRL",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Flight control messages",
+   "kind": "button",
+   "click": "eoap:5"
+  },
+  {
+   "key": "MDX_B_EOAP_MISC",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Miscellaneous messages",
+   "kind": "button",
+   "click": "eoap:6"
+  },
+  {
+   "key": "MDX_B_EOAP_HYD",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Hydraulic messages",
+   "kind": "button",
+   "click": "eoap:7"
+  },
+  {
+   "key": "MDX_B_EOAP_MON",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Monitor messages",
+   "kind": "button",
+   "click": "eoap:8"
+  },
+  {
+   "key": "MDX_B_EOAP_DOOR",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Door messages",
+   "kind": "button",
+   "click": "eoap:9"
+  },
+  {
+   "key": "MDX_eoap_a_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "AHRS 1 basic mode",
+   "kind": "status",
+   "var": "eoap_a_adv1"
+  },
+  {
+   "key": "MDX_eoap_b_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "AHRS 2 basic mode",
+   "kind": "status",
+   "var": "eoap_b_adv1"
+  },
+  {
+   "key": "MDX_eoap_c_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "AHRS 3 basic mode",
+   "kind": "status",
+   "var": "eoap_c_adv1"
+  },
+  {
+   "key": "MDX_eoap_a_adv2",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Elevator power on",
+   "kind": "status",
+   "var": "eoap_a_adv2"
+  },
+  {
+   "key": "MDX_eoap_c_adv2",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Rudder travel unrestricted",
+   "kind": "status",
+   "var": "eoap_c_adv2"
+  },
+  {
+   "key": "MDX_eoap_a_adv6",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "Cargo fire warning",
+   "kind": "status",
+   "var": "eoap_a_adv6"
+  },
+  {
+   "key": "MDX_eoap_a_adv7",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "DC emergency power off",
+   "kind": "status",
+   "var": "eoap_a_adv7"
+  },
+  {
+   "key": "MDX_eoap_c_adv7",
+   "section": "Main Instrument Panel",
+   "panel": "Overhead Annunciator",
+   "label": "AC emergency power off",
+   "kind": "status",
+   "var": "eoap_c_adv7"
+  },
+  {
+   "key": "MDX_CM2_hyd_switch1",
+   "section": "Main Instrument Panel",
+   "panel": "Hydraulics",
+   "label": "Left engine hydraulic pump",
+   "kind": "select",
+   "var": "CM2_hyd_switch1",
+   "set": 69785,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Low",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "High",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_hyd_switch2",
+   "section": "Main Instrument Panel",
+   "panel": "Hydraulics",
+   "label": "Right engine hydraulic pump",
+   "kind": "select",
+   "var": "CM2_hyd_switch2",
+   "set": 69786,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Low",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "High",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_hyd_switch3",
+   "section": "Main Instrument Panel",
+   "panel": "Hydraulics",
+   "label": "Hydraulic transfer pump",
+   "kind": "select",
+   "var": "CM2_hyd_switch3",
+   "set": 69788,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_hyd_switch4",
+   "section": "Main Instrument Panel",
+   "panel": "Hydraulics",
+   "label": "Auxiliary hydraulic pump",
+   "kind": "select",
+   "var": "CM2_hyd_switch4",
+   "set": 69787,
+   "positions": [
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 0,
+     "label": "On",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Override",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_esdp_hyd_low_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Hydraulics",
+   "label": "Left hydraulic pressure low",
+   "kind": "status",
+   "var": "esdp_hyd_low_adv1"
+  },
+  {
+   "key": "MDX_esdp_hyd_low_adv2",
+   "section": "Main Instrument Panel",
+   "panel": "Hydraulics",
+   "label": "Right hydraulic pressure low",
+   "kind": "status",
+   "var": "esdp_hyd_low_adv2"
+  },
+  {
+   "key": "MDX_GEAR",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Landing gear lever",
+   "kind": "select",
+   "var": "gear_handle",
+   "special": "gear",
+   "positions": [
+    {
+     "value": 1,
+     "label": "Up"
+    },
+    {
+     "value": 0,
+     "label": "Down"
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_GEAR_REL",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Gear handle release",
+   "kind": "button",
+   "click": "gear:1",
+   "hold": 600
+  },
+  {
+   "key": "MDX_B_GEAR_HORN",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Gear horn off",
+   "kind": "button",
+   "click": "pedestal:17",
+   "hold": 600
+  },
+  {
+   "key": "MDX_B_GEAR_TEST",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Gear lights test",
+   "kind": "button",
+   "set": 69747,
+   "param": 1,
+   "hold": 1500
+  },
+  {
+   "key": "MDX_vc_parking_brake_knob",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Parking brake",
+   "kind": "select",
+   "var": "vc_parking_brake_knob",
+   "set": 70132,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Released",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Set",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_braketemp_knob1",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Brake temperature selector",
+   "kind": "select",
+   "var": "CM2_braketemp_knob1",
+   "set": 69983,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Position 1",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Position 2",
+     "param": 1
+    },
+    {
+     "value": 2,
+     "label": "Position 3",
+     "param": 2
+    },
+    {
+     "value": 3,
+     "label": "Position 4",
+     "param": 3
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_BRAKE_TEMP_TEST",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Brake temperature test",
+   "kind": "button",
+   "set": 69982,
+   "param": 1,
+   "hold": 1500
+  },
+  {
+   "key": "MDX_vc_alt_gear_lever",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Alternate gear lever",
+   "kind": "select",
+   "var": "vc_alt_gear_lever",
+   "click": "cockpit:42",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Stowed"
+    },
+    {
+     "value": 1,
+     "label": "Pulled"
+    }
+   ]
+  },
+  {
+   "key": "MDX_gear_left_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Left gear light",
+   "kind": "status",
+   "var": "gear_left_adv1",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Out"
+    },
+    {
+     "value": 1,
+     "label": "Red"
+    },
+    {
+     "value": 2,
+     "label": "Green"
+    },
+    {
+     "value": 3,
+     "label": "Red and green"
+    }
+   ]
+  },
+  {
+   "key": "MDX_gear_center_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Nose gear light",
+   "kind": "status",
+   "var": "gear_center_adv1",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Out"
+    },
+    {
+     "value": 1,
+     "label": "Red"
+    },
+    {
+     "value": 2,
+     "label": "Green"
+    },
+    {
+     "value": 3,
+     "label": "Red and green"
+    }
+   ]
+  },
+  {
+   "key": "MDX_gear_right_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Right gear light",
+   "kind": "status",
+   "var": "gear_right_adv1",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Out"
+    },
+    {
+     "value": 1,
+     "label": "Red"
+    },
+    {
+     "value": 2,
+     "label": "Green"
+    },
+    {
+     "value": 3,
+     "label": "Red and green"
+    }
+   ]
+  },
+  {
+   "key": "MDX_gear_door_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Gear door open",
+   "kind": "status",
+   "var": "gear_door_adv1"
+  },
+  {
+   "key": "MDX_wheel_not_turn_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Wheel not turning",
+   "kind": "status",
+   "var": "wheel_not_turn_adv1"
+  },
+  {
+   "key": "MDX_CM2_braketemp_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Landing Gear and Brakes",
+   "label": "Brake overheat",
+   "kind": "status",
+   "var": "CM2_braketemp_adv1"
+  },
+  {
+   "key": "MDX_eedp_l_reverse_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Left reverse thrust",
+   "kind": "status",
+   "var": "eedp_l_reverse_adv1"
+  },
+  {
+   "key": "MDX_eedp_r_reverse_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Right reverse thrust",
+   "kind": "status",
+   "var": "eedp_r_reverse_adv1"
+  },
+  {
+   "key": "MDX_eedp_l_unlock_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Left reverser unlocked",
+   "kind": "status",
+   "var": "eedp_l_unlock_adv1"
+  },
+  {
+   "key": "MDX_eedp_r_unlock_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Right reverser unlocked",
+   "kind": "status",
+   "var": "eedp_r_unlock_adv1"
+  },
+  {
+   "key": "MDX_B_FUEL_USED",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Fuel flow or fuel used",
+   "kind": "button",
+   "click": "eedp:1"
+  },
+  {
+   "key": "MDX_B_FUEL_USED_RST",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Fuel used reset",
+   "kind": "button",
+   "click": "eedp:2"
+  },
+  {
+   "key": "MDX_eedp_fuel_used_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Fuel used shown",
+   "kind": "status",
+   "var": "eedp_fuel_used_adv1"
+  },
+  {
+   "key": "MDX_esdp_oil35_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Left engine oil pressure low",
+   "kind": "status",
+   "var": "esdp_oil35_adv1"
+  },
+  {
+   "key": "MDX_esdp_oil35_adv2",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Right engine oil pressure low",
+   "kind": "status",
+   "var": "esdp_oil35_adv2"
+  },
+  {
+   "key": "MDX_esdp_oil40_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Left engine oil pressure caution",
+   "kind": "status",
+   "var": "esdp_oil40_adv1"
+  },
+  {
+   "key": "MDX_esdp_oil40_adv2",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Right engine oil pressure caution",
+   "kind": "status",
+   "var": "esdp_oil40_adv2"
+  },
+  {
+   "key": "MDX_esdp_oil135_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Left engine oil temperature caution",
+   "kind": "status",
+   "var": "esdp_oil135_adv1"
+  },
+  {
+   "key": "MDX_esdp_oil135_adv2",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Right engine oil temperature caution",
+   "kind": "status",
+   "var": "esdp_oil135_adv2"
+  },
+  {
+   "key": "MDX_esdp_oil165_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Left engine oil temperature high",
+   "kind": "status",
+   "var": "esdp_oil165_adv1"
+  },
+  {
+   "key": "MDX_esdp_oil165_adv2",
+   "section": "Main Instrument Panel",
+   "panel": "Engine Instruments",
+   "label": "Right engine oil temperature high",
+   "kind": "status",
+   "var": "esdp_oil165_adv2"
+  },
+  {
+   "key": "MDX_B_FIRE_L",
+   "section": "Main Instrument Panel",
+   "panel": "Fire Handles",
+   "label": "Left engine fire handle: pull or stow",
+   "kind": "button",
+   "click": "fire:0"
+  },
+  {
+   "key": "MDX_B_FIRE_R",
+   "section": "Main Instrument Panel",
+   "panel": "Fire Handles",
+   "label": "Right engine fire handle: pull or stow",
+   "kind": "button",
+   "click": "fire:1"
+  },
+  {
+   "key": "MDX_fire_agent1_lever1",
+   "section": "Main Instrument Panel",
+   "panel": "Fire Handles",
+   "label": "Left fire handle position, 0 is stowed",
+   "kind": "status",
+   "var": "fire_agent1_lever1",
+   "unit": "number"
+  },
+  {
+   "key": "MDX_fire_agent2_lever1",
+   "section": "Main Instrument Panel",
+   "panel": "Fire Handles",
+   "label": "Right fire handle position, 0 is stowed",
+   "kind": "status",
+   "var": "fire_agent2_lever1",
+   "unit": "number"
+  },
+  {
+   "key": "MDX_fire_agent1_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Fire Handles",
+   "label": "Left engine fire",
+   "kind": "status",
+   "var": "fire_agent1_adv1"
+  },
+  {
+   "key": "MDX_fire_agent2_adv1",
+   "section": "Main Instrument Panel",
+   "panel": "Fire Handles",
+   "label": "Right engine fire",
+   "kind": "status",
+   "var": "fire_agent2_adv1"
+  },
+  {
+   "key": "MDX_Fire_agent_low1_light1",
+   "section": "Main Instrument Panel",
+   "panel": "Fire Handles",
+   "label": "Agent 1 low",
+   "kind": "status",
+   "var": "Fire_agent_low1_light1"
+  },
+  {
+   "key": "MDX_Fire_agent_low2_light1",
+   "section": "Main Instrument Panel",
+   "panel": "Fire Handles",
+   "label": "Agent 2 low",
+   "kind": "status",
+   "var": "Fire_agent_low2_light1"
+  },
+  {
+   "key": "MDX_FLAP",
+   "section": "Pedestal",
+   "panel": "Flaps, Slats and Spoilers",
+   "label": "Flap and slat lever",
+   "kind": "select",
+   "var": "ped_flap_lever1",
+   "set": 70002,
+   "special": "flap",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Up, slats retracted",
+     "param": 0
+    },
+    {
+     "value": 44,
+     "label": "0, slats extended",
+     "param": 1
+    },
+    {
+     "value": 59.53,
+     "label": "11",
+     "param": 2
+    },
+    {
+     "value": 65.11,
+     "label": "15",
+     "param": 3
+    },
+    {
+     "value": 83.22,
+     "label": "28",
+     "param": 4
+    },
+    {
+     "value": 99.94,
+     "label": "40",
+     "param": 5
+    }
+   ]
+  },
+  {
+   "key": "MDX_SPOILER_ARM",
+   "section": "Pedestal",
+   "panel": "Flaps, Slats and Spoilers",
+   "label": "Ground spoilers",
+   "kind": "select",
+   "var": "ped_brake_lever2",
+   "special": "spoiler",
+   "positions": [
+    {
+     "value": 25,
+     "label": "Disarmed"
+    },
+    {
+     "value": 100,
+     "label": "Armed"
+    }
+   ]
+  },
+  {
+   "key": "MDX_SPDBRK",
+   "section": "Pedestal",
+   "panel": "Flaps, Slats and Spoilers",
+   "label": "Speedbrake lever",
+   "kind": "select",
+   "var": "ped_brake_lever1",
+   "special": "speedbrake",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Retracted"
+    },
+    {
+     "value": 25,
+     "label": "One quarter"
+    },
+    {
+     "value": 50,
+     "label": "Half"
+    },
+    {
+     "value": 75,
+     "label": "Three quarters"
+    },
+    {
+     "value": 100,
+     "label": "Full"
+    }
+   ]
+  },
+  {
+   "key": "MDX_esdp_to_adv1",
+   "section": "Pedestal",
+   "panel": "Flaps, Slats and Spoilers",
+   "label": "Slats takeoff light",
+   "kind": "status",
+   "var": "esdp_to_adv1"
+  },
+  {
+   "key": "MDX_esdp_land_adv1",
+   "section": "Pedestal",
+   "panel": "Flaps, Slats and Spoilers",
+   "label": "Slats landing light",
+   "kind": "status",
+   "var": "esdp_land_adv1"
+  },
+  {
+   "key": "MDX_esdp_auto_adv1",
+   "section": "Pedestal",
+   "panel": "Flaps, Slats and Spoilers",
+   "label": "Slats auto light",
+   "kind": "status",
+   "var": "esdp_auto_adv1"
+  },
+  {
+   "key": "MDX_esdp_disag_adv1",
+   "section": "Pedestal",
+   "panel": "Flaps, Slats and Spoilers",
+   "label": "Slats disagree light",
+   "kind": "status",
+   "var": "esdp_disag_adv1"
+  },
+  {
+   "key": "MDX_ped_autobrake_knob1",
+   "section": "Pedestal",
+   "panel": "Autobrake",
+   "label": "Autobrake selector",
+   "kind": "select",
+   "var": "ped_autobrake_knob1",
+   "click": "pedestal:27",
+   "set": 69989,
+   "turn": "wheel",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Takeoff"
+    },
+    {
+     "value": 1,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 2,
+     "label": "Minimum",
+     "param": 1
+    },
+    {
+     "value": 3,
+     "label": "Medium",
+     "param": 2
+    },
+    {
+     "value": 4,
+     "label": "Maximum",
+     "param": 3
+    }
+   ]
+  },
+  {
+   "key": "MDX_ped_autobrake_switch1",
+   "section": "Pedestal",
+   "panel": "Autobrake",
+   "label": "Autobrake arm",
+   "kind": "select",
+   "var": "ped_autobrake_switch1",
+   "set": 69988,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Disarmed",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Armed",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_autobrake_adv1",
+   "section": "Pedestal",
+   "panel": "Autobrake",
+   "label": "Autobrake light",
+   "kind": "status",
+   "var": "CM1_autobrake_adv1"
+  },
+  {
+   "key": "MDX_ped_fuelcut_lever1",
+   "section": "Pedestal",
+   "panel": "Fuel Levers and Crossfeeds",
+   "label": "Left engine fuel lever",
+   "kind": "select",
+   "var": "ped_fuelcut_lever1",
+   "click": "pedestal:11",
+   "set": 70105,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 100,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ped_fuelcut_lever2",
+   "section": "Pedestal",
+   "panel": "Fuel Levers and Crossfeeds",
+   "label": "Right engine fuel lever",
+   "kind": "select",
+   "var": "ped_fuelcut_lever2",
+   "click": "pedestal:12",
+   "set": 70106,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 0
+    },
+    {
+     "value": 100,
+     "label": "On",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ped_fuel_xfeed_lever1",
+   "section": "Pedestal",
+   "panel": "Fuel Levers and Crossfeeds",
+   "label": "Fuel crossfeed",
+   "kind": "select",
+   "var": "ped_fuel_xfeed_lever1",
+   "set": 69776,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed",
+     "param": 0
+    },
+    {
+     "value": 100,
+     "label": "Open",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_ped_pneu_lever1",
+   "section": "Pedestal",
+   "panel": "Fuel Levers and Crossfeeds",
+   "label": "Left pneumatic crossfeed",
+   "kind": "select",
+   "var": "ped_pneu_lever1",
+   "set": 69904,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed",
+     "param": 1
+    },
+    {
+     "value": 100,
+     "label": "Open",
+     "param": 0
+    }
+   ]
+  },
+  {
+   "key": "MDX_ped_pneu_lever2",
+   "section": "Pedestal",
+   "panel": "Fuel Levers and Crossfeeds",
+   "label": "Right pneumatic crossfeed",
+   "kind": "select",
+   "var": "ped_pneu_lever2",
+   "set": 69905,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Closed",
+     "param": 1
+    },
+    {
+     "value": 100,
+     "label": "Open",
+     "param": 0
+    }
+   ]
+  },
+  {
+   "key": "MDX_ped_hydpower_lever1",
+   "section": "Pedestal",
+   "panel": "Fuel Levers and Crossfeeds",
+   "label": "Rudder hydraulic control lever",
+   "kind": "select",
+   "var": "ped_hydpower_lever1",
+   "click": "pedestal:2",
+   "set": 69775,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Power",
+     "param": 0
+    },
+    {
+     "value": 100,
+     "label": "Manual",
+     "param": 1
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_TRIM_UP",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Stabilizer trim nose up",
+   "kind": "button",
+   "click": "k:ELEV_TRIM_UP"
+  },
+  {
+   "key": "MDX_B_TRIM_DN",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Stabilizer trim nose down",
+   "kind": "button",
+   "click": "k:ELEV_TRIM_DN"
+  },
+  {
+   "key": "MDX_B_ALT_TRIM_UP",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Alternate stabilizer trim nose up",
+   "kind": "button",
+   "click": "pedestal:18",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_ALT_TRIM_DN",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Alternate stabilizer trim nose down",
+   "kind": "button",
+   "click": "pedestal:18",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_RUD_R",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Rudder trim right",
+   "kind": "button",
+   "click": "pedestal:20",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_RUD_L",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Rudder trim left",
+   "kind": "button",
+   "click": "pedestal:20",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_AIL_R",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Aileron trim right",
+   "kind": "button",
+   "click": "pedestal:21",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_AIL_L",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Aileron trim left",
+   "kind": "button",
+   "click": "pedestal:21",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_ped_stabilizer_switch1",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Stabilizer trim stop switch, left",
+   "kind": "select",
+   "var": "ped_stabilizer_switch1",
+   "click": "pedestal:24",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Normal"
+    },
+    {
+     "value": 1,
+     "label": "Stop"
+    }
+   ]
+  },
+  {
+   "key": "MDX_ped_stabilizer_switch2",
+   "section": "Pedestal",
+   "panel": "Trim",
+   "label": "Stabilizer trim stop switch, right",
+   "kind": "select",
+   "var": "ped_stabilizer_switch2",
+   "click": "pedestal:25",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Normal"
+    },
+    {
+     "value": 1,
+     "label": "Stop"
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_WX_PWR",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Weather radar power",
+   "kind": "button",
+   "click": "wxradar:0"
+  },
+  {
+   "key": "MDX_B_WX_TEST",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Weather radar test",
+   "kind": "button",
+   "click": "wxradar:1"
+  },
+  {
+   "key": "MDX_B_WX1_TFR",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Captain transfer",
+   "kind": "button",
+   "click": "wxradar:6"
+  },
+  {
+   "key": "MDX_B_WX1_WXT",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Captain weather and turbulence",
+   "kind": "button",
+   "click": "wxradar:7"
+  },
+  {
+   "key": "MDX_B_WX1_WX",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Captain weather",
+   "kind": "button",
+   "click": "wxradar:8"
+  },
+  {
+   "key": "MDX_B_WX1_MAP",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Captain map",
+   "kind": "button",
+   "click": "wxradar:9"
+  },
+  {
+   "key": "MDX_B_WX1_GCS",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Captain ground clutter suppression",
+   "kind": "button",
+   "click": "wxradar:10"
+  },
+  {
+   "key": "MDX_B_WX1_GAIN_UP",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Captain gain up",
+   "kind": "button",
+   "click": "wxradar:2",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_WX1_GAIN_DN",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Captain gain down",
+   "kind": "button",
+   "click": "wxradar:2",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_WX1_TILT_UP",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Captain tilt up",
+   "kind": "button",
+   "click": "wxradar:3",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_WX1_TILT_DN",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "Captain tilt down",
+   "kind": "button",
+   "click": "wxradar:3",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_WX2_TFR",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "First officer transfer",
+   "kind": "button",
+   "click": "wxradar:11"
+  },
+  {
+   "key": "MDX_B_WX2_WXT",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "First officer weather and turbulence",
+   "kind": "button",
+   "click": "wxradar:12"
+  },
+  {
+   "key": "MDX_B_WX2_WX",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "First officer weather",
+   "kind": "button",
+   "click": "wxradar:13"
+  },
+  {
+   "key": "MDX_B_WX2_MAP",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "First officer map",
+   "kind": "button",
+   "click": "wxradar:14"
+  },
+  {
+   "key": "MDX_B_WX2_GCS",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "First officer ground clutter suppression",
+   "kind": "button",
+   "click": "wxradar:15"
+  },
+  {
+   "key": "MDX_B_WX2_GAIN_UP",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "First officer gain up",
+   "kind": "button",
+   "click": "wxradar:4",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_WX2_GAIN_DN",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "First officer gain down",
+   "kind": "button",
+   "click": "wxradar:4",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_B_WX2_TILT_UP",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "First officer tilt up",
+   "kind": "button",
+   "click": "wxradar:5",
+   "turn": "up"
+  },
+  {
+   "key": "MDX_B_WX2_TILT_DN",
+   "section": "Pedestal",
+   "panel": "Weather Radar",
+   "label": "First officer tilt down",
+   "kind": "button",
+   "click": "wxradar:5",
+   "turn": "down"
+  },
+  {
+   "key": "MDX_radio_tcas_knob1",
+   "section": "Pedestal",
+   "panel": "Transponder and TCAS",
+   "label": "Transponder mode",
+   "kind": "select",
+   "var": "radio_tcas_knob1",
+   "click": "tcas:0",
+   "set": 69780,
+   "positions": [
+    {
+     "value": 0,
+     "label": "Test",
+     "param": 1
+    },
+    {
+     "value": 9,
+     "label": "Standby",
+     "param": 2
+    },
+    {
+     "value": 12,
+     "label": "Altitude off",
+     "param": 3
+    },
+    {
+     "value": 15,
+     "label": "TA",
+     "param": 4
+    },
+    {
+     "value": 18,
+     "label": "TA RA",
+     "param": 5
+    }
+   ]
+  },
+  {
+   "key": "MDX_radio_tcas_knob2",
+   "section": "Pedestal",
+   "panel": "Transponder and TCAS",
+   "label": "Transponder system",
+   "kind": "select",
+   "var": "radio_tcas_knob2",
+   "click": "tcas:1",
+   "set": 69779,
+   "positions": [
+    {
+     "value": 0,
+     "label": "System 1",
+     "param": 0
+    },
+    {
+     "value": 4,
+     "label": "System 2",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_IDENT",
+   "section": "Pedestal",
+   "panel": "Transponder and TCAS",
+   "label": "Transponder ident",
+   "kind": "button",
+   "set": 70069,
+   "param": 1
+  },
+  {
+   "key": "MDX_radio_tcas_adv3",
+   "section": "Pedestal",
+   "panel": "Transponder and TCAS",
+   "label": "Transponder fail light",
+   "kind": "status",
+   "var": "radio_tcas_adv3"
+  },
+  {
+   "key": "MDX_radio_ADF_switch2",
+   "section": "Pedestal",
+   "panel": "ADF Receivers",
+   "label": "ADF 1 mode",
+   "kind": "select",
+   "var": "radio_ADF_switch2",
+   "click": "radio:27",
+   "set": 69637,
+   "positions": [
+    {
+     "value": 2,
+     "label": "ADF",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Antenna",
+     "param": 1
+    },
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_radio_ADF_switch3",
+   "section": "Pedestal",
+   "panel": "ADF Receivers",
+   "label": "ADF 2 mode",
+   "kind": "select",
+   "var": "radio_ADF_switch3",
+   "click": "radio:28",
+   "set": 69638,
+   "positions": [
+    {
+     "value": 2,
+     "label": "ADF",
+     "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Antenna",
+     "param": 1
+    },
+    {
+     "value": 0,
+     "label": "Off",
+     "param": 2
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_ADF1_TEST",
+   "section": "Pedestal",
+   "panel": "ADF Receivers",
+   "label": "ADF 1 test",
+   "kind": "button",
+   "click": "radio:22",
+   "hold": 1500
+  },
+  {
+   "key": "MDX_B_ADF2_TEST",
+   "section": "Pedestal",
+   "panel": "ADF Receivers",
+   "label": "ADF 2 test",
+   "kind": "button",
+   "click": "radio:23",
+   "hold": 1500
+  },
+  {
+   "key": "MDX_B_CM1_MIC1",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "VHF 1 microphone",
+   "kind": "button",
+   "click": "CM1_audio:1"
+  },
+  {
+   "key": "MDX_CM1_audio_mic_adv1",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "VHF 1 microphone selected",
+   "kind": "status",
+   "var": "CM1_audio_mic_adv1"
+  },
+  {
+   "key": "MDX_B_CM1_MIC2",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "VHF 2 microphone",
+   "kind": "button",
+   "click": "CM1_audio:2"
+  },
+  {
+   "key": "MDX_CM1_audio_mic_adv2",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "VHF 2 microphone selected",
+   "kind": "status",
+   "var": "CM1_audio_mic_adv2"
+  },
+  {
+   "key": "MDX_B_CM1_MIC3",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "VHF 3 microphone",
+   "kind": "button",
+   "click": "CM1_audio:3"
+  },
+  {
+   "key": "MDX_CM1_audio_mic_adv3",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "VHF 3 microphone selected",
+   "kind": "status",
+   "var": "CM1_audio_mic_adv3"
+  },
+  {
+   "key": "MDX_B_CM1_MIC4",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "HF 1 microphone",
+   "kind": "button",
+   "click": "CM1_audio:4"
+  },
+  {
+   "key": "MDX_CM1_audio_mic_adv4",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "HF 1 microphone selected",
+   "kind": "status",
+   "var": "CM1_audio_mic_adv4"
+  },
+  {
+   "key": "MDX_B_CM1_MIC5",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "HF 2 microphone",
+   "kind": "button",
+   "click": "CM1_audio:5"
+  },
+  {
+   "key": "MDX_CM1_audio_mic_adv5",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "HF 2 microphone selected",
+   "kind": "status",
+   "var": "CM1_audio_mic_adv5"
+  },
+  {
+   "key": "MDX_B_CM1_MIC6",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Interphone microphone",
+   "kind": "button",
+   "click": "CM1_audio:6"
+  },
+  {
+   "key": "MDX_CM1_audio_mic_adv6",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Interphone microphone selected",
+   "kind": "status",
+   "var": "CM1_audio_mic_adv6"
+  },
+  {
+   "key": "MDX_B_CM1_MIC7",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Public address microphone",
+   "kind": "button",
+   "click": "CM1_audio:7"
+  },
+  {
+   "key": "MDX_CM1_audio_mic_adv7",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Public address microphone selected",
+   "kind": "status",
+   "var": "CM1_audio_mic_adv7"
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch1",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "VHF 1 volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch1",
+   "click": "CM1_audio:8",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch2",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "VHF 2 volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch2",
+   "click": "CM1_audio:9",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch3",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "VHF 3 volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch3",
+   "click": "CM1_audio:10",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch4",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "HF 1 volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch4",
+   "click": "CM1_audio:11",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch5",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "HF 2 volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch5",
+   "click": "CM1_audio:12",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch6",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Interphone volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch6",
+   "click": "CM1_audio:13",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch7",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Public address volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch7",
+   "click": "CM1_audio:14",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch8",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Navigation receiver 1 volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch8",
+   "click": "CM1_audio:15",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch9",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Navigation receiver 2 volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch9",
+   "click": "CM1_audio:16",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch10",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Navigation receiver 3 volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch10",
+   "click": "CM1_audio:17",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM1_audio_speaker_switch11",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Navigation receiver 4 volume",
+   "kind": "level",
+   "var": "CM1_audio_speaker_switch11",
+   "click": "CM1_audio:18",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_CM1_VOICE",
+   "section": "Pedestal",
+   "panel": "Audio Captain",
+   "label": "Voice filter",
+   "kind": "button",
+   "click": "CM1_audio:21"
+  },
+  {
+   "key": "MDX_B_CM2_MIC1",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "VHF 1 microphone",
+   "kind": "button",
+   "click": "CM2_audio:1"
+  },
+  {
+   "key": "MDX_CM2_audio_mic_adv1",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "VHF 1 microphone selected",
+   "kind": "status",
+   "var": "CM2_audio_mic_adv1"
+  },
+  {
+   "key": "MDX_B_CM2_MIC2",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "VHF 2 microphone",
+   "kind": "button",
+   "click": "CM2_audio:2"
+  },
+  {
+   "key": "MDX_CM2_audio_mic_adv2",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "VHF 2 microphone selected",
+   "kind": "status",
+   "var": "CM2_audio_mic_adv2"
+  },
+  {
+   "key": "MDX_B_CM2_MIC3",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "VHF 3 microphone",
+   "kind": "button",
+   "click": "CM2_audio:3"
+  },
+  {
+   "key": "MDX_CM2_audio_mic_adv3",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "VHF 3 microphone selected",
+   "kind": "status",
+   "var": "CM2_audio_mic_adv3"
+  },
+  {
+   "key": "MDX_B_CM2_MIC4",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "HF 1 microphone",
+   "kind": "button",
+   "click": "CM2_audio:4"
+  },
+  {
+   "key": "MDX_CM2_audio_mic_adv4",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "HF 1 microphone selected",
+   "kind": "status",
+   "var": "CM2_audio_mic_adv4"
+  },
+  {
+   "key": "MDX_B_CM2_MIC5",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "HF 2 microphone",
+   "kind": "button",
+   "click": "CM2_audio:5"
+  },
+  {
+   "key": "MDX_CM2_audio_mic_adv5",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "HF 2 microphone selected",
+   "kind": "status",
+   "var": "CM2_audio_mic_adv5"
+  },
+  {
+   "key": "MDX_B_CM2_MIC6",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Interphone microphone",
+   "kind": "button",
+   "click": "CM2_audio:6"
+  },
+  {
+   "key": "MDX_CM2_audio_mic_adv6",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Interphone microphone selected",
+   "kind": "status",
+   "var": "CM2_audio_mic_adv6"
+  },
+  {
+   "key": "MDX_B_CM2_MIC7",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Public address microphone",
+   "kind": "button",
+   "click": "CM2_audio:7"
+  },
+  {
+   "key": "MDX_CM2_audio_mic_adv7",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Public address microphone selected",
+   "kind": "status",
+   "var": "CM2_audio_mic_adv7"
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch1",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "VHF 1 volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch1",
+   "click": "CM2_audio:8",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch2",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "VHF 2 volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch2",
+   "click": "CM2_audio:9",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch3",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "VHF 3 volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch3",
+   "click": "CM2_audio:10",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch4",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "HF 1 volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch4",
+   "click": "CM2_audio:11",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch5",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "HF 2 volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch5",
+   "click": "CM2_audio:12",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch6",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Interphone volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch6",
+   "click": "CM2_audio:13",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch7",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Public address volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch7",
+   "click": "CM2_audio:14",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch8",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Navigation receiver 1 volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch8",
+   "click": "CM2_audio:15",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch9",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Navigation receiver 2 volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch9",
+   "click": "CM2_audio:16",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch10",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Navigation receiver 3 volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch10",
+   "click": "CM2_audio:17",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_CM2_audio_speaker_switch11",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Navigation receiver 4 volume",
+   "kind": "level",
+   "var": "CM2_audio_speaker_switch11",
+   "click": "CM2_audio:18",
+   "positions": [
+    {
+     "value": 0,
+     "label": "Off"
+    },
+    {
+     "value": 2,
+     "label": "20 percent"
+    },
+    {
+     "value": 4,
+     "label": "40 percent"
+    },
+    {
+     "value": 6,
+     "label": "60 percent"
+    },
+    {
+     "value": 8,
+     "label": "80 percent"
+    },
+    {
+     "value": 10,
+     "label": "100 percent"
+    }
+   ]
+  },
+  {
+   "key": "MDX_B_CM2_VOICE",
+   "section": "Pedestal",
+   "panel": "Audio First Officer",
+   "label": "Voice filter",
+   "kind": "button",
+   "click": "CM2_audio:21"
+  }
+ ]
+}

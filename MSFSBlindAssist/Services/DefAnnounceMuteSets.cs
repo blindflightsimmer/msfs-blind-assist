@@ -29,7 +29,8 @@ namespace MSFSBlindAssist.Services;
 /// its radio, autoflight and ground power rows and the base class's trim call-out (the 757 has no
 /// glideslope call-out: it does not use the simulator's nav radio; its map's status rows speak on the generic
 /// path, where the same list gates them; its three gear legs speak the one "Gear" row's call-out,
-/// so they are <see cref="IAircraftDefinition.IsMuteWrapExempt"/> and check that row themselves).</item>
+/// so they are <see cref="IAircraftDefinition.IsMuteWrapExempt"/> and check that row themselves);</item>
+/// <item>the Maddog X — its annunciators, flight modes, flaps and warnings.</item>
 /// </list>
 /// The Fenix announces on the generic path, where its own gate lives, so it is not wrapped. Anything
 /// a definition speaks from a TIMER or a batch hook runs outside this wrap and must still check its
@@ -52,6 +53,7 @@ public static class DefAnnounceMuteSets
         "TFDI_MD11" => settings.Md11DisabledMonitorVariablesSet,
         "FBW_A380" => settings.A380DisabledMonitorVariablesSet,
         "BBS_757" => settings.BBS757DisabledMonitorVariablesSet,
+        MaddogXDefinition.Code => settings.MaddogDisabledMonitorVariablesSet,
         _ when aircraftCode.StartsWith("PMDG_", StringComparison.Ordinal) => settings.PMDGDisabledMonitorVariablesSet,
         _ => null,
     };

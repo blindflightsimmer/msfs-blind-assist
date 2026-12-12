@@ -25,6 +25,8 @@ public static class FoDepartureGroups
         "DESCENT", "DESCENT_CL", "APPROACH", "APPROACH_CL", "BEFORE_LANDING", "BEFORE_LANDING_CL",
         "LANDING", "LANDING_CL", "AFTER_LANDING", "AFTER_LANDING_CL", "PARKING", "PARKING_CL",
         "SHUTDOWN", "SHUTDOWN_CL", "SECURE", "SECURE_CL", "SECURING_CL", "ELEC_POWER_DOWN",
+        // The Maddog X: climb and cruise come after After Takeoff, so an in-flight start leaves them open.
+        "CLIMB", "CLIMB_CL", "CRUISE", "CRUISE_CL", "GO_AROUND",
     };
 
     public static bool IsDeparture(string groupId) => Departure.Contains(groupId);

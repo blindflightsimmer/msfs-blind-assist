@@ -323,6 +323,10 @@ public partial class SimConnectManager
     private MD11.Md11McduDataManager? md11McduDataManager;
     public MD11.Md11McduDataManager? Md11McduDataManager => md11McduDataManager;
 
+    // The Leonardo Maddog X's two CDU screens (its own client data areas): the same one-per-connection lifecycle.
+    private Maddog.MaddogCduDataManager? maddogCduDataManager;
+    internal Maddog.MaddogCduDataManager? MaddogCduDataManager => maddogCduDataManager;
+
     // ECAM data collection via MobiFlight
     private Dictionary<string, string> ecamStringData = new Dictionary<string, string>();
     private int ecamStringsReceived = 0;
@@ -997,6 +1001,8 @@ public partial class SimConnectManager
             // InitializePMDG builds a new one.
             md11McduDataManager?.Dispose();
             md11McduDataManager = null;
+            maddogCduDataManager?.Dispose();
+            maddogCduDataManager = null;
 
             _ownAircraft.Reset();
 
@@ -1263,6 +1269,18 @@ public partial class SimConnectManager
             md11McduDataManager.Register();     // a no-op once complete on this connection; resumes a partial one
             md11McduDataManager.RequestAll();   // same ids = a replacement of the subscriptions, plus a fresh ONCE snapshot
         }
+
+        if (aircraft.AircraftCode == MaddogXDefinition.Code)
+        {
+            if (maddogCduDataManager == null || !maddogCduDataManager.IsBoundTo(simConnect))
+            {
+                maddogCduDataManager?.Dispose();
+                maddogCduDataManager = new Maddog.MaddogCduDataManager(simConnect);
+            }
+            else maddogCduDataManager.Reset();
+            maddogCduDataManager.Register();
+            maddogCduDataManager.RequestAll();
+        }
     }
 
     public void DisposePMDG()
@@ -1417,6 +1435,8 @@ public partial class SimConnectManager
         // once-per-connection — see InitializePMDG); the next connection gets a new one.
         md11McduDataManager?.Dispose();
         md11McduDataManager = null;
+        maddogCduDataManager?.Dispose();
+        maddogCduDataManager = null;
 
         // Clear all internal state dictionaries to ensure clean reconnection
         variableDataDefinitions.Clear();

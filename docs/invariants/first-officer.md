@@ -134,3 +134,9 @@ The text is verbatim from PR #160's CLAUDE.md as of `642f48c1`; a trailing "→ 
   **Why (user request, 2026-10-19).** A pilot reading or listening to something else while a flow ran heard a new line every 2 s for the whole flow and had it broken up, and with focus in the Steps list each moved selection was read out, cutting off the screen reader. The alerts stay because they ask something of the pilot or say a flow did not do what it said. A "Speak flow progress" checkbox on the Flows tab, never read by anything, was removed on 2026-09-25 (788ce0be0); this is its working replacement.
 
   **Pinned by `FlowManagerQuietProgressTests`** (default ON, the step-by-step lines dropped, every alert kept in order, a change mid-flow, the executor gate and the iFly executor following it). Not unit-tested: the window wiring and the Steps list highlight (CORE-5). → [first-officer.md](../first-officer.md)
+
+## FO-27
+
+- `FlowStep.NotFittedWhen` and `FlowStep.SilentlySkipWhen` are the two gates `FlowManager` asks before everything else in a step, and both pass it without a word: nothing sent, nothing spoken, no pause between steps.
+- `NotFittedWhen` is for a control the loaded variant does not have (one Maddog profile covers the MD-82, MD-83 and MD-88, and only the MD-83 has auxiliary tank pumps). It is never a success: the lines the step completes stay out of the completion latch, as after any skip ([FO-20]), and its id counts as skipped for `RequiresStepId`. It is asked only while the state can be read.
+- `SilentlySkipWhen` is for one branch of a flow with two, such as an engine start on APU air or on external air. Its lines are not kept out of the latch, because the branch that runs carries the same lines. Never use it where no other step completes the line: the finished flow would tick it. → [first-officer.md](../first-officer.md)

@@ -49,6 +49,8 @@ public static class FirstOfficerWindows
             (md11, sc, a, s) => Window(new Fo.MD11.Md11FoProfile(md11), sc, a, s)),
         ["BBS_757"] = Of<BBS757Definition>("BlueBird 757 First Officer",
             (b757, sc, a, s) => Window(new Fo.BBS757.Bbs757FoProfile(b757, a), sc, a, s)),
+        [MaddogXDefinition.Code] = Of<MaddogXDefinition>("Maddog X First Officer",
+            (md, sc, a, s) => Window(new Fo.Maddog.MaddogFoProfile(md, a), sc, a, s)),
     };
 
     private static Row? RowFor(IAircraftDefinition? aircraft) =>

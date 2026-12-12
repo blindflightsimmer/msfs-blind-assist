@@ -58,6 +58,25 @@ namespace MSFSBlindAssist.SimConnect
             catch { return null; }
         }
 
+        /// <summary>
+        /// The same one-shot for a title SEVERAL views share (every gauge of a WASM aircraft is "WasmInstrument"): evaluates in
+        /// each in turn and returns the first result <paramref name="accept"/> takes, "" when none does. The script has to say
+        /// for itself whether its view is the one wanted.
+        /// </summary>
+        public static async Task<string> EvalFirstMatchAsync(
+            string titleNeedle, string js, Func<string, bool> accept, CancellationToken ct = default)
+        {
+            int[] pageIds;
+            try { pageIds = ResolvePageIds(await Http.GetStringAsync($"{DebuggerBase}/pagelist.json", ct), titleNeedle); }
+            catch { return ""; }
+            foreach (int id in pageIds)
+            {
+                string result = await EvalCoreAsync(titleNeedle, _ => id, js, emptyOnThrown: true, ct);
+                if (result.Length > 0 && accept(result)) return result;
+            }
+            return "";
+        }
+
         private static async Task<string> EvalCoreAsync(
             string ownershipKey, Func<string, int> resolvePageId, string js, bool emptyOnThrown, CancellationToken ct,
             Action? onSent = null)
@@ -154,20 +173,23 @@ namespace MSFSBlindAssist.SimConnect
             }
         }
 
-        private static int ResolvePageId(string pagelistJson, string titleNeedle)
+        private static int ResolvePageId(string pagelistJson, string titleNeedle) =>
+            ResolvePageIds(pagelistJson, titleNeedle) is { Length: > 0 } ids ? ids[0] : -1;
+
+        /// <summary>Every page whose title contains the needle (ignoring case), in the sim's own order.</summary>
+        internal static int[] ResolvePageIds(string pagelistJson, string titleNeedle)
         {
             using var doc = JsonDocument.Parse(pagelistJson);
+            var ids = new List<int>();
             foreach (var view in doc.RootElement.EnumerateArray())
             {
                 if (!view.TryGetProperty("title", out var t)) continue;
                 if ((t.GetString() ?? "").IndexOf(titleNeedle, StringComparison.OrdinalIgnoreCase) < 0) continue;
-                if (view.TryGetProperty("id", out var idEl))
-                {
-                    if (idEl.ValueKind == JsonValueKind.Number) return idEl.GetInt32();
-                    if (int.TryParse(idEl.GetString(), out var n)) return n;
-                }
+                if (!view.TryGetProperty("id", out var idEl)) continue;
+                if (idEl.ValueKind == JsonValueKind.Number) ids.Add(idEl.GetInt32());
+                else if (int.TryParse(idEl.GetString(), out var n)) ids.Add(n);
             }
-            return -1;
+            return ids.ToArray();
         }
 
         /// <summary>

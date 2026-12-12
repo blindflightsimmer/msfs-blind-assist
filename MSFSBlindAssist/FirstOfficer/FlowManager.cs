@@ -232,14 +232,21 @@ public class FlowManager<TExec, TState>
     private async Task RecordSkipAsync(
         FlowDefinition<TState> flow, FlowStep<TState> step, int index, string? spokenText, CancellationToken ct)
     {
-        foreach (var itemId in step.LinkedChecklistItemIds)
-            _unfinishedChecklistItemIds.Add(itemId);
-        _skippedStepIds.Add(step.Id);
-        StepSkipped?.Invoke(flow, step, index);
+        RecordSkip(flow, step, index);
         if (spokenText != null)
             _announcer.Announce(spokenText);
         if (index < flow.Steps.Count - 1)
             await Task.Delay(InterStepPauseMs, ct);
+    }
+
+    /// <summary>A skipped step's bookkeeping alone, with nothing spoken and no pause: all of a step whose control the
+    /// aircraft does not have (FlowStep.NotFittedWhen), the first half of every other skip.</summary>
+    private void RecordSkip(FlowDefinition<TState> flow, FlowStep<TState> step, int index)
+    {
+        foreach (var itemId in step.LinkedChecklistItemIds)
+            _unfinishedChecklistItemIds.Add(itemId);
+        _skippedStepIds.Add(step.Id);
+        StepSkipped?.Invoke(flow, step, index);
     }
 
     // A run that ends part-way, by a Stop or by a Stop-policy failure, lets the executor put back
@@ -274,6 +281,23 @@ public class FlowManager<TExec, TState>
 
                 CurrentStepIndex = i;
                 var step = flow.Steps[i];
+
+                // A step for a control this aircraft does not have (FlowStep.NotFittedWhen) passes without a word.
+                if (step.NotFittedWhen != null && _state.IsAvailable && step.NotFittedWhen(_state))
+                {
+                    Log.Debug("FO", $"{flow.Id}.{step.Id}: the aircraft has no such control, passed silently");
+                    RecordSkip(flow, step, i);
+                    continue;
+                }
+
+                // A step of a branch this run does not take (FlowStep.SilentlySkipWhen): its lines are left to the other branch.
+                if (step.SilentlySkipWhen != null && step.SilentlySkipWhen(_state))
+                {
+                    Log.Debug("FO", $"{flow.Id}.{step.Id}: branch not taken");
+                    _skippedStepIds.Add(step.Id);
+                    StepSkipped?.Invoke(flow, step, i);
+                    continue;
+                }
 
                 // Check if step is already in the desired state — skip gracefully
                 if (step.SkipCondition != null && _state.IsAvailable && step.SkipCondition(_state))

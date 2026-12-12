@@ -23,6 +23,7 @@ Chapter 4 of 4 in [Appendices](index.md#appendices) of the MSFS Blind Assist use
 - [iFly 737 MAX8](#hk-ifly)
 - [BlueBird 757-200](#hk-bbs757)
 - [TFDi MD-11](#hk-md11)
+- [Leonardo Maddog X](#hk-maddog)
 
 </nav>
 
@@ -650,6 +651,39 @@ The MD-11 has no EXEC, DEL or PREV PAGE key, like the real aircraft.
 - **Output D, Shift+D, Shift+3 to Shift+6, Ctrl+W, Ctrl+0, Ctrl+E** do nothing. V1, VR and V2 are in the Read-outs section.
 - **Input Shift+4** and **Ctrl+4** do nothing (the vertical speed wheel is in the Ctrl+P and Ctrl+V windows).
 - **Input Shift+A, Ctrl+O, Shift+P, Ctrl+J, Ctrl+L** do nothing; use the Ctrl+P window.
+
+## Leonardo Maddog X {#hk-maddog}
+
+Full explanations: [Leonardo Maddog X](boeing-aircraft-and-the-md-11.md#boeing-maddog).
+
+### Output keys {#output-keys-maddog}
+
+- **Output Ctrl+0** — The whole flight mode annunciator.
+- **Output Shift+1** to **Shift+4** — Speed bugs 1 to 4.
+- **Output Shift+5** — V1, VR and V2 used for the call-outs.
+- **Output Alt+E** — Every overhead annunciator message now lit.
+- **Output Alt+S** — EPR, N1, N2, EGT and fuel flow for both engines.
+- **Output Alt+P** — Read the PFD (AI).
+- **Output Alt+N** — Read the navigation display (AI).
+
+### Input keys {#input-keys-maddog}
+
+- **Input Shift+A** or **Ctrl+O** — Autopilot on or off.
+- **Input Ctrl+J** — Autothrottle on or off.
+- **Input Ctrl+L** — VOR LOC.
+- **Input Shift+P** — ILS.
+- **Input Ctrl+1** — Heading select. **Shift+1** — Heading hold.
+- **Input Ctrl+2** — Arm the altitude. **Shift+2** — Altitude hold.
+- **Input Ctrl+3** — SPD SEL. **Shift+3** — IAS MACH.
+- **Input Ctrl+4** — VERT SPD. **Shift+4** — VNAV.
+
+### CDU window (Input Shift+M) {#cdu-window-maddog}
+
+- **Alt+U** — Change between the captain's and the first officer's CDU.
+- **Alt+S** — Scratchpad field. **Alt+Home** — Back to the screen.
+- **Page Up** or **Alt+Left** — Previous page. **Page Down** or **Alt+Right** — Next page.
+- **Backspace** — CLR. **Delete** — DEL (both on the screen).
+- **Alt+I** INIT REF, **Alt+R** RTE, **Alt+L** LEGS, **Alt+D** DEP ARR, **Alt+T** DIR INTC, **Alt+H** HOLD, **Alt+P** PROG, **Alt+F** FIX, **Alt+C** CLB, **Alt+Z** CRZ, **Alt+N** DES (VNAV on the Canadian Marconi unit), **Alt+M** MENU, **Alt+E** EXEC.
 
 <nav class="guide-nav" aria-label="Guide chapters" markdown="1">
 

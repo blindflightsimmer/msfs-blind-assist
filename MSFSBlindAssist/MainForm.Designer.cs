@@ -25,6 +25,7 @@
         private System.Windows.Forms.ToolStripMenuItem ifly737MaxMenuItem = null!;
         private System.Windows.Forms.ToolStripMenuItem tfdiMd11MenuItem = null!;
         private System.Windows.Forms.ToolStripMenuItem bbs757MenuItem = null!;
+        private System.Windows.Forms.ToolStripMenuItem maddogMenuItem = null!;
         private System.Windows.Forms.ToolStripMenuItem extrasMenuItem = null!;
         private System.Windows.Forms.ToolStripMenuItem volantaMenuItem = null!;
         private System.Windows.Forms.ToolStripMenuItem simTabletMenuItem = null!;
@@ -69,6 +70,7 @@
             this.ifly737MaxMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.tfdiMd11MenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.bbs757MenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.maddogMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.extrasMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.volantaMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.simTabletMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -219,7 +221,8 @@
             this.horizonSim787MenuItem,
             this.ifly737MaxMenuItem,
             this.tfdiMd11MenuItem,
-            this.bbs757MenuItem});
+            this.bbs757MenuItem,
+            this.maddogMenuItem});
             this.aircraftMenuItem.Name = "aircraftMenuItem";
             this.aircraftMenuItem.Size = new System.Drawing.Size(75, 24);
             this.aircraftMenuItem.Text = "&Aircraft";
@@ -323,6 +326,16 @@
             this.bbs757MenuItem.Text = "&BlueBird 757-200";
             this.bbs757MenuItem.Checked = false;
             this.bbs757MenuItem.Click += new System.EventHandler(this.BBS757MenuItem_Click);
+            //
+            // maddogMenuItem
+            //
+            this.maddogMenuItem.AccessibleName = "Leonardo Maddog X MD-82, MD-83, MD-88";
+            this.maddogMenuItem.AccessibleDescription = "Switch to the Leonardo Fly the Maddog X MD-80 (MSFS 2024)";
+            this.maddogMenuItem.Name = "maddogMenuItem";
+            this.maddogMenuItem.Size = new System.Drawing.Size(240, 26);
+            this.maddogMenuItem.Text = "&Leonardo Maddog X (MD-82, MD-83, MD-88)";
+            this.maddogMenuItem.Checked = false;
+            this.maddogMenuItem.Click += new System.EventHandler(this.MaddogMenuItem_Click);
             //
             // extrasMenuItem
             //

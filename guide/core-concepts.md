@@ -128,7 +128,7 @@ Nothing is spoken while a flight is loading, and BA does not announce the state 
 
 As you fly, BA watches hundreds of cockpit values and announces them when they change: lights, switches, flight modes, warnings, autopilot states and more. Most pilots want most of these, but nobody wants all of them all the time. The Monitor Manager is a checklist of every automatic announcement for the aircraft you are flying, where you can silence any one of them.
 
-Every aircraft has its own Monitor Manager, because every aircraft announces different things. Its title names the aircraft, for example "A320 Monitor Manager", "A380 Monitor Manager", "Fenix Monitor Manager", "PMDG Announcement Monitor", "787 Monitor Manager", "iFly 737 Monitor Manager", "757 Monitor Manager" or "MD-11 Monitor Manager". The Headwind A330 uses the A320 one.
+Every aircraft has its own Monitor Manager, because every aircraft announces different things. Its title names the aircraft, for example "A320 Monitor Manager", "A380 Monitor Manager", "Fenix Monitor Manager", "PMDG Announcement Monitor", "787 Monitor Manager", "iFly 737 Monitor Manager", "757 Monitor Manager", "MD-11 Monitor Manager" or "Maddog Monitor Manager". The Headwind A330 uses the A320 one.
 
 ### When to use it {#when-to-use-it}
 
@@ -159,7 +159,7 @@ Each time you open the Monitor Manager it starts fresh, with an empty search and
 
 <div class="callout tip" role="note" markdown="1">
 
-**Tip:** On the aircraft where BA calls the take-off speeds (the FlyByWire Airbuses, the Fenix A320, the iFly 737 MAX8 and the MD-11), V1, Rotate and V2 each have their own row (V1, VR, V2; on the Fenix, "MCDU V1 Speed", "MCDU VR Speed" and "MCDU V2 Speed"), so you can keep some and mute others. The FlyByWire aircraft also have a separate quick toggle for their ECAM call-outs, Output Ctrl+E. See your aircraft's chapter.
+**Tip:** On the aircraft where BA calls the take-off speeds (the FlyByWire Airbuses, the Fenix A320, the iFly 737 MAX8, the MD-11 and the Maddog X), V1, Rotate and V2 each have their own row (V1, VR, V2; on the Fenix, "MCDU V1 Speed", "MCDU VR Speed" and "MCDU V2 Speed"), so you can keep some and mute others. The FlyByWire aircraft also have a separate quick toggle for their ECAM call-outs, Output Ctrl+E. See your aircraft's chapter.
 
 </div>
 
@@ -251,6 +251,7 @@ The Shift+number keys read the speeds your aircraft cares about. What they mean 
 - **Fenix A320:** the same keys, from its PFD's speed tape, with Shift+5 alpha prot, or VSW while the tape draws one.
 - **PMDG 737, PMDG 777 and iFly 737 MAX:** the flap manoeuvring speeds, from flaps up on Shift+1 upward. The exact flap settings differ between types.
 - **MD-11:** Shift+1 slat retraction speed, Shift+2 flap retraction speed.
+- **Maddog X:** Shift+1 to Shift+4 speed bugs 1 to 4, Shift+5 V1, VR and V2.
 
 Output Ctrl+0 reads the approach capability (the CAT rating for an autoland) on the FlyByWire A320neo, Headwind A330-900neo and FlyByWire A380X; see [Approach capability](approach-and-landing.md#land-ctrl-0).
 

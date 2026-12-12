@@ -398,6 +398,13 @@ public partial class MainForm
                     return; // Skip announcement for disabled variable
                 }
 
+                // Check if disabled in the Maddog X Monitor Manager.
+                if (currentAircraft.AircraftCode == MaddogXDefinition.Code &&
+                    Settings.SettingsManager.Current.MaddogDisabledMonitorVariablesSet.Contains(e.VarName))
+                {
+                    return; // Skip announcement for disabled variable
+                }
+
                 // Suppress the generic announce for a var the iFly autopilot window
                 // JUST wrote: the focused button's label rename is the screen-reader
                 // feedback (NVDA reads the name change), so the Step-6 announce would

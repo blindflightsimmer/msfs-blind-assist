@@ -42,6 +42,8 @@ Corrected 2026-11-19: PR #349 added `tools/DecimalSweep` ([CORE-21]), which buil
 
 Corrected 2026-11-26: `tools/TrafficModelAudit` ([TRF-12]) builds on its own, 18 in all: `git ls-files 'tools/**/*.csproj'` lists 22 projects, 4 of them in `MSFSBlindAssist.sln`.
 
+Corrected 2026-12-12: `tools/MaddogProbe` builds on its own, 19 in all.
+
 ## CORE-5
 
 - Sim-facing paths are verified only against a live sim — describe an in-sim test plan in the PR; pure logic belongs in `tests/MSFSBlindAssist.Tests` (CI-enforced). → CLAUDE.md

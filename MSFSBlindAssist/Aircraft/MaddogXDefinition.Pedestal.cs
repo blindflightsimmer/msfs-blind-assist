@@ -1,0 +1,184 @@
+using System.Globalization;
+using MSFSBlindAssist.Accessibility;
+using MSFSBlindAssist.Aircraft.Maddog;
+using MSFSBlindAssist.Forms.Maddog;
+using MSFSBlindAssist.SimConnect;
+
+namespace MSFSBlindAssist.Aircraft;
+
+/// <summary>
+/// The Maddog X's levers and wheels that have no single set command: gear, ground spoilers, speedbrake, stabilizer trim and the
+/// takeoff condition computer. Each is moved, read back, and reported only when it did not get there (a typed value is
+/// always confirmed).
+/// </summary>
+public sealed partial class MaddogXDefinition
+{
+    private static readonly (string Lamp, string Name)[] Ratings =
+    {
+        ("MDX_trp_to_adv1", "Takeoff"), ("MDX_trp_toflx_adv1", "Takeoff flex"), ("MDX_trp_cl_adv1", "Climb"), ("MDX_trp_cr_adv1", "Cruise"),
+        ("MDX_trp_mct_adv1", "Maximum continuous"), ("MDX_trp_ga_adv1", "Go around"), ("MDX_trp_eprsel_adv1", "EPR select"),
+    };
+
+    /// <summary>The thrust rating lit on the rating panel. VNAV will not engage while it is a takeoff or go-around rating.</summary>
+    internal string RatingName(SimConnectManager sim)
+    {
+        foreach (var (lamp, name) in Ratings)
+        {
+            if (On(sim, lamp)) return name;
+            sim.RequestVariable(lamp, forceUpdate: true);
+        }
+        return "None";
+    }
+
+    /// <summary><see cref="RatingName"/> from fresh reads, so the first press of a key is right before anything is cached.</summary>
+    internal async Task<string> RatingNameAsync(SimConnectManager sim)
+    {
+        var lit = await Task.WhenAll(Ratings.Select(r => sim.ReadFreshAsync(r.Lamp, 1500)));
+        int i = Array.FindIndex(lit, v => v > 0.5);
+        return i < 0 ? "None" : Ratings[i].Name;
+    }
+
+    /// <summary>The gear lever: the simulator's own gear events, which the aircraft follows, then the cockpit lever.</summary>
+    internal async Task<bool> GearAsync(SimConnectManager sim, ScreenReaderAnnouncer? announcer, bool up)
+    {
+        double want = up ? 1 : 0;
+        for (int i = 0; i < 2; i++)
+        {
+            if (!await SendAsync(sim, i == 0 ? MaddogRpn.KeyEvent(up ? "GEAR_UP" : "GEAR_DOWN") : MaddogRpn.Click("gear:0", MaddogRpn.LeftPress))) break;
+            await Task.Delay(1200);
+            if (await sim.ReadFreshAsync("MDX_GEAR", 1500) is double v && v > 0.5 == want > 0.5) return true;
+        }
+        announcer?.AnnounceImmediate(_onGround && up ? "The gear lever did not move. It is locked while the aircraft is on the ground." : "The gear lever did not move.");
+        sim.RequestVariable("MDX_GEAR", forceUpdate: true);
+        return false;
+    }
+
+    internal async Task<bool> SpoilersAsync(SimConnectManager sim, ScreenReaderAnnouncer? announcer, bool arm)
+    {
+        const string lever = "MDX_SPOILER_ARM";
+        for (int i = 0; i < 3; i++)
+        {
+            if (await sim.ReadFreshAsync(lever, 1500) is not double v) break;
+            if (v > 90 == arm) return true;
+            if (i == 2 || !await SendAsync(sim, i == 0 ? MaddogRpn.KeyEvent("SPOILERS_ARM_TOGGLE") : MaddogRpn.Click("pedestal:1", MaddogRpn.RightPress))) break;
+            await Task.Delay(900);
+        }
+        announcer?.AnnounceImmediate($"The ground spoilers did not {(arm ? "arm" : "disarm")}.");
+        sim.RequestVariable(lever, forceUpdate: true);
+        return false;
+    }
+
+    internal async Task SpeedbrakeAsync(SimConnectManager sim, ScreenReaderAnnouncer? announcer, double percent)
+    {
+        // the axis runs -16383 (retracted) to 16383 (full)
+        int axis = (int)Math.Round(Math.Clamp(percent, 0, 100) / 100 * 32766) - 16383;
+        await SendAsync(sim, MaddogRpn.KeyEvent("AXIS_SPOILER_SET", axis));
+        await Task.Delay(1300);
+        if (await sim.ReadFreshAsync("MDX_SPDBRK", 1500) is double v && Math.Abs(v - percent) > 8)
+            announcer?.AnnounceImmediate($"The speedbrake lever shows {v:0} percent.");
+    }
+
+    // ---------------- stabilizer trim ----------------
+
+    internal async Task<double?> TrimToAsync(SimConnectManager sim, double units)
+    {
+        double? now = await sim.ReadFreshAsync(TrimKey, 1500);
+        double step = 0.02;
+        for (int round = 0; round < 25 && now is double v && Math.Abs(units - v) > 0.06; round++)
+        {
+            int n = Math.Clamp((int)(Math.Abs(units - v) / step), 1, 40);
+            if (!await SendAsync(sim, Repeat(MaddogRpn.KeyEvent(units > v ? "ELEV_TRIM_UP" : "ELEV_TRIM_DN"), n).ToArray())) break;
+            await Task.Delay(400);
+            double? after = await sim.ReadFreshAsync(TrimKey, 1500);
+            if (after is double a && Math.Abs(a - v) > 0.005) step = Math.Clamp(Math.Abs(a - v) / n, 0.005, 0.5);
+            else if (round > 1) return after;
+            now = after;
+        }
+        return now;
+    }
+
+    internal async Task<bool> TrimToComputerAsync(SimConnectManager sim, ScreenReaderAnnouncer? announcer)
+    {
+        if (announcer != null && !CanCalc(sim, announcer, "Trim")) return false;
+        double? want = await sim.ReadFreshAsync(TrimToKey, 1500);
+        if (want is not double w || w <= 0.05)
+        {
+            announcer?.AnnounceImmediate("The takeoff computer shows no trim. Set the center of gravity and flap first.");
+            return false;
+        }
+        double? got = await TrimToAsync(sim, w);
+        bool ok = got is double g && Math.Abs(g - w) <= 0.15;
+        announcer?.AnnounceImmediate(got is not double d ? "The trim did not report back."
+            : ok ? $"Stabilizer trim {F2(d)}, takeoff computer {F2(w)}" : $"Stabilizer trim stopped at {F2(d)}, the takeoff computer shows {F2(w)}");
+        return ok;
+    }
+
+    // ---------------- takeoff condition computer ----------------
+
+    /// <summary>Turns a takeoff computer wheel until its window shows the value: one notch is measured, then counted.</summary>
+    internal async Task<double?> ComputerWheelAsync(SimConnectManager sim, string key, string spot, double want)
+    {
+        double? now = await sim.ReadFreshAsync(key, 1500);
+        double step = 0.4, best = double.MaxValue;
+        bool flip = false;
+        for (int round = 0; round < 30 && now is double v && Math.Abs(want - v) > 0.1; round++)
+        {
+            double off = Math.Abs(want - v);
+            if (round > 6 && off >= best) break;      // no notch lands closer
+            best = Math.Min(best, off);
+            int n = round == 0 ? 1 : Math.Clamp((int)(off / step), 1, 20);
+            bool up = (want > v) ^ flip;
+            if (!await SendAsync(sim, Repeat(MaddogRpn.Click(spot, up ? MaddogRpn.WheelUp : MaddogRpn.WheelDown), n).ToArray())) break;
+            await Task.Delay(300);
+            double? after = await sim.ReadFreshAsync(key, 1500);
+            if (after is double a && Math.Abs(a - v) > 0.001)
+            {
+                step = Math.Max(0.05, Math.Abs(a - v) / n);
+                if (a > v != want > v) flip = !flip;
+            }
+            now = after;
+        }
+        return now;
+    }
+
+    /// <summary>The readout drum shows the detent as 25 + degrees / 100 (measured: 11 reads 25.11).</summary>
+    internal static double FlapSelectorDegrees(double readout) => Math.Max(0, Math.Round((readout - 25) * 100));
+
+    internal async Task<double?> SetFlapSelectorAsync(SimConnectManager sim, int degrees)
+    {
+        await SendAsync(sim, MaddogRpn.Set(69997, degrees));
+        await Task.Delay(700);
+        return await sim.ReadFreshAsync(FlapSelectorKey, 1500) is double v ? FlapSelectorDegrees(v) : null;
+    }
+
+    internal void ShowComputerWindow(SimConnectManager sim, ScreenReaderAnnouncer announcer)
+    {
+        MaddogFieldsWindow.Field Wheel(string label, string said, string key, string spot, double lo, double hi) => new(label,
+            () => sim.GetCachedVariableValue(key) is double v ? F2(v) : "",
+            text =>
+            {
+                if (!double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double want) || want < lo || want > hi)
+                { announcer.AnnounceImmediate($"Enter {lo:0} to {hi:0}."); return; }
+                if (CanCalc(sim, announcer, "Takeoff computer")) _ = Go();
+                async Task Go()
+                {
+                    double? got = await ComputerWheelAsync(sim, key, spot, want);
+                    double? trim = await sim.ReadFreshAsync(TrimToKey, 1500);
+                    announcer.AnnounceImmediate(got is double g ? $"{said} {F2(g)}. Takeoff trim {F2(trim ?? 0)}" : "The takeoff computer did not report back.");
+                }
+            });
+        ShowFieldWindow(sim, ref _computerWindow, "Takeoff Computer", new[]
+        {
+            Wheel("&Center of gravity, percent", "Center of gravity", CgToKey, "pedestal:15", 0, 35),
+            Wheel("&Flap setting", "Flap", FlapToKey, "pedestal:16", 0, 24),
+            new MaddogFieldsWindow.Field("Flap takeoff se&lector, degrees, 0 for none",
+                () => sim.GetCachedVariableValue(FlapSelectorKey) is double v ? $"{FlapSelectorDegrees(v):0}" : "",
+                text =>
+                {
+                    if (!int.TryParse(text, out int d) || d is < 0 or > 24) { announcer.AnnounceImmediate("Enter 0 to 24."); return; }
+                    if (CanCalc(sim, announcer, "Flap selector")) _ = Go();
+                    async Task Go() => announcer.AnnounceImmediate(await SetFlapSelectorAsync(sim, d) is double v ? $"Flap takeoff selector {v:0}" : "The selector did not report back.");
+                }),
+        }, "&Set stabilizer trim from the computer", () => _ = TrimToComputerAsync(sim, announcer), new[] { CgToKey, FlapToKey, TrimToKey, TrimKey, FlapSelectorKey });
+    }
+}

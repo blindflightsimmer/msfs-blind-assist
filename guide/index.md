@@ -187,6 +187,7 @@ These guides do not teach you to fly the aircraft itself. For engine starts, flo
    - [iFly 737 MAX8](boeing-aircraft-and-the-md-11.md#boeing-ifly737)
    - [BlueBird 757-200](boeing-aircraft-and-the-md-11.md#boeing-bbs757)
    - [TFDi MD-11](boeing-aircraft-and-the-md-11.md#boeing-md11)
+   - [Leonardo Maddog X (MD-82, MD-83, MD-88)](boeing-aircraft-and-the-md-11.md#boeing-maddog)
 
 ## Part 9: General Flying Concepts {#part-8-general-flying-concepts}
 
@@ -231,3 +232,4 @@ These guides do not teach you to fly the aircraft itself. For engine starts, flo
    - [iFly 737 MAX8](hotkey-reference.md#hk-ifly)
    - [BlueBird 757-200](hotkey-reference.md#hk-bbs757)
    - [TFDi MD-11](hotkey-reference.md#hk-md11)
+   - [Leonardo Maddog X](hotkey-reference.md#hk-maddog)

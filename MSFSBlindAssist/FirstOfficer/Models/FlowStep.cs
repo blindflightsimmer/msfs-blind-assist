@@ -259,6 +259,25 @@ public class FlowStep<TState> : IFlowStepDispatch
     public string? LeaveAloneText { get; set; }
 
     // -----------------------------------------------------------------------
+    // Passed in silence (no such control, or a branch this run does not take)
+    // -----------------------------------------------------------------------
+
+    /// <summary>
+    /// If set and it returns true, the loaded aircraft has none of the controls this step writes, and the step passes
+    /// WITHOUT A WORD: nothing sent, nothing spoken, no inter-step pause. Never a success: like a step with no target
+    /// (FO-20) its lines stay out of the completion latch and its id counts as skipped for <see cref="RequiresStepId"/>.
+    /// Asked first, and only while the state can be read. The Maddog's auxiliary tank pumps set it: only the MD-83 has them.
+    /// </summary>
+    public Func<TState, bool>? NotFittedWhen { get; set; }
+
+    /// <summary>
+    /// If set and it returns true, this step belongs to a branch of the flow that this run does not take and is passed over
+    /// in silence. Unlike <see cref="NotFittedWhen"/> its lines are NOT kept out of the latch (the branch that is taken
+    /// carries them), and it is read even while the evaluator is unavailable.
+    /// </summary>
+    public Func<TState, bool>? SilentlySkipWhen { get; set; }
+
+    // -----------------------------------------------------------------------
     // Helper
     // -----------------------------------------------------------------------
 
