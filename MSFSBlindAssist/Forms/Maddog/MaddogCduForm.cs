@@ -21,7 +21,7 @@ public sealed class MaddogCduForm : Form
     [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
 
-    private const int KeyGapMs = 150, KeyHoldMs = 60;
+    private const int KeyGapMs = 130, KeyHoldMs = 250;
     /// <summary>A screen still absent or blank this long after the last fresh request asks again.</summary>
     private const int RequestRetryMs = 5000;
 
@@ -223,7 +223,7 @@ public sealed class MaddogCduForm : Form
             return false;
         }
         Send(down);
-        await Task.Delay(KeyHoldMs);
+        await Task.Delay(KeyHoldMs);   // a release the aircraft reads first loses the press
         if (_sim.CalcWriteCanLand) Send(MaddogXDefinition.CduKeyRpn(unit, honeywell, key, false)!);
         return true;
     }
@@ -252,10 +252,27 @@ public sealed class MaddogCduForm : Form
 
     private void Type(string text)
     {
-        var keys = text.Select(MaddogCduText.KeyForChar).OfType<string>().ToList();
-        if (keys.Count == 0) return;
-        _scratch.SuppressUntil = DateTime.UtcNow.AddMilliseconds(keys.Count * (KeyGapMs + KeyHoldMs) + 600);
-        _ = Task.Run(() => SendAllAsync(keys));
+        if (!text.Any(c => MaddogCduText.KeyForChar(c) != null)) return;
+        if (!_sim.CalcWriteCanLand) { Say("CDU keys unavailable: the MobiFlight module is not responding."); return; }
+        var unit = _unit;
+        MaddogCduScreen? Screen() => _sim.MaddogCduDataManager?.GetScreen(unit);
+        var typer = new MaddogCduTyper(() => Screen()?.Lines[^1] ?? "", (key, press) =>
+        {
+            if (!_sim.CalcWriteCanLand || MaddogXDefinition.CduKeyRpn(unit, MaddogCduText.IsHoneywell(Screen()), key, press) is not { } rpn) return false;
+            Send(rpn);
+            return true;
+        }, Task.Delay);
+        _scratch.SuppressUntil = DateTime.MaxValue;     // the poll reads the whole entry back once it is in
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await _keyGate.WaitAsync();
+                try { if (await typer.TypeAsync(text) is char c) Say($"The CDU did not take {c}. Typing stopped."); }
+                finally { _keyGate.Release(); _scratch.SuppressUntil = DateTime.UtcNow.AddMilliseconds(300); }
+            }
+            catch (ObjectDisposedException) { }
+        });
     }
 
     private void SwitchUnit()

@@ -88,3 +88,7 @@ Test plan: [maddog-first-officer-test-plan.md](maddog-first-officer-test-plan.md
 
 Flare and glidepath figures in `GetVisualGuidanceProfile` are estimates (only the 9.3 ft height reference on the ground is measured). Autoland modes, flare
 and rollout have been read from the module's tables, not seen in flight.
+
+## Typing on the CDU
+
+The aircraft reads `CM1_FMS_event` once a frame, so a release written 60 ms after its press often replaced the press before it was read: "BIKFEGGW" came out as "BKEGW" (reproduced on the first officer's CDU, 2026-12-12). A letter shows 120 to 185 ms after its press. `MaddogCduTyper` therefore holds each key until its letter shows in the scratchpad, presses again when it does not, and names a letter the CDU will not take. With it 17 of 17 entries were right, at about a quarter of a second a letter. Page and line select keys are held for 250 ms. Presses in general are now 130 ms apart (`MaddogRpn.GapAfter`): at 90 ms one in 24 was lost, at 110 none. Knob notches stay at 90 ms, the pace their turning speed was measured at.

@@ -17,7 +17,7 @@ paths:
 
 Loaded when Claude reads matching code. Background: docs/maddog.md. Full text: docs/invariants/maddog.md.
 
-- [MDX-1] Write the Maddog only through `MaddogRpn` + `SendAsync`, one event per variable per frame, 90 ms apart and sequence-prefixed; a command parameter is 0-127 only. Judge a control by the variable it moves (`MoveAsync`), never by the write. Full: docs/invariants/maddog.md#mdx-1
+- [MDX-1] Write the Maddog only through `MaddogRpn` + `SendAsync`, one event per variable per frame, 130 ms apart (knob notches 90) and sequence-prefixed; a command parameter is 0-127 only. Judge a control by the variable it moves (`MoveAsync`), never by the write. Full: docs/invariants/maddog.md#mdx-1
 - [MDX-2] Give a button a release ONLY when it is a hold-to-test button (`MaddogControl.Hold`): parameter 0 is a second press on every other Maddog button. Full: docs/invariants/maddog.md#mdx-2
 - [MDX-3] Never move the Maddog's parking brake, gear lever, fire handles, CSD disconnects, cargo discharge or trim stop switches from the First Officer or a probe: released, the aircraft rolls at idle. Full: docs/invariants/maddog.md#mdx-3
 - [MDX-4] The Maddog's starter does not turn with the ignition selector on SYSTEM A: the First Officer starts on SYSTEM B, and picking a starter on A warns. Its EGT limits (`MaddogStartLaw`) are the simulator's measured ones, not the book's. Full: docs/invariants/maddog.md#mdx-4

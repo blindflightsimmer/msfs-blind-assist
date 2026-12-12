@@ -238,4 +238,56 @@ public class MaddogXTests
         doc.LoadXml(doc.OuterXml.Replace("www.simbrief.com", "example.com"));
         Assert.Empty(MaddogSimBrief.Files(doc));
     }
+
+    /// <summary>A CDU that shows a key some time after its press, and never saw one released before it looked.</summary>
+    private static async Task<(string Pad, char? Missed)> TypeOn(string text, Func<int, int> frameMs, int full = 24)
+    {
+        string pad = "", down = "";
+        int now = 0, frame = 0, next = frameMs(0);
+        var typer = new MaddogCduTyper(() => pad.PadRight(24),
+            (k, press) => { down = press ? k : ""; return true; },
+            ms =>
+            {
+                for (int end = now + ms; now < end; now += 10)
+                    if (now >= next)
+                    {
+                        next = now + frameMs(++frame);
+                        if (down == "CLR") pad = pad[..^1];
+                        else if (down == "PLUS") pad = pad.EndsWith('-') ? pad[..^1] + "+" : pad + "-";
+                        else if (down.Length > 0 && pad.Length < full) pad += down == "SPACE" ? " " : down;
+                        down = "";      // one key per frame, once
+                    }
+                return Task.CompletedTask;
+            });
+        return (pad, await typer.TypeAsync(text)) is var (_, missed) ? (pad, missed) : default;
+    }
+
+    [Theory]
+    [InlineData(40)]
+    [InlineData(150)]
+    [InlineData(400)]
+    [InlineData(1000)]
+    public async Task Every_letter_arrives_however_slowly_the_aircraft_looks(int frame)
+    {
+        Assert.Equal(("BIKFEGGW", null), await TypeOn("bikfeggw", _ => frame));
+        Assert.Equal(("BIKFEGGW", null), await TypeOn("BIKFEGGW", n => n % 3 == 0 ? frame : 40));
+    }
+
+    [Fact]
+    public async Task Signs_and_spaces_are_typed_and_a_full_scratchpad_names_the_letter()
+    {
+        Assert.Equal(("-05", null), await TypeOn("-05", _ => 60));
+        Assert.Equal(("+12", null), await TypeOn("+12", _ => 60));
+        Assert.Equal(("A B", null), await TypeOn("A B", _ => 60));
+        Assert.Equal(("EGL", 'L'), await TypeOn("EGLL", _ => 60, full: 3));
+    }
+
+    [Fact]
+    public void Presses_are_spaced_further_apart_than_knob_notches()
+    {
+        Assert.Equal(MaddogRpn.GapMs, MaddogRpn.GapAfter(MaddogRpn.Set(70113, 49)));
+        Assert.Equal(MaddogRpn.GapMs, MaddogRpn.GapAfter(MaddogRpn.Click("pedestal:1", MaddogRpn.LeftPress)));
+        Assert.Equal(MaddogRpn.KnobGapMs, MaddogRpn.GapAfter(MaddogRpn.Click("radio:3", MaddogRpn.WheelUp)));
+        Assert.True(MaddogRpn.GapMs >= 110);
+    }
 }

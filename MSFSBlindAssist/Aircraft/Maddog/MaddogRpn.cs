@@ -11,7 +11,14 @@ namespace MSFSBlindAssist.Aircraft.Maddog;
 /// </summary>
 internal static class MaddogRpn
 {
-    public const int GapMs = 90;
+    public const int GapMs = 130, KnobGapMs = 90;
+
+    /// <summary>The pause after a write. At 90 ms one press in 24 was lost, at 110 none (measured on the CDU keys); a knob's
+    /// notches stay at the 90 ms its turning speed was measured at, and every knob is read back.</summary>
+    public static int GapAfter(string rpn) =>
+        rpn.StartsWith(WheelUp + " ", StringComparison.Ordinal) || rpn.StartsWith(WheelDown + " ", StringComparison.Ordinal)
+        || rpn.Contains("(>K:", StringComparison.Ordinal) ? KnobGapMs : GapMs;
+
     /// <summary>The largest parameter the set channel carries: above it the product leaves the signed 32-bit range.</summary>
     public const int MaxParam = 127;
 

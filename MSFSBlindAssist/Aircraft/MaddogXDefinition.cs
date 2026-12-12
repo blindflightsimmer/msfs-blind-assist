@@ -44,7 +44,7 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
     private void Write(SimConnectManager sim, string rpn) => sim.ExecuteCalculatorCode($"{Interlocked.Increment(ref _seq)} 0 * {rpn}");
 
     /// <summary>The aircraft reads one event per frame from each variable, so writes go out one at a time,
-    /// <see cref="MaddogRpn.GapMs"/> apart, whoever sends them. False when the calculator path cannot land.</summary>
+    /// <see cref="MaddogRpn.GapAfter"/> apart, whoever sends them. False when the calculator path cannot land.</summary>
     internal async Task<bool> SendAsync(SimConnectManager sim, params string[] rpns)
     {
         await _sendGate.WaitAsync().ConfigureAwait(false);
@@ -55,7 +55,7 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
                 if (!sim.CalcWriteCanLand) return false;
                 NoteLightsTest(rpn);
                 Write(sim, rpn);
-                await Task.Delay(MaddogRpn.GapMs).ConfigureAwait(false);
+                await Task.Delay(MaddogRpn.GapAfter(rpn)).ConfigureAwait(false);
             }
             return true;
         }

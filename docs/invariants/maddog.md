@@ -4,8 +4,8 @@ Each section is the complete text of one rule. Its one-line form, under the same
 
 ## MDX-1
 
-- Write the Maddog only through `MaddogRpn` + `SendAsync`, one event per variable per frame, 90 ms apart and sequence-prefixed; a command parameter is 0-127 only. Judge a control by the variable it moves (`MoveAsync`), never by the write.
-- The module consumes one event per frame from `L:maddogEventIDParam` and from each `*_event` variable, so two writes in one frame are one write. A command is `16777216 * parameter + id`; above 127 the product leaves the signed 32-bit range and the command is lost. Nothing is echoed for a command that did nothing (an unpowered or guarded switch), so `MoveAsync` reads the control back and says when it did not move. The sequence prefix is there because two identical calculator strings in a row are dropped by MobiFlight. Measured live on the MD-82, 2026-12-12. → [maddog.md](../maddog.md)
+- Write the Maddog only through `MaddogRpn` + `SendAsync`, one event per variable per frame, 130 ms apart (knob notches 90) and sequence-prefixed; a command parameter is 0-127 only. Judge a control by the variable it moves (`MoveAsync`), never by the write.
+- The module consumes one event per frame from `L:maddogEventIDParam` and from each `*_event` variable, so two writes in one frame are one write. On the CDU a release sent 60 ms after its press lost letters; `MaddogCduTyper` holds a key until its letter shows. A command is `16777216 * parameter + id`; above 127 the product leaves the signed 32-bit range and the command is lost. Nothing is echoed for a command that did nothing (an unpowered or guarded switch), so `MoveAsync` reads the control back and says when it did not move. The sequence prefix is there because two identical calculator strings in a row are dropped by MobiFlight. Measured live on the MD-82, 2026-12-12. → [maddog.md](../maddog.md)
 
 ## MDX-2
 

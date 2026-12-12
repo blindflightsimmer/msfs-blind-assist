@@ -30,7 +30,7 @@ public sealed partial class MaddogXDefinition
         bool honeywell = MaddogCduText.IsHoneywell(sim.MaddogCduDataManager?.GetScreen(unit));
         if (CduKeyRpn(unit, honeywell, key, true) is not { } down) return;
         await SendAsync(sim, down);
-        await Task.Delay(40);
+        await Task.Delay(120);   // held for 250 ms in all: a release the aircraft reads first loses the press
         await SendAsync(sim, CduKeyRpn(unit, honeywell, key, false)!);
     }
 
