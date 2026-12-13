@@ -290,4 +290,34 @@ public class MaddogXTests
         Assert.Equal(MaddogRpn.KnobGapMs, MaddogRpn.GapAfter(MaddogRpn.Click("radio:3", MaddogRpn.WheelUp)));
         Assert.True(MaddogRpn.GapMs >= 110);
     }
+
+    /// <summary>A pitch window with a given step, for the wheel walk.</summary>
+    private static async Task<(double Value, int Notches)> WalkWheel(double from, double to, double step, double tolerance, bool reversed = false)
+    {
+        double v = from; int notches = 0;
+        await MaddogXDefinition.StepByNotchAsync(() => Task.FromResult<double?>(v),
+            (up, n) => { v += (up ^ reversed ? step : -step) * n; notches += n; return Task.FromResult(true); }, to, tolerance);
+        return (Math.Round(v, 3), notches);
+    }
+
+    [Theory]
+    [InlineData(250, 280, 1, false, 280, 30)]
+    [InlineData(250, 280, 10, false, 280, 3)]
+    [InlineData(280, 210, 1, false, 210, 70)]
+    [InlineData(250, 255, 1, true, 255, 7)]     // the first notch went the wrong way
+    [InlineData(250, 283, 10, false, 280, 3)]   // as near as a step allows
+    public async Task The_pitch_wheel_walks_to_a_speed_whatever_its_step(double from, double to, double step, bool reversed, double ends, int notches) =>
+        Assert.Equal((ends, notches), await WalkWheel(from, to, step, 0.5, reversed));
+
+    [Fact]
+    public void The_pitch_wheel_works_the_mode_that_is_flying()
+    {
+        Assert.True(MaddogXDefinition.Wheel(1)!.Value.UpRaises);        // nose up: a higher vertical speed
+        Assert.False(MaddogXDefinition.Wheel(4)!.Value.UpRaises);       // nose up: a lower speed
+        Assert.False(MaddogXDefinition.Wheel(5)!.Value.UpRaises);
+        Assert.Null(MaddogXDefinition.Wheel(3));                        // altitude hold: left alone
+        Assert.Null(MaddogXDefinition.Wheel(9));                        // glideslope: inhibited
+        Assert.Equal("Pitch Mach 0.76", MaddogXDefinition.WheelWords(5, 760));
+        Assert.Equal("Pitch speed 280 knots", MaddogXDefinition.WheelWords(4, 280));
+    }
 }

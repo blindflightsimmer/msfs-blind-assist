@@ -55,14 +55,17 @@ public sealed partial class MaddogXDefinition
     private static readonly string[] BankLimits = { "10 degrees", "15 degrees", "20 degrees", "25 degrees", "30 degrees" };
 
     internal static IEnumerable<string> AutopilotControlKeys =>
-        new[] { Ap, At, Fd1, Fd2 }.Concat(FgcpButtons.Select(b => b.Key)).Concat(new[] { BankKnob, DfgsSwitch });
+        new[] { Ap, At, Fd1, Fd2 }.Concat(FgcpButtons.Select(b => b.Key)).Concat(new[] { WheelUpKey, WheelDownKey, WheelSpeedKey, BankKnob, DfgsSwitch });
 
-    private static readonly string[] AutopilotDisplayKeys = { ApOn, AtOn, SpdWindow, MachWindow, HdgWindow, AltWindow, VsWindow };
+    private static readonly string[] AutopilotDisplayKeys = { ApOn, AtOn, SpdWindow, MachWindow, HdgWindow, AltWindow, VsWindow, PitchSpeed };
     internal static readonly string[] FlightModeDisplayKeys = { FmaRow, FmaThrust, FmaArmRoll, FmaArmPitch, FmaRoll, FmaPitch };
 
     private void AddAutopilotVariables(Dictionary<string, SimVarDefinition> vars)
     {
         foreach (var b in FgcpButtons) vars[b.Key] = PushRow(b.Key, b.Label);
+        vars[WheelUpKey] = PushRow(WheelUpKey, "Pitch wheel nose up (climb more, or slower)");
+        vars[WheelDownKey] = PushRow(WheelDownKey, "Pitch wheel nose down (climb less, or faster)");
+        vars[WheelSpeedKey] = PushRow(WheelSpeedKey, "Pitch wheel speed window, IAS or Mach");
         SimVarDefinition Switch(string name, string label) { var d = Fresh(name, label); d.ValueDescriptions = new(LampWords); return d; }
         vars[Ap] = Switch("fgcp_autopilot_switch1", "Autopilot");
         vars[At] = Switch("fgcp_autothrottle_switch1", "Autothrottle");
@@ -109,6 +112,9 @@ public sealed partial class MaddogXDefinition
         {
             case Ap: SetAutopilot(sim, announcer, value > 0.5); return true;
             case At: SetAutothrottle(sim, announcer, value > 0.5); return true;
+            case WheelUpKey: TurnPitchWheel(sim, announcer, true); return true;
+            case WheelDownKey: TurnPitchWheel(sim, announcer, false); return true;
+            case WheelSpeedKey: ShowPitchSpeedDialog(sim, announcer, Form.ActiveForm); return true;
             case BankKnob:
             case DfgsSwitch:
                 if (CanCalc(sim, announcer, "Selector")) _ = LatestAsync(key, dropped => PickAsync(sim, announcer, key == BankKnob ? BankControl : DfgsControl, value, dropped));
@@ -327,6 +333,8 @@ public sealed partial class MaddogXDefinition
         {
             Button(sim, announcer, "VERT &SPD", "MDX_VERTSPD", P), Button(sim, announcer, "&IAS MACH", "MDX_IASMACH", P), Button(sim, announcer, "&VNAV", "MDX_VNAV", P),
             Button(sim, announcer, "Altitude &hold", "MDX_ALTHOLD", P), Button(sim, announcer, "&TURB", "MDX_TURB", P), Button(sim, announcer, "I&LS", "MDX_ILS", () => Roll(sim)),
+            WheelButton(sim, announcer, true), WheelButton(sim, announcer, false),
+            new("Pitch &wheel speed, IAS or Mach", () => "", () => ShowPitchSpeedDialog(sim, announcer, Form.ActiveForm)) { SuppressStateAnnounce = () => true },
         };
         Show(new ValueInputForm("Vertical Speed", "vertical speed", "-6000 to 6000 feet per minute; vertical speed mode is engaged first", announcer,
             t => int.TryParse(t, out int v) && Math.Abs(v) <= 6000 ? (true, "") : (false, "Enter -6000 to 6000"),
@@ -376,6 +384,9 @@ public sealed partial class MaddogXDefinition
         yield return new("Arm the selected altitude", () => AltitudeArmed(sim) ? "Armed" : "Not armed", Press("MDX_ALTARM"));
         yield return new("Vertical speed", P, Press("MDX_VERTSPD"));
         yield return new("IAS MACH", P, Press("MDX_IASMACH"));
+        yield return new("Pitch wheel nose up", P, () => TurnPitchWheel(sim, announcer, true));
+        yield return new("Pitch wheel nose down", P, () => TurnPitchWheel(sim, announcer, false));
+        yield return new("Pitch wheel speed", P, () => ShowPitchSpeedDialog(sim, announcer, Form.ActiveForm));
         yield return new("Turbulence", P, Press("MDX_TURB"));
         yield return new("SPD SEL", T, Press("MDX_SPDSEL"));
         yield return new("MACH SEL", T, Press("MDX_MACHSEL"));

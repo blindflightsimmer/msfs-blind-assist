@@ -1145,7 +1145,7 @@ BA turns the real knobs for you, then reads the window back.
 - **Input Ctrl+H** sets the heading, with buttons for heading select, heading hold, NAV, VOR LOC, ILS and AUTOLAND.
 - **Input Ctrl+S** sets the autothrottle speed: knots, or Mach typed as 0.76.
 - **Input Ctrl+A** sets the altitude and arms it.
-- **Input Ctrl+V** engages vertical speed mode, then sets the vertical speed.
+- **Input Ctrl+V** engages vertical speed mode, then sets the vertical speed. Its window also turns the **pitch wheel**: **Alt+U** nose up, **Alt+D** nose down, and **Alt+W** to type the speed the nose holds, in knots or Mach. In IAS or MACH mode nose up slows you down and nose down speeds you up. This is separate from the autothrottle's speed.
 - **Input Ctrl+P** opens the **Maddog Autopilot** window: every button of the flight guidance panel and every thrust rating, each with its live state, plus autoland, TO/GA and the two disconnects.
 
 **Output Ctrl+0** reads the whole flight mode annunciator. Every mode change is also spoken by itself.
