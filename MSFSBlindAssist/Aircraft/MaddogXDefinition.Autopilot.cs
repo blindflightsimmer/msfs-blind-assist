@@ -331,8 +331,7 @@ public sealed partial class MaddogXDefinition
         string P() => Pitch(sim);
         var toggles = new List<ToggleButtonDef>
         {
-            Button(sim, announcer, "VERT &SPD", "MDX_VERTSPD", P), Button(sim, announcer, "&IAS MACH", "MDX_IASMACH", P), Button(sim, announcer, "&VNAV", "MDX_VNAV", P),
-            Button(sim, announcer, "Altitude &hold", "MDX_ALTHOLD", P), Button(sim, announcer, "&TURB", "MDX_TURB", P), Button(sim, announcer, "I&LS", "MDX_ILS", () => Roll(sim)),
+            Button(sim, announcer, "VERT &SPD", "MDX_VERTSPD", P), Button(sim, announcer, "&IAS MACH", "MDX_IASMACH", P),
             WheelButton(sim, announcer, true), WheelButton(sim, announcer, false),
             new("Pitch &wheel speed, IAS or Mach", () => "", () => ShowPitchSpeedDialog(sim, announcer, Form.ActiveForm)) { SuppressStateAnnounce = () => true },
         };

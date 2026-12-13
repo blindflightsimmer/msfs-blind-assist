@@ -120,7 +120,7 @@ Typing a value (the knob is turned for you, then the window is read back):
   Ctrl+A     Altitude. It is armed for you and "armed" or "not armed" is spoken.
              Dialog buttons: arm, altitude hold, VNAV, VERT SPD, IAS MACH, autopilot.
   Ctrl+V     Vertical speed. Vertical speed mode is engaged first. Dialog buttons:
-             the pitch modes, and the pitch wheel: nose up (Alt+U), nose down (Alt+D),
+             VERT SPD, IAS MACH, and the pitch wheel: nose up (Alt+U), nose down (Alt+D),
              and Pitch wheel speed (Alt+W), where you type knots or Mach for the nose
              to hold. The wheel turns whatever pitch mode is flying: in VERT SPD nose
              up climbs faster; in IAS or MACH nose up slows down and nose down speeds
