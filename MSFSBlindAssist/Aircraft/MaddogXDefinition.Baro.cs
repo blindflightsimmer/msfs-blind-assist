@@ -94,10 +94,48 @@ public sealed partial class MaddogXDefinition
         _ = Go();
         async Task Go()
         {
-            await SendAsync(sim, MaddogRpn.KeyEvent("BAROMETRIC"));
-            await Task.Delay(900);
-            await Speak(sim, announcer, BaroKey, v => $"Altimeters {DescribeBaro(v)}");
+            if (await LocalPressureAsync(sim) is not double hg) { announcer.AnnounceImmediate("The altimeters did not report back"); return; }
+            announcer.AnnounceImmediate(await SettleWindowsAsync(sim, hg) ? $"Altimeters {DescribeBaro(hg)}"
+                : $"Captain's altimeter {DescribeBaro(hg)}. Check the first officer's and standby altimeters.");
         }
+    }
+
+    /// <summary>The simulator's altimeter command; the captain's setting once it has stopped moving, null when unread.</summary>
+    internal async Task<double?> LocalPressureAsync(SimConnectManager sim)
+    {
+        if (!await SendAsync(sim, MaddogRpn.KeyEvent("BAROMETRIC"))) return null;
+        double? last = null;
+        for (int i = 0; i < 6; i++)
+        {
+            await Task.Delay(i == 0 ? 900 : 400);
+            double? v = await sim.ReadFreshAsync(BaroKey, 1500);
+            if (v is double a && last is double b && Math.Abs(a - b) < 0.002) return a;
+            last = v;
+        }
+        return last;
+    }
+
+    /// <summary>
+    /// After the altimeter command: the first officer's and standby windows are read until their digits stop rolling, and a
+    /// window still off is turned to <paramref name="hg"/> on its own knob. Read straight after the command, a window can be
+    /// caught mid-roll, which failed the First Officer's local-altimeter step once in Daniel's flight (2026-12-21).
+    /// </summary>
+    internal async Task<bool> SettleWindowsAsync(SimConnectManager sim, double hg)
+    {
+        bool ok = true;
+        foreach (var (key, knob) in new[] { (Baro2Key, "CM2_alt:0"), (Baro3Key, "stbyalt:0") })
+        {
+            double? v = null;
+            for (int i = 0; i < 6; i++)
+            {
+                v = await ReadHgAsync(sim, key);
+                if (v is double d && Math.Abs(d - hg) < 0.015) break;
+                await Task.Delay(500);
+            }
+            if (v is double w && Math.Abs(w - hg) < 0.015) continue;
+            ok &= await TurnBaroAsync(sim, key, knob, hg) is double t && Math.Abs(t - hg) < 0.015;
+        }
+        return ok;
     }
 
     internal static double? ParseBaro(string text) =>

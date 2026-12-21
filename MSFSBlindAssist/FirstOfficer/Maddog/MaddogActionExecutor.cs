@@ -560,10 +560,13 @@ public sealed class MaddogActionExecutor : IFoActionExecutor
         if (standard) await def.SetBaroAsync(sc, null, MaddogXDefinition.Standard, standbyToo: true);
         else
         {
-            if (!await def.SendAsync(sc, MaddogRpn.KeyEvent("BAROMETRIC"))) return false;
-            await Task.Delay(900);
+            // the captain's from the simulator's command, then the other two made to agree with it
+            if (await def.LocalPressureAsync(sc) is not double captain) return false;
+            double sea = await FreshAsync(sc, E.SeaLevelHg);
+            if (!double.IsNaN(sea) && Math.Abs(captain - sea) >= 0.03) return false;
+            return await def.SettleWindowsAsync(sc, captain);
         }
-        double want = standard ? MaddogXDefinition.Standard : await FreshAsync(sc, E.SeaLevelHg);
+        double want = MaddogXDefinition.Standard;
         foreach (var altimeter in new[] { MaddogXDefinition.BaroKey, MaddogXDefinition.Baro2Key, MaddogXDefinition.Baro3Key })
             if (await MaddogXDefinition.ReadHgAsync(sc, altimeter) is not double hg || Math.Abs(hg - want) >= 0.03) return false;
         return true;
