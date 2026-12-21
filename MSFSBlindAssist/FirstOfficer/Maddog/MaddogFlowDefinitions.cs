@@ -370,7 +370,7 @@ public static class MaddogFlowDefinitions
         LeaveAlone(Skip(Do("LD_FLAPS_28", "Flaps: 28", X.FlapsKey, 4, E.LandingFlaps, "LDC_FLAPS"), s => s.IsOn(E.LandingFlaps)),
             s => !s.IsOn(E.GearDownGreen), "Flaps 28 not selected: the gear is not down with three greens."),
         Captain("LD_FLAPS_40", "Flaps 40: select them now if planned, below 195 knots"),
-        NotFitted(Captain("LD_AUTOBRAKE", "Landing autobrake: confirm it is set as you want"), s => s.NoAutobrake),
+        NotFitted(Captain("LD_AUTOBRAKE", "Landing autobrake: confirm the selector setting, and that the arm switch beside it is ARMED, Pedestal section, Autobrake panel"), s => s.NoAutobrake),
         Captain("LD_MISSED", "Missed approach altitude: set"),
         Press("LD_EOAP", "Overhead annunciator messages: read", X.ReadEoapKey),
         WaitFor("LD_GEAR", "Landing gear: DOWN, three green", E.GearDownGreen, 20, "LDC_GEAR"));

@@ -320,4 +320,41 @@ public class MaddogXTests
         Assert.Equal("Pitch Mach 0.76", MaddogXDefinition.WheelWords(5, 760));
         Assert.Equal("Pitch speed 280 knots", MaddogXDefinition.WheelWords(4, 280));
     }
+
+    [Fact]
+    public void A_rating_is_the_one_lamp_lit()
+    {
+        double? Read(string key, string lit) => key.EndsWith(lit, StringComparison.Ordinal) ? 1 : 0;
+        Assert.Equal("Climb", MaddogXDefinition.LitRating(k => Read(k, "trp_cl_adv1")));
+        Assert.Equal("", MaddogXDefinition.LitRating(_ => 0));       // none lit
+        Assert.Null(MaddogXDefinition.LitRating(_ => 1));            // panel test: every lamp
+        Assert.Null(MaddogXDefinition.LitRating(_ => null));         // not read yet
+    }
+
+    [Theory]
+    [InlineData(1.0, 1.0, 2.0, 0.0, "Minimum")]
+    [InlineData(1.0, 1.0, 4.0, 0.0, "Maximum")]
+    [InlineData(1.0, 1.0, 2.0, 1.0, null)]   // armed
+    [InlineData(1.0, 1.0, 1.0, 0.0, null)]   // selector off
+    [InlineData(0.0, 1.0, 2.0, 0.0, null)]   // gear up
+    [InlineData(1.0, 0.0, 2.0, 0.0, null)]   // no autobrake fitted
+    public void Autobrake_chosen_but_not_armed(double gear, double fitted, double knob, double arm, string? said) =>
+        Assert.Equal(said, MaddogXDefinition.AutobrakeNotArmed(gear, fitted, knob, arm));
+
+    [Fact]
+    public void Rollout_reminder_needs_the_autopilot_in_rollout_at_taxi_speed()
+    {
+        Assert.True(MaddogXDefinition.AutopilotStillInRollout(1, 13, 20));
+        Assert.False(MaddogXDefinition.AutopilotStillInRollout(1, 13, 60));
+        Assert.False(MaddogXDefinition.AutopilotStillInRollout(0, 13, 20));
+        Assert.False(MaddogXDefinition.AutopilotStillInRollout(1, 2, 20));
+    }
+
+    [Theory]
+    [InlineData(22.0, 1.0, true)]    // FMS speed
+    [InlineData(6.0, 18.0, true)]    // VNAV descent
+    [InlineData(31.0, 0.0, true)]    // performance descent
+    [InlineData(6.0, 1.0, false)]    // speed select, vertical speed
+    public void The_fms_has_the_speed(double thrust, double pitch, bool fms) =>
+        Assert.Equal(fms, MaddogXDefinition.FmsHasSpeed(thrust, pitch));
 }

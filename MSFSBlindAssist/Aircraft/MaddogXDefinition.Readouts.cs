@@ -171,6 +171,7 @@ public sealed partial class MaddogXDefinition
     {
         _takeoffCallouts.Reset();
         ResetWarnings();
+        ResetAdvisories();
         _spoilersArmed = _spoilersOut = null;
         base.OnSimContextReset();
     }
@@ -209,7 +210,7 @@ public sealed partial class MaddogXDefinition
                 _spoilersOut = isOut;
                 return true;
         }
-        return SilentKeys.Contains(varName) || base.ProcessSimVarUpdate(varName, value, announcer);
+        return SilentKeys.Contains(varName) || AdvisoryKeys.Contains(varName) || base.ProcessSimVarUpdate(varName, value, announcer);
     }
 
     /// <summary>The take-off call-outs. While slow on the ground the V-speeds are picked up from whichever CDU shows TAKEOFF

@@ -280,6 +280,7 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
         AddReadoutVariables(vars);
         AddRadioVariables(vars);
         AddWarningVariables(vars);
+        AddAdvisoryVariables(vars);
         AddFirstOfficerVariables(vars);
         foreach (var kv in GetBaseVariables())
         {

@@ -148,7 +148,10 @@ public sealed partial class MaddogXDefinition
     internal void PressFgcp(SimConnectManager sim, ScreenReaderAnnouncer announcer, string key)
     {
         var b = FgcpButtons.First(x => x.Key == key);
-        if (CanCalc(sim, announcer, b.Label)) _ = SendAsync(sim, MaddogRpn.Set(b.Set, b.Param));
+        if (!CanCalc(sim, announcer, b.Label)) return;
+        _ = SendAsync(sim, MaddogRpn.Set(b.Set, b.Param));
+        string? name = key switch { "MDX_SPDSEL" => "SPD SEL", "MDX_MACHSEL" => "MACH SEL", "MDX_VNAV" => "VNAV", _ => null };
+        if (name != null) _ = ExplainRefusalAsync(sim, announcer, key, name);
     }
 
     internal void SetAutopilot(SimConnectManager sim, ScreenReaderAnnouncer announcer, bool on)
@@ -235,6 +238,11 @@ public sealed partial class MaddogXDefinition
 
     internal Task<bool> ArmAltitudeAsync(SimConnectManager sim) => SendAsync(sim, MaddogRpn.Set(69664, 1));
 
+    /// <summary>Thrust in an FMS mode (FMS EPR, idle, speed, clamp, performance climb, cruise, descent) or pitch in VNAV or
+    /// performance: the FMS, not the speed window, sets the target.</summary>
+    internal static bool FmsHasSpeed(double? thrust, double? pitch) =>
+        thrust is double t && Math.Round(t) is >= 20 and <= 23 or >= 29 and <= 31 || pitch is double p && Math.Round(p) is >= 16 and <= 22;
+
     private static void Confirm(ScreenReaderAnnouncer announcer, double? got, double want, double tolerance, Func<double, string> say, string suffix = "")
     {
         if (got is not double g) announcer.AnnounceImmediate($"{say(want)} sent, the window did not report back.");
@@ -272,8 +280,11 @@ public sealed partial class MaddogXDefinition
                 _ = Go();
                 async Task Go()
                 {
-                    if (v < 1) Confirm(announcer, await SetMachAsync(sim, v), Math.Round(v, 2) * 1000, 5, m => $"Mach {(m / 1000).ToString("0.00", CultureInfo.InvariantCulture)}");
-                    else Confirm(announcer, await SetSpeedAsync(sim, Math.Round(v)), Math.Round(v), 0.5, k => $"Speed {k:0} knots");
+                    // in an FMS speed mode the FMS puts its own speed back a few seconds later (Daniel, 2026-12-21)
+                    string fms = FmsHasSpeed(sim.GetCachedVariableValue(FmaThrust), sim.GetCachedVariableValue(FmaPitch))
+                        ? ". The FMS controls the speed in this mode and will set its own again. Press FMS OVRD to keep yours" : "";
+                    if (v < 1) Confirm(announcer, await SetMachAsync(sim, v), Math.Round(v, 2) * 1000, 5, m => $"Mach {(m / 1000).ToString("0.00", CultureInfo.InvariantCulture)}", fms);
+                    else Confirm(announcer, await SetSpeedAsync(sim, Math.Round(v)), Math.Round(v), 0.5, k => $"Speed {k:0} knots", fms);
                 }
             }), parent);
     }

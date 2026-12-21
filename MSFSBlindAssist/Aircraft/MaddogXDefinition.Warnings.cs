@@ -67,7 +67,7 @@ public sealed partial class MaddogXDefinition
         _watch = new System.Windows.Forms.Timer { Interval = 500 };
         _watch.Tick += (_, _) =>
         {
-            try { PollFma(); ReportLightsTest(); if (++_ticks % 3 == 0) PollMessages(); }
+            try { PollFma(); PollRating(); PollAdvisories(); ReportLightsTest(); if (++_ticks % 3 == 0) PollMessages(); }
             catch (Exception ex) { Log.Warn("maddog", "watch: " + ex.Message); }
         };
         _watch.Start();
