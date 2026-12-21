@@ -1143,12 +1143,14 @@ If a control does not move, BA says so. Some switches move only with the right p
 BA turns the real knobs for you, then reads the window back.
 
 - **Input Ctrl+H** sets the heading, with buttons for heading select, heading hold, NAV, VOR LOC, ILS and AUTOLAND.
-- **Input Ctrl+S** sets the autothrottle speed: knots, or Mach typed as 0.76.
+- **Input Ctrl+S** sets the autothrottle speed: knots, or Mach typed as 0.76. When the thrust is in an FMS mode or the pitch is in VNAV or performance, the confirmation adds that the FMS controls the speed and will set its own again: press FMS OVRD to keep yours.
 - **Input Ctrl+A** sets the altitude and arms it.
 - **Input Ctrl+V** engages vertical speed mode, then sets the vertical speed. Its window also turns the **pitch wheel**: **Alt+U** nose up, **Alt+D** nose down, and **Alt+W** to type the speed the nose holds, in knots or Mach. In IAS or MACH mode nose up slows you down and nose down speeds you up. This is separate from the autothrottle's speed.
 - **Input Ctrl+P** opens the **Maddog Autopilot** window: every button of the flight guidance panel and every thrust rating, each with its live state, plus autoland, TO/GA and the two disconnects.
 
-**Output Ctrl+0** reads the whole flight mode annunciator. Every mode change is also spoken by itself.
+**Output Ctrl+0** reads the whole flight mode annunciator. Every mode change is also spoken by itself. If two modes keep swapping back and forth, BA says each change twice at most, then waits until the modes have been still for 5 seconds and says what they settled on.
+
+SPD SEL, MACH SEL and VNAV do nothing while the Takeoff, Takeoff flex or Go around thrust rating is lit. If you press one then and its mode does not change, BA says why, for example *"VNAV did not engage: the thrust rating is Takeoff. Select the Climb rating first."*
 
 ### Radios, altimeters and speed bugs {#boeing-maddog-radios}
 
@@ -1192,12 +1194,17 @@ The tablet's Navigraph charts page is not covered.
 - **Output Shift+1 to Shift+4** read the speed bugs, and **Shift+5** the V1, VR and V2 used for the call-outs.
 - **Output Shift+D** reads the distance to top of descent. If no CDU shows it, BA takes the first officer's CDU to its PROGRESS page to find it.
 - *"V1"*, *"Rotate"* and *"V2"* are called on the takeoff roll. The speeds come from the FMS takeoff page, the tablet or the speeds window.
-- Also spoken: localizer and glideslope alive, the warning and caution lights, and changes of gear, flaps, spoilers and parking brake. Silence any of them with Output Ctrl+M.
+- The thrust rating is spoken as it changes, for example *"Climb thrust rating"*.
+- In the air with the gear down, if the landing autobrake has a setting but its arm switch is not armed, BA says so once, for example *"Autobrake Medium is not armed. Arm it with the autobrake arm switch on the pedestal."*
+- After an autoland, if the autopilot is still flying the rollout below 30 knots, BA says *"The autopilot is still flying the rollout. Disconnect it to steer."*
+- Also spoken: localizer and glideslope alive, the warning and caution lights, and changes of gear, flaps, spoilers and parking brake. Silence any of them with Output Ctrl+M. The thrust rating is its **Thrust rating changes** row, and the autobrake and rollout reminders share the **Autobrake not armed and autopilot rollout reminders** row.
 
 ### Things to know {#boeing-maddog-quirks}
 
 - **Engine start and the ignition switch.** In this aircraft the starter does not turn with the ignition on SYSTEM A. Use SYSTEM B, as the First Officer does. BA warns you if you pick a starter on A.
 - **Speed bugs move in steps of 2 knots.**
+- **The takeoff computer's wheels turn one notch at a time**, with a pause after each, because they speed up when turned quickly. A large change takes a while.
+- **Center tank pumps.** On the MD-83 and MD-88 the center pump switches rest off in a different position from the MD-82's. The panel lists Off once, and BA picks the right position for your variant.
 - **NO AUTOLAND flashes on the ground** during the autoland self-test. That is normal.
 
 <nav class="guide-nav" aria-label="Guide chapters" markdown="1">

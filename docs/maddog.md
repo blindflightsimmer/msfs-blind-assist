@@ -29,6 +29,11 @@ and tablets are drawn with NanoVG by the module.
 - Picks on one control run one at a time, the latest wins (`LatestAsync`): arrowing through a list picks every position on the way.
 - The engine start command does the guard as well: 0 guard closed, 1 guard open, 2 switch on.
 - The altimeter knobs accelerate: slow notches (about 220 ms apart) move 0.005, quick ones 0.04. `TurnBaroAsync` reads the window back after each burst.
+- The takeoff computer's wheels accelerate too: a burst at the knob pace (90 ms) ran the flap wheel from 24 past 15 to 1.3 and on to 20.6 (SP1, 2026-12-21).
+  `ComputerWheelAsync` sends ONE notch, waits `ComputerNotchGapMs` (280 ms), reads back, and stops on the value or the closer side of it (120 notches at most).
+- The altimeter command (`BAROMETRIC`) rolls the drums over a second or more. `LocalPressureAsync` reads the captain's until two reads agree within 0.002;
+  `SettleWindowsAsync` then reads the first officer's and standby up to 6 times 500 ms apart and turns any still more than 0.015 off on its own knob.
+  Read straight after the command, a window caught mid-roll failed the First Officer's local-altimeter step (2026-12-21).
 
 `tools/maddog-gen` builds `Resources/maddog_control_map.json` (451 rows). Regenerate, never hand-edit. `tools/MaddogProbe` is the live harness.
 
@@ -47,6 +52,13 @@ and tablets are drawn with NanoVG by the module.
   BOTH and OVERRIDE do. The First Officer uses SYSTEM B and the panel says so when a starter is picked on A.
 - EGT has no export. The stock figure peaks at 567 and idles at 538 on a normal start, above the book's 475 and 480, so `MaddogStartLaw` uses 625 and 590.
 - EXEC light = a change not yet active. Small print on LEGS is a prediction, not a restriction.
+- Center tank pumps: the MD-82 rests OFF at 0 and its commands 69843/69849 work; the MD-83 and MD-88 rest OFF at 1 and only the click spot
+  (`overhead:12` aft, `overhead:9` forward) moves them, left 1 to 2, right 2 to 1 (MD-88, SP1, 2026-12-21). `MaddogXDefinition.VariantTarget` sends a pick of
+  Off to 1 on those two, and the First Officer counts anything below 1.5 as off.
+- Two 1024 x 768 NanoVG contexts are the two tablets. After a panel-state load the lit one can be the OTHER one, so a remembered context that has gone dark
+  (4 calls or fewer) is looked for again; holding on to it made every press "the tablet was off" and toggled the real tablet's power (2026-12-21).
+- `MaddogMemory` picks the module whose memory holds the annunciator table, not just the `CM1_FMS_event` name: MobiFlight's module holds every L:var name
+  written through it.
 
 ## CDU
 
@@ -77,8 +89,13 @@ of each record, read-only. Not found after an update = no messages, everything e
 
 ## Spoken by itself
 
-`MaddogXDefinition.Warnings.cs`: one timer polls the flight modes (two agreeing looks) and the messages; lamps speak as they light. Everything is in
-`fma.log`. The first look after a load is silent. Localizer and glideslope alive are in `.Approach.cs`, because the Immersive Audio pack has no sound for them.
+`MaddogXDefinition.Warnings.cs`: one timer, started by `StartDisplayMonitoring` (MainForm calls it at startup and on a switch to the Maddog; until
+2026-12-21 nothing did, so none of this ran), polls the flight modes (two agreeing looks) and the messages; lamps speak as they light. Everything is in
+`fma.log`. The first look after a load is silent. A mode said twice in 15 s is then held until the windows have been still for 5 s, when what they settled on is said
+(Speed low and Vertical speed swapped every second for half a minute on Daniel's flight). `.Advisories.cs`: the thrust rating as it changes (one lamp lit;
+the panel test lights all and says nothing), a landing autobrake with a setting but not armed once the gear is down in the air, the autopilot still in
+Rollout below 30 knots on the ground, and why SPD SEL, MACH SEL or VNAV did not take while a takeoff or go-around rating is lit. The speed window's
+confirmation adds that the FMS has the speed when the thrust is in an FMS mode or the pitch in VNAV or performance. Localizer and glideslope alive are in `.Approach.cs`, because the Immersive Audio pack has no sound for them.
 
 ## First Officer
 
