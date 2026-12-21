@@ -15,9 +15,13 @@ public enum MaddogStartAct { Wait, FuelOn, StarterOff, Done, Abort }
 public sealed class MaddogStartLaw
 {
     public const double FuelOnN2 = 20, StarterOffN2 = 40, IdleN2 = 50;
-    /// <summary>The book's start limit is 475, but the simulator's temperature, the only one that can be read, peaks at 567 and
-    /// idles at 538 on a normal start (measured 2026-12-12; all three variants share the engine file).</summary>
-    public const double StartEgtLimit = 625, IdleEgtLimit = 590;
+    /// <summary>The book's limits are 475 and 480, but the simulator's temperature, the only one that can be read, runs hotter. On
+    /// Service Pack 1 (MD-83, 2026-12-21) a normal start from an engine at 27 degrees peaked at 622 and idled at 595; build 283
+    /// (2026-12-12) gave 567 and 538. These are the limits for an engine at <see cref="CoolEngineEgt"/> or below.</summary>
+    public const double CoolStartEgtLimit = 680, CoolIdleEgtLimit = 650;
+    /// <summary>A warmer engine starts hotter: from 41.5 degrees both engines peaked near 661 and idled at 632, 2.7 more for
+    /// each degree above 27. The allowance stops at 60, so leftover heat cannot lift the limits out of reach.</summary>
+    public const double CoolEngineEgt = 27, WarmestEngineEgt = 60, RisePerDegree = 2.7;
     public const double MaxResidualEgt = 100, LightOffRise = 30;
     /// <summary>500 kilograms an hour.</summary>
     public const double MaxStartFlowPph = 1102;
@@ -30,6 +34,12 @@ public sealed class MaddogStartLaw
     private double _plateauN2 = double.NaN, _plateauAt, _baseEgt;
     private bool _starterSeen;
     private int _hot, _rich, _starterGone;
+
+    private double WarmEngineRise => RisePerDegree * (Math.Clamp(_baseEgt, CoolEngineEgt, WarmestEngineEgt) - CoolEngineEgt);
+
+    /// <summary>The limits for this start, from the engine's temperature just before the fuel came on.</summary>
+    public double StartEgtLimit => CoolStartEgtLimit + WarmEngineRise;
+    public double IdleEgtLimit => CoolIdleEgtLimit + WarmEngineRise;
 
     /// <summary>Fuel is on and the starter is still needed: the start must be finished or aborted, never left.</summary>
     public bool FuelIsOn => _fuelAt != null;

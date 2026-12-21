@@ -173,14 +173,14 @@ public class MaddogFoTests
     private static readonly MaddogStartSample Motoring = new(5, 22, 30, 0, 5, 1);
 
     /// <summary>Feeds the law up to fuel on; returns the time it asked for it.</summary>
-    private static (MaddogStartLaw Law, double At) ToFuel()
+    private static (MaddogStartLaw Law, double At) ToFuel(double engineEgt = 30)
     {
         var law = new MaddogStartLaw();
         Assert.Equal(MaddogStartAct.Wait, law.Next(new(0, 0, 25, 0, 0, 1), 0).Act);
         Assert.Equal(MaddogStartAct.Wait, law.Next(new(1, 12, 25, 0, 2, 1), 8).Act);
         for (double t = 14; t < 40; t += 0.5)
         {
-            var act = law.Next(Motoring, t).Act;
+            var act = law.Next(Motoring with { Egt = engineEgt }, t).Act;
             if (act == MaddogStartAct.FuelOn) return (law, t);
             Assert.Equal(MaddogStartAct.Wait, act);
         }
@@ -256,6 +256,39 @@ public class MaddogFoTests
                 Assert.NotEqual(MaddogStartAct.Abort, last);
             }
         Assert.Equal(MaddogStartAct.Done, last);
+    }
+
+    /// <summary>MD-83, Service Pack 1, 2026-12-21: a start from a cool engine and one from a warm engine, both run to idle.</summary>
+    [Theory]
+    [InlineData(27.1, new[] { 86.0, 183, 283, 392, 498, 596, 622, 610, 599, 596, 595, 595, 595 })]
+    [InlineData(41.5, new[] { 66.0, 148, 255, 365, 467, 579, 661, 657, 641, 634, 633, 632, 632 })]
+    public void A_normal_start_on_service_pack_1_is_not_a_hot_start(double engineEgt, double[] egt)
+    {
+        double[] n2 = { 29.4, 33.5, 37.4, 41.5, 45.6, 50, 53.6, 57.3, 58, 58.1, 58.1, 58.1, 58.1 };
+        var (law, at) = ToFuel(engineEgt);
+        var last = MaddogStartAct.Wait;
+        for (int i = 0; i < egt.Length && last != MaddogStartAct.Done; i++)
+            for (int k = 0; k < 4 && last != MaddogStartAct.Done; k++)
+            {
+                last = law.Next(new(10, n2[i], egt[i], 746, 40, n2[i] < 41 ? 1 : 0), at + 4 * (i + 1) + k).Act;
+                Assert.NotEqual(MaddogStartAct.Abort, last);
+            }
+        Assert.Equal(MaddogStartAct.Done, last);
+        Assert.True(egt[^1] < law.IdleEgtLimit);
+    }
+
+    [Theory]
+    [InlineData(-10, 680, 650)]
+    [InlineData(27, 680, 650)]
+    [InlineData(41.5, 719.15, 689.15)]
+    [InlineData(95, 769.1, 739.1)]   // leftover heat lifts the limits only so far
+    public void The_start_limits_rise_with_the_engines_own_temperature(double engineEgt, double start, double idle)
+    {
+        var (law, at) = ToFuel(engineEgt);
+        Assert.Equal(start, law.StartEgtLimit, 3);
+        Assert.Equal(idle, law.IdleEgtLimit, 3);
+        Assert.Equal(MaddogStartAct.Wait, law.Next(new(8, 30, start + 1, 746, 10, 1), at + 1).Act);
+        Assert.Contains("hot start", law.Next(new(8, 30, start + 1, 746, 10, 1), at + 2).Say);
     }
 
     [Fact]
@@ -405,6 +438,21 @@ public class MaddogFoTests
             var last = Flow(flow).Steps.Last();
             Assert.Equal((line, FlowStepActionType.WaitForCondition, 20, FlowStepFailurePolicy.Skip), (last.Id, last.ActionType, last.TimeoutSeconds, last.FailurePolicy));
         }
+    }
+
+    [Fact]
+    public void Line_up_asks_for_takeoff_mode_only_while_it_is_missing()
+    {
+        E Pitch(double mode) => Eval((MaddogXDefinition.FmaPitch, mode));
+        var ask = Step("LU_MODE_CAPT");
+        var check = Step("LU_MODE");
+        Assert.Equal((FlowStepActionType.CaptainReminder, FlowStepActionType.WaitForCondition), (ask.ActionType, check.ActionType));   // never pressed for the pilot
+        Assert.True(ask.SilentlySkipWhen!(Pitch(7)));
+        Assert.True(check.Condition!(Pitch(7).GetValue(check.ConditionFieldName!)));
+        Assert.False(ask.SilentlySkipWhen!(Pitch(3)));   // Altitude hold
+        Assert.False(check.Condition!(Pitch(3).GetValue(check.ConditionFieldName!)));
+        Assert.False(ask.SilentlySkipWhen!(Eval()));     // unread
+        Assert.False(check.Condition!(Eval().GetValue(check.ConditionFieldName!)));
     }
 
     [Fact]

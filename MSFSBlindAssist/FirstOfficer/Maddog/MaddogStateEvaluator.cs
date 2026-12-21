@@ -129,7 +129,7 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
         FlapSelectorStowed = "FO_FLAP_SELECTOR_STOWED", FlapSelectorMatches = "FO_FLAP_SELECTOR_MATCHES", TakeoffFlaps = "FO_TAKEOFF_FLAPS",
         LandingFlaps = "FO_LANDING_FLAPS", SlatsOut = "FO_SLATS_OUT", FlapsUp = "FO_FLAPS_UP";
     public const string TakeoffRating = "FO_TAKEOFF_RATING", ArtSet = "FO_ART_SET", RtoArmed = "FO_RTO_ARMED", AutobrakeOff = "FO_AUTOBRAKE_OFF",
-        ThrustIdle = "FO_THRUST_IDLE";
+        ThrustIdle = "FO_THRUST_IDLE", TakeoffMode = "FO_TAKEOFF_MODE";
     public const string BaroLocal = "FO_BARO_LOCAL", BugsSet = "FO_BUGS_SET", BothFds = "FO_BOTH_FDS", FdsOff = "FO_FDS_OFF";
     public const string FlapRetractSpeed = "FO_FLAP_RETRACT_SPEED_REACHED", SlatRetractSpeed = "FO_SLAT_RETRACT_SPEED_REACHED",
         SlatExtendSpeed = "FO_SLAT_EXTEND_SPEED", Flap28Speed = "FO_FLAP28_SPEED";
@@ -334,6 +334,7 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
         SlatsOut => Is(Flaps, v => v > 0.5),
         FlapsUp => At(Flaps, 0),
         TakeoffRating => AnyLit(GetValue(RatingLamp(RateTakeoff)), GetValue(RatingLamp(RateFlex))),
+        TakeoffMode => At(D.FmaPitch, 7),   // Takeoff, in MaddogFma.Pitch
         ArtSet => Both(GetValue(ArtSwitch), GetValue(RatingLamp(RateFlex)), (art, flex) => art > 0.5 == flex > 0.5),
         RtoArmed => And(At(AutobrakeKnob, 0), At(AutobrakeArm, 1)),
         AutobrakeOff => NoAutobrake ? 1 : And(At(AutobrakeKnob, 1), At(AutobrakeArm, 0)),

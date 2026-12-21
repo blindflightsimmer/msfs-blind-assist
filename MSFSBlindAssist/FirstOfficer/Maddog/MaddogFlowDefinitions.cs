@@ -271,6 +271,9 @@ public static class MaddogFlowDefinitions
         Check("LU_SPOILERS", "Ground spoilers: check armed", E.SpoilersArmed),
         Check("LU_TRIM", "Stabilizer trim: check it matches the takeoff computer", E.TrimSet),
         Check("LU_RATING", "Thrust rating: check takeoff or flex", E.TakeoffRating),
+        // Left in Altitude hold, the autopilot stops the climb as soon as it is engaged (2026-12-21). TO/GA stays the pilot's press.
+        Branch(Captain("LU_MODE_CAPT", "Takeoff mode: press TO/GA in the autopilot window"), s => s.IsOn(E.TakeoffMode)),
+        WaitFor("LU_MODE", "Takeoff mode: check the pitch mode says Takeoff", E.TakeoffMode, 30),
         Captain("LU_HEADING", "Runway heading and flight directors: check"),
         Captain("LU_AUTOTHROTTLE", "Parking brake released. Advance the thrust levers, then autothrottle on"));
 

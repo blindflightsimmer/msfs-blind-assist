@@ -411,7 +411,7 @@ public sealed class MaddogActionExecutor : IFoActionExecutor
                         if (!await ReleaseStarterAsync(sc, def, engine)) Tell($"{name} start switch did not go off. Switch it off.");
                         break;
                     case MaddogStartAct.Done:
-                        await ReportIdleAsync(sc, engine);
+                        await ReportIdleAsync(sc, engine, law.IdleEgtLimit);
                         return true;
                     default:
                         return await AbortAsync(sc, def, engine, say ?? "start fault");
@@ -454,12 +454,12 @@ public sealed class MaddogActionExecutor : IFoActionExecutor
         return false;
     }
 
-    private async Task ReportIdleAsync(SimConnectManager sc, int engine)
+    private async Task ReportIdleAsync(SimConnectManager sc, int engine, double idleEgtLimit)
     {
         var s = await SampleAsync(sc, engine);
         string words = $"{EngineName(engine)} stable, N2 {s.N2:0}, EGT {s.Egt:0}, oil pressure {s.OilPsi:0}";
         if (s.OilPsi < 35) Tell(words + ". Oil pressure is low, check it.");
-        else if (s.Egt > MaddogStartLaw.IdleEgtLimit) Tell(words + ". EGT is above the idle limit, check it.");
+        else if (s.Egt > idleEgtLimit) Tell(words + ". EGT is above the idle limit, check it.");
         else Progress(words);
     }
 

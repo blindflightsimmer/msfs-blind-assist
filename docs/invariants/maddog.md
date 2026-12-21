@@ -20,7 +20,7 @@ Each section is the complete text of one rule. Its one-line form, under the same
 ## MDX-4
 
 - The Maddog's starter does not turn with the ignition selector on SYSTEM A: the First Officer starts on SYSTEM B, and picking a starter on A warns. Its EGT limits (`MaddogStartLaw`) are the simulator's measured ones, not the book's.
-- Measured twice on build 283: on SYSTEM A the start valve light comes on and N2 stays at zero; OFF, B, BOTH and OVERRIDE turn. The aircraft exports no EGT, so the stock figure is read: a normal start peaks at 567 and idles at 538, above the book's 475 and 480, and the book's limits aborted a healthy start. `MaddogStartLaw` uses 625 and 590. → [maddog.md](../maddog.md)
+- Measured twice on build 283: on SYSTEM A the start valve light comes on and N2 stays at zero; OFF, B, BOTH and OVERRIDE turn. The aircraft exports no EGT, so the stock figure is read: a normal start peaked at 567 and idled at 538, above the book's 475 and 480, and the book's limits aborted a healthy start. Service Pack 1 (MD-83, 2026-12-21) reads hotter: from an engine at 27 degrees the peak was 622 and idle 595, and from 41.5 degrees (28 outside) both engines peaked near 661 and idled at 632, so the first fixed limit of 625 cut off three healthy starts. `MaddogStartLaw` uses 680 and 650, plus 2.7 for each degree the engine is above 27 just before the fuel, up to 60. → [maddog.md](../maddog.md)
 
 ## MDX-5
 

@@ -50,7 +50,7 @@ and tablets are drawn with NanoVG by the module.
 - Altimeters: read the windows' own digit drums (`HgStrip`). `KOHLSMAN SETTING HG:2` and `:3` are dead on this aircraft.
 - The engine starter does not turn with the ignition selector on SYSTEM A (start valve light on, N2 stays at zero; measured twice on build 283). OFF, B,
   BOTH and OVERRIDE do. The First Officer uses SYSTEM B and the panel says so when a starter is picked on A.
-- EGT has no export. The stock figure peaks at 567 and idles at 538 on a normal start, above the book's 475 and 480, so `MaddogStartLaw` uses 625 and 590.
+- EGT has no export. The stock figure peaks at 622 and idles at 595 on a normal start on Service Pack 1, above the book's 475 and 480, and higher on a warm engine, so `MaddogStartLaw` uses 680 and 650 plus 2.7 for each degree the engine is above 27 before the fuel.
 - EXEC light = a change not yet active. Small print on LEGS is a prediction, not a restriction.
 - Center tank pumps: the MD-82 rests OFF at 0 and its commands 69843/69849 work; the MD-83 and MD-88 rest OFF at 1 and only the click spot
   (`overhead:12` aft, `overhead:9` forward) moves them, left 1 to 2, right 2 to 1 (MD-88, SP1, 2026-12-21). `MaddogXDefinition.VariantTarget` sends a pick of
@@ -100,6 +100,8 @@ confirmation adds that the FMS has the speed when the thrust is in an FMS mode o
 ## First Officer
 
 Test plan: [maddog-first-officer-test-plan.md](maddog-first-officer-test-plan.md). `FirstOfficer/Maddog`, from Leonardo's normal procedures and expanded checklist. See [first-officer.md](first-officer.md).
+
+Line Up checks that the pitch mode says Takeoff and asks for TO/GA when it does not. On the ground the aircraft rests in Altitude hold, and an autopilot engaged in that mode after takeoff trims nose down until the aircraft descends (MD-83, twice on 2026-12-21). The app's TO/GA (69778) puts pitch and roll in Takeoff within about a second; the pilot's own simulator TO/GA binding did nothing. The First Officer never presses it: what it does to the thrust levers with the autothrottle on is not measured.
 
 ## Unmeasured
 
