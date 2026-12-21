@@ -113,9 +113,12 @@ internal sealed class MaddogEfbBridge : IMcduBridge, IDisposable
         if (_fonts == null && !ReadFonts()) return null;
         if (!_nvg.EnsureFound(pid)) { _why = "the aircraft's displays were not found"; return null; }
         NvgFrame? frame = _context == 0 ? null : _nvg.ReadFrame(_context, _fonts!, null, fills: true);
-        if (frame is not { Width: > 1000 and < 1040, Height: > 750 and < 790 })
+        // A remembered tablet that has gone dark is looked for again: both tablets are 1024 x 768, and after a panel state
+        // load the one that comes on can be the OTHER one. Holding on to the dark one read "off" on every press, and the
+        // power command (a toggle) then switched the lit tablet off and on with each page the pilot chose (2026-12-21).
+        if (frame is not { Width: > 1000 and < 1040, Height: > 750 and < 790 } || frame.Calls.Count <= 4)
         {
-            // both tablets are 1024 x 768; the one that was switched on draws more than the dark one
+            // the one that was switched on draws more than the dark one
             frame = _nvg.ReadFrames(_fonts!, null, fills: true).Where(f => f.Width is > 1000 and < 1040 && f.Height is > 750 and < 790)
                 .OrderByDescending(f => f.Calls.Count).ThenBy(f => f.Context).FirstOrDefault();
             if (frame == null) { _why = "the tablet is not drawing. Look at the cockpit from the captain's seat, then press F5"; return null; }

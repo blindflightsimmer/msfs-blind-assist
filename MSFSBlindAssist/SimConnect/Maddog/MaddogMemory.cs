@@ -92,12 +92,19 @@ internal sealed class MaddogMemory : IDisposable
         if (_module == 0 || Read(_module, 4096) == null)
         {
             _module = 0;
-            // a WASM module lives in one reservation of 4 GB or more
+            // A WASM module lives in one reservation of 4 GB or more. The variable name alone is not proof: MobiFlight's
+            // module holds every L:var name it has been asked to write, this one included (Daniel, 2026-12-21). The one that
+            // also holds the annunciator message table is the Maddog's; with none, the first named one, as before.
+            ulong first = 0;
             foreach (var g in _process.Regions().Where(r => r.AllocationBase != 0).GroupBy(r => r.AllocationBase).ToList())
             {
                 if (g.Max(r => r.BaseAddress + r.Size) - g.Key < 1UL << 32) continue;
-                if (Copy(g.Key, 2 << 20).AsSpan().IndexOf(ModuleMark) >= 0) { _module = g.Key; break; }
+                if (Copy(g.Key, 2 << 20).AsSpan().IndexOf(ModuleMark) < 0) continue;
+                if (first == 0) first = g.Key;
+                var whole = Copy(g.Key, ModuleBytes);
+                if (FindTable(whole) != null) { _module = g.Key; return whole; }
             }
+            _module = first;
             if (_module == 0) { _process.Dispose(); _process = null; return null; }
         }
         return Copy(_module, ModuleBytes);
