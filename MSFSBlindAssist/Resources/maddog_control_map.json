@@ -2158,12 +2158,17 @@
    "label": "Center tank aft pump",
    "kind": "select",
    "var": "ovhd_ctr_aft_pump_switch1",
+   "click": "overhead:12",
    "set": 69843,
    "positions": [
     {
      "value": 0,
      "label": "Off",
      "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Off"
     },
     {
      "value": 2,
@@ -2179,12 +2184,17 @@
    "label": "Center tank forward pump",
    "kind": "select",
    "var": "ovhd_ctr_fwd_pump_switch1",
+   "click": "overhead:9",
    "set": 69849,
    "positions": [
     {
      "value": 0,
      "label": "Off",
      "param": 0
+    },
+    {
+     "value": 1,
+     "label": "Off"
     },
     {
      "value": 2,

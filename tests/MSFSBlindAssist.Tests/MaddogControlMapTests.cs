@@ -48,9 +48,32 @@ public class MaddogControlMapTests
     [Fact]
     public void Every_selector_has_distinct_named_positions()
     {
+        // the center pumps alone name two values "Off": the MD-82 rests at 0, the MD-83 and MD-88 at 1
+        static bool SharedOff(MaddogControlMap.Control c) => c.Var is "ovhd_ctr_aft_pump_switch1" or "ovhd_ctr_fwd_pump_switch1";
         var bad = Map.Controls.Where(c => c.Kind == "select" && (c.Positions is not { Count: >= 2 } p || p.Select(q => q.Value).Distinct().Count() != p.Count
-            || p.Select(q => q.Label).Distinct().Count() != p.Count || p.Any(q => string.IsNullOrWhiteSpace(q.Label)))).Select(c => c.Key).ToList();
+            || p.Select(q => q.Label).Distinct().Count() != p.Count - (SharedOff(c) ? 1 : 0) || p.Any(q => string.IsNullOrWhiteSpace(q.Label)))).Select(c => c.Key).ToList();
         Assert.True(bad.Count == 0, string.Join(", ", bad));
+    }
+
+    [Theory]
+    [InlineData(0.0, 0.0, 0.0)]   // MD-82: off is 0
+    [InlineData(1.0, 0.0, 1.0)]   // MD-83: off is 1
+    [InlineData(2.0, 0.0, 1.0)]   // MD-88
+    [InlineData(2.0, 2.0, 2.0)]   // on is on everywhere
+    public void Center_pump_off_follows_the_variant(double variant, double target, double sent) =>
+        Assert.Equal(sent, MSFSBlindAssist.Aircraft.MaddogXDefinition.VariantTarget("ovhd_ctr_aft_pump_switch1", target, variant));
+
+    [Fact]
+    public void Only_the_center_pumps_move_off_to_one() =>
+        Assert.Equal(0.0, MSFSBlindAssist.Aircraft.MaddogXDefinition.VariantTarget("ovhd_L_aft_pump_switch1", 0, 2));
+
+    [Fact]
+    public void Center_pump_off_on_an_md88_is_reached_by_clicking()
+    {
+        var c = Map.Controls.Single(x => x.Var == "ovhd_ctr_aft_pump_switch1");
+        Assert.Equal("overhead:12", c.Click);
+        Assert.Null(c.At(1)!.Param);
+        Assert.Equal("Off", c.At(1)!.Label);
     }
 
     [Fact]

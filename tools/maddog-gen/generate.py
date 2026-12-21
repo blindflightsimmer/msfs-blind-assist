@@ -179,8 +179,12 @@ lamp('eoap_b_adv7', 'APU fire')
 panel('Fuel and Ignition')
 sel('ovhd_L_aft_pump_switch1', 'Left tank aft pump', OFFON, 69842)
 sel('ovhd_L_fwd_pump_switch1', 'Left tank forward pump', OFFON, 69848)
-sel('ovhd_ctr_aft_pump_switch1', 'Center tank aft pump', {0: 'Off', 2: 'On'}, 69843, {0: 0, 2: 1})
-sel('ovhd_ctr_fwd_pump_switch1', 'Center tank forward pump', {0: 'Off', 2: 'On'}, 69849, {0: 0, 2: 1})
+# Three positions. The MD-82 rests at 0 (off) and its command works; the MD-83 and MD-88 rest at 1 (off: their cold and
+# dark panel state reads 1) and only a click moves them, left to 2 (on), right back to 1 (measured on the MD-88, SP1,
+# 2026-12-21: commands 69843/69849 did nothing). The definition sends a pick of Off to 1 on those two.
+CTR = {0: 'Off', 1: 'Off', 2: 'On'}
+sel('ovhd_ctr_aft_pump_switch1', 'Center tank aft pump', CTR, 69843, {0: 0, 1: None, 2: 1}, click='overhead:12')
+sel('ovhd_ctr_fwd_pump_switch1', 'Center tank forward pump', CTR, 69849, {0: 0, 1: None, 2: 1}, click='overhead:9')
 sel('ovhd_R_aft_pump_switch1', 'Right tank aft pump', OFFON, 69844)
 sel('ovhd_R_fwd_pump_switch1', 'Right tank forward pump', OFFON, 69850)
 for v, l, i, e in (('fwd_A', 'Forward auxiliary tank pump A, MD-83', 70003, 129), ('fwd_B', 'Forward auxiliary tank pump B, MD-83', 70004, 130),

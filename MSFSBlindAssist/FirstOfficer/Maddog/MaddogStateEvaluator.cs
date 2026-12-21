@@ -217,6 +217,7 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
     private double At(string key, double position) => Is(key, v => Math.Abs(v - position) < 0.5);
     private double AllAt(IEnumerable<string> keys, double position) => And(keys.Select(k => At(k, position)).ToArray());
     private double AllWhere(IEnumerable<string> keys, Func<double, bool> test) => And(keys.Select(k => Is(k, test)).ToArray());
+    private double CenterOff() => AllWhere(CenterPumps, v => v < 1.5);
 
     /// <summary>0 when any input is false, NaN when one is unread, else 1.</summary>
     private static double And(params double[] values)
@@ -292,9 +293,10 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
         TiesNormal => AllAt(new[] { AcTie, DcTie }, 0),
         MainPumpsOn => AllAt(MainPumps, 1),
         CenterPumpsOn => AllAt(CenterPumps, 2),
-        CenterPumpsOff => AllAt(CenterPumps, 0),
-        PumpsOffButRightAft => AllAt(new[] { PumpLAft, PumpLFwd, PumpRFwd, PumpCAft, PumpCFwd }, 0),
-        AllPumpsOff => And(AllAt(MainPumps, 0), AllAt(CenterPumps, 0), At(StartPump, 1)),
+        // a center pump is off at 0 on the MD-82 and at 1 on the MD-83 and MD-88 (MaddogXDefinition.VariantTarget)
+        CenterPumpsOff => CenterOff(),
+        PumpsOffButRightAft => And(AllAt(new[] { PumpLAft, PumpLFwd, PumpRFwd }, 0), CenterOff()),
+        AllPumpsOff => And(AllAt(MainPumps, 0), CenterOff(), At(StartPump, 1)),
         AuxPumpsOff => AllAt(AuxPumps, 0),
         FuelLeversOff => AllWhere(new[] { FuelLever(1), FuelLever(2) }, v => v < 5),
         FuelBalanced => Both(GetValue(D.FuelLeftKey), GetValue(D.FuelRightKey), (l, r) => Math.Abs(l - r) <= 450),

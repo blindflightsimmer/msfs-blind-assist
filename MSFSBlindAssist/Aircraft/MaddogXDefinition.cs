@@ -94,6 +94,7 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
     /// </summary>
     internal async Task<MoveResult> MoveAsync(SimConnectManager sim, MaddogControlMap.Control c, double target, Func<bool>? dropped = null)
     {
+        target = VariantTarget(c.Var, target, sim.GetCachedVariableValue(VariantKey));
         var pos = c.Positions?.FirstOrDefault(p => MaddogControlMap.Control.Near(p.Value, target));
         if (pos == null) return MoveResult.NotMoved;
         double? now = await sim.ReadFreshAsync(c.Key, 1200);
@@ -144,6 +145,12 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
         }
         return There() ? MoveResult.Moved : MoveResult.NotMoved;
     }
+
+    /// <summary>Where "off" is on this variant: the MD-83's and MD-88's center pump switches rest at 1, the MD-82's at 0
+    /// (the MD-88's cold and dark state reads 1, and no click takes it to 0; measured 2026-12-21, SP1).</summary>
+    internal static double VariantTarget(string? var, double target, double? variant) =>
+        target < 0.5 && variant is double v && Math.Round(v) >= 1 && var is not null
+        && var.StartsWith("ovhd_ctr_", StringComparison.Ordinal) && var.EndsWith("_pump_switch1", StringComparison.Ordinal) ? 1 : target;
 
     private const int SlowNotchExtraMs = 70;
 
@@ -250,11 +257,14 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
             var d = Fresh(c.Var!, c.Label, units: c.Unit ?? "number");
             if (c.Positions is { Count: > 0 } ps)
             {
-                d.ValueDescriptions = ps.ToDictionary(p => p.Value, p => p.Label);
+                // Two values can share a name (the center pumps rest "Off" at 0 on the MD-82 and at 1 on the MD-83 and MD-88):
+                // the list shows the name once, and either value selects it.
+                var named = ps.GroupBy(p => p.Label).ToDictionary(g => g.Key, g => g.First().Value);
+                d.ValueDescriptions = named.ToDictionary(n => n.Value, n => n.Key);
                 if (!c.IsStatus)
                 {
                     var control = c;
-                    d.ValueToDescriptionKey = v => control.At(v)?.Value ?? v;
+                    d.ValueToDescriptionKey = v => control.At(v) is { } p ? named[p.Label] : v;
                 }
             }
             else if (c.IsStatus && c.Unit == null)
