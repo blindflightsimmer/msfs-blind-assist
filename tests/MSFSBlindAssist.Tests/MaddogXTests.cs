@@ -357,4 +357,38 @@ public class MaddogXTests
     [InlineData(6.0, 1.0, false)]    // speed select, vertical speed
     public void The_fms_has_the_speed(double thrust, double pitch, bool fms) =>
         Assert.Equal(fms, MaddogXDefinition.FmsHasSpeed(thrust, pitch));
+
+    [Fact]
+    public void Each_autopilot_button_says_its_own_state_not_the_axis_mode()
+    {
+        // heading hold, nothing armed: only Heading hold is active; AUTOLAND is no longer read as "Heading hold"
+        Assert.Equal("Active", MaddogFma.ButtonState("Heading hold", 1, 0, 3, 6));
+        Assert.Equal("Not armed", MaddogFma.ButtonState("AUTOLAND", 1, 0, 3, 6));
+        Assert.Equal("Off", MaddogFma.ButtonState("Heading select", 1, 0, 3, 6));
+        // AUTOLAND pressed: Land armed, then the localizer captured
+        Assert.Equal("Armed", MaddogFma.ButtonState("AUTOLAND", 1, 1, 3, 6));
+        Assert.Equal("Armed, Localizer track", MaddogFma.ButtonState("AUTOLAND", 7, 1, 9, 6));
+        Assert.Equal("Not armed", MaddogFma.ButtonState("ILS", 7, 1, 9, 6));
+        Assert.Equal("Off", MaddogFma.ButtonState("VOR LOC", 7, 1, 9, 6));
+        Assert.Equal("Active, Rollout", MaddogFma.ButtonState("AUTOLAND", 13, 0, 14, 3));
+        // ILS pressed and captured: the localizer is the ILS button's; a localizer with no glideslope is VOR LOC's
+        Assert.Equal("Armed", MaddogFma.ButtonState("ILS", 1, 2, 3, 6));
+        Assert.Equal("Active, Localizer capture", MaddogFma.ButtonState("ILS", 6, 0, 8, 6));
+        Assert.Equal("Active, Localizer track", MaddogFma.ButtonState("VOR LOC", 7, 0, 3, 6));
+        Assert.Equal("Not armed", MaddogFma.ButtonState("ILS", 7, 0, 3, 6));
+        // pitch and thrust buttons
+        Assert.Equal("Active, VNAV descent", MaddogFma.ButtonState("VNAV", 14, 0, 18, 22));
+        Assert.Equal("Capturing", MaddogFma.ButtonState("Altitude hold", 1, 0, 2, 6));
+        Assert.Equal("Active, Speed", MaddogFma.ButtonState("SPD SEL", 1, 0, 3, 6));
+        Assert.Equal("Off", MaddogFma.ButtonState("MACH SEL", 1, 0, 3, 6));
+        Assert.Equal("Active, E P R climb", MaddogFma.ButtonState("EPR LIM", 2, 0, 4, 18));
+        Assert.Null(MaddogFma.ButtonState("Autopilot", 1, 0, 3, 6));
+    }
+
+    [Fact]
+    public void The_modes_row_says_the_whole_annunciator()
+    {
+        Assert.Equal("Steering Heading hold, Land armed. Pitch Altitude hold, Altitude armed. Thrust Speed.", MaddogFma.Summary(6, 1, 1, 3, 5));
+        Assert.Equal("Steering no mode. Pitch no mode. Thrust no mode.", MaddogFma.Summary(0, 0, 0, 0, 0));
+    }
 }

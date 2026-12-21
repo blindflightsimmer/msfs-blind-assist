@@ -142,7 +142,10 @@ Flight guidance buttons:
   Ctrl+4     VERT SPD                   Shift+4    VNAV
   Ctrl+P     Autopilot window: every one of these plus AUTOLAND, NAV, TURB, MACH
              SEL, EPR LIM, FMS OVRD, the thrust ratings, TO/GA and the two
-             disconnects, each with its live state.
+             disconnects. The first row, Modes now, says the whole flight mode
+             display. Each mode button then says only its own state: Active,
+             Armed, Off or Not armed, with the mode it is flying where that
+             helps (AUTOLAND: Armed, Localizer track).
 
 Flight planning and taxiing:
   Shift+D    Select the destination runway
