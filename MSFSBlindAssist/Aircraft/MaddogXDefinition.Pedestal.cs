@@ -115,31 +115,51 @@ public sealed partial class MaddogXDefinition
 
     // ---------------- takeoff condition computer ----------------
 
-    /// <summary>Turns a takeoff computer wheel until its window shows the value: one notch is measured, then counted.</summary>
+    /// <summary>Turns a takeoff computer wheel until its window shows the value, ONE notch at a time, read back after each.
+    /// The wheels speed up when notches come close together: a burst sent at the knob pace (90 ms) ran the flap wheel from 24
+    /// straight past 15 to 1.3 and then to 20.6 (SP1, 2026-12-21), and the first try stopped at 24. A notch is only sent once
+    /// <see cref="ComputerNotchGapMs"/> has passed since the last, the pace at which a notch is the small, slow one; the walk
+    /// stops on the value, or on the closest the wheel gets when the next notch would land farther away.</summary>
     internal async Task<double?> ComputerWheelAsync(SimConnectManager sim, string key, string spot, double want)
     {
-        double? now = await sim.ReadFreshAsync(key, 1500);
-        double step = 0.4, best = double.MaxValue;
+        if (await sim.ReadFreshAsync(key, 1500) is not double v) return null;
         bool flip = false;
-        for (int round = 0; round < 30 && now is double v && Math.Abs(want - v) > 0.1; round++)
+        int still = 0;
+        for (int notch = 0; notch < ComputerMaxNotches && Math.Abs(want - v) > 0.1; notch++)
         {
-            double off = Math.Abs(want - v);
-            if (round > 6 && off >= best) break;      // no notch lands closer
-            best = Math.Min(best, off);
-            int n = round == 0 ? 1 : Math.Clamp((int)(off / step), 1, 20);
             bool up = (want > v) ^ flip;
-            if (!await SendAsync(sim, Repeat(MaddogRpn.Click(spot, up ? MaddogRpn.WheelUp : MaddogRpn.WheelDown), n).ToArray())) break;
-            await Task.Delay(300);
-            double? after = await sim.ReadFreshAsync(key, 1500);
-            if (after is double a && Math.Abs(a - v) > 0.001)
+            if (!await SendAsync(sim, MaddogRpn.Click(spot, up ? MaddogRpn.WheelUp : MaddogRpn.WheelDown))) break;
+            await Task.Delay(ComputerNotchGapMs);
+            if (await sim.ReadFreshAsync(key, 1500) is not double a) break;
+            if (Math.Abs(a - v) < 0.001)
             {
-                step = Math.Max(0.05, Math.Abs(a - v) / n);
-                if (a > v != want > v) flip = !flip;
+                if (++still >= 3) break;                    // at an end stop, or the wheel does not answer
+                continue;
             }
-            now = after;
+            still = 0;
+            if (a > v != want > v)
+            {
+                if (notch == 0 && !flip) { flip = true; v = a; continue; }   // first notch went the wrong way: this wheel turns the other way
+                break;
+            }
+            if (want > v != want > a)                       // passed the value: keep whichever side is closer
+            {
+                if (Math.Abs(want - a) > Math.Abs(want - v))
+                {
+                    await SendAsync(sim, MaddogRpn.Click(spot, up ? MaddogRpn.WheelDown : MaddogRpn.WheelUp));
+                    await Task.Delay(ComputerNotchGapMs);
+                    return await sim.ReadFreshAsync(key, 1500) ?? a;
+                }
+                return a;
+            }
+            v = a;
         }
-        return now;
+        return await sim.ReadFreshAsync(key, 1500) ?? v;
     }
+
+    /// <summary>Time between two takeoff computer notches; slower than the altimeter knobs' slow pace (about 220 ms).</summary>
+    internal const int ComputerNotchGapMs = 280;
+    private const int ComputerMaxNotches = 120;
 
     /// <summary>The readout drum shows the detent as 25 + degrees / 100 (measured: 11 reads 25.11).</summary>
     internal static double FlapSelectorDegrees(double readout) => Math.Max(0, Math.Round((readout - 25) * 100));

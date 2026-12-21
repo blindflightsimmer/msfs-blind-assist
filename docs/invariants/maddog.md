@@ -29,8 +29,8 @@ Each section is the complete text of one rule. Its one-line form, under the same
 
 ## MDX-6
 
-- Read the Maddog's altimeters from their own digit drums (`HgStrip`), never `KOHLSMAN SETTING HG:2` or `:3`, which are dead. Its knobs accelerate, so turn them slowly and read back after each burst (`TurnBaroAsync`, `KnobNotches`).
-- Slow altimeter notches (about 220 ms apart) move 0.005 inches, quick ones 0.04. Light knobs: 1.5 for the first notch, 12 for each one 90 ms behind it, about 2 at 160 ms; the EFIS brightness knobs stop at 75. Picks on one control run one at a time and the latest wins (`LatestAsync`), because arrowing through a list picks every position on the way. → [maddog.md](../maddog.md)
+- Read the Maddog's altimeters from their own digit drums (`HgStrip`), never `KOHLSMAN SETTING HG:2` or `:3`, which are dead. Its knobs and the takeoff computer's wheels accelerate, so turn them slowly and read back after each burst (`TurnBaroAsync`, `KnobNotches`, `ComputerWheelAsync`).
+- Slow altimeter notches (about 220 ms apart) move 0.005 inches, quick ones 0.04. Light knobs: 1.5 for the first notch, 12 for each one 90 ms behind it, about 2 at 160 ms; the EFIS brightness knobs stop at 75. Picks on one control run one at a time and the latest wins (`LatestAsync`), because arrowing through a list picks every position on the way. The takeoff computer's wheels go one notch per 280 ms with a read-back after each: a burst at 90 ms ran the flap wheel from 24 past 15 to 1.3 (2026-12-21). → [maddog.md](../maddog.md)
 
 ## MDX-7
 
