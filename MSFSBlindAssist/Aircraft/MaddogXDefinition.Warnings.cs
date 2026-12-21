@@ -105,7 +105,9 @@ public sealed partial class MaddogXDefinition
     private void ResetWarnings()
     {
         _lampLit.Clear(); _lampSeen.Clear();
-        _fma = _fmaPending = null;
+        _fma = _fmaPending = _fmaAnnounced = null;
+        _fmaHeld = false;
+        _fmaSaid.Clear();
         _activeMessages = null;
     }
 
@@ -144,16 +146,45 @@ public sealed partial class MaddogXDefinition
             if (sim.GetCachedVariableValue(FmaWindows[i].Key) is not double v) return;
             now[i] = (int)Math.Round(v);
         }
-        if (_fma is { } spoken && spoken.SequenceEqual(now)) { _fmaPending = null; return; }
+        if (_fma is { } spoken && spoken.SequenceEqual(now)) { _fmaPending = null; SpeakSettledFma(); return; }
         // two agreeing looks: the windows change one after another
         if (_fmaPending == null || !_fmaPending.SequenceEqual(now)) { _fmaPending = now; return; }
         var was = _fma;
         _fma = now;
         _fmaPending = null;
+        _fmaChangedAt = DateTime.UtcNow;
         FmaLog.Info("maddog " + string.Join(" | ", FmaWindows.Select((w, i) => $"{w.Window}={MaddogFma.Word(w.Words, now[i])} ({now[i]})")));
-        if (was == null || _announcer is not { } a || a.Suppressed || Muted(FmaRow)) return;
-        var parts = FmaChange(was, now);
-        if (parts.Count > 0) a.Announce(string.Join(", ", parts));
+        if (was == null || _announcer is not { } a || a.Suppressed || Muted(FmaRow)) { _fmaAnnounced = now; _fmaHeld = false; return; }
+        var parts = FmaChange(_fmaAnnounced ?? was, now);
+        if (parts.Count == 0) { _fmaAnnounced = now; return; }
+        string words = string.Join(", ", parts);
+        var t = DateTime.UtcNow;
+        _fmaSaid.RemoveAll(x => t - x.At > FmaRepeatWindow);
+        // a mode swapping back and forth (Speed low and Vertical speed every second, Daniel 2026-12-21): each is said twice at
+        // most, then nothing until the windows have been still for 5 s, when what they settled on is said once
+        if (_fmaSaid.Count(x => x.Words == words) >= 2) { _fmaHeld = true; FmaLog.Info("maddog held (repeating): " + words); return; }
+        _fmaSaid.Add((t, words));
+        _fmaAnnounced = now;
+        _fmaHeld = false;
+        a.Announce(words);
+    }
+
+    private static readonly TimeSpan FmaRepeatWindow = TimeSpan.FromSeconds(15), FmaSettle = TimeSpan.FromSeconds(5);
+    private readonly List<(DateTime At, string Words)> _fmaSaid = new();
+    private int[]? _fmaAnnounced;
+    private bool _fmaHeld;
+    private DateTime _fmaChangedAt;
+
+    private void SpeakSettledFma()
+    {
+        if (!_fmaHeld || DateTime.UtcNow - _fmaChangedAt < FmaSettle || _fma is not { } now || _fmaAnnounced is not { } said) return;
+        _fmaHeld = false;
+        _fmaSaid.Clear();
+        _fmaAnnounced = now;
+        var parts = FmaChange(said, now);
+        if (parts.Count == 0 || _announcer is not { Suppressed: false } a || Muted(FmaRow)) return;
+        FmaLog.Info("maddog settled: " + string.Join(", ", parts));
+        a.Announce(string.Join(", ", parts));
     }
 
     /// <summary>What changed, in the order a pilot reads it: thrust, roll, pitch, then what is armed. A window going blank is
