@@ -868,6 +868,9 @@ public partial class MainForm
         // The 757 reads the loaded aircraft's title through it, for the engine type its section lists follow.
         if (newAircraft is BBS757Definition newBbs757)
             newBbs757.Attach(simConnectManager);
+        // The Maddog's watcher (flight modes, overhead messages, FMS V-speeds); OnSwitchedAway stops it.
+        if (newAircraft is MaddogXDefinition newMaddog)
+            newMaddog.StartDisplayMonitoring(simConnectManager);
 
         taxiGuidanceManager.TurnLeadSeconds = newAircraft.TaxiTurnLeadSeconds;
         taxiGuidanceManager.SharpTurnLeadSeconds = newAircraft.TaxiSharpTurnLeadSeconds;

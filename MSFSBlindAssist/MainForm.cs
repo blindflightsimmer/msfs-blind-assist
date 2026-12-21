@@ -724,6 +724,8 @@ public partial class MainForm : Form
         if (currentAircraft is TFDiMD11Definition startupMd11) startupMd11.Attach(simConnectManager);
         // Likewise the 757's, for the engine type its first section list follows.
         if (currentAircraft is BBS757Definition startupBbs757) startupBbs757.Attach(simConnectManager);
+        // The Maddog's flight-mode, overhead-message and V-speed watcher: nothing else starts it (found by Daniel, 2026-12-21).
+        if (currentAircraft is MaddogXDefinition startupMaddog) startupMaddog.StartDisplayMonitoring(simConnectManager);
         simConnectManager.ConnectionStatusChanged += OnConnectionStatusChanged;
         // A calc path that never came up is a DEGRADED session on FBW aircraft — overhead
         // switches can silently revert and the FCU can ignore commands. Say so once, rather
