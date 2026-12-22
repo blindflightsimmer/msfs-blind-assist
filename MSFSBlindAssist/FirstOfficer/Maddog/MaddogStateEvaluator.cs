@@ -132,7 +132,7 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
         ThrustIdle = "FO_THRUST_IDLE", TakeoffMode = "FO_TAKEOFF_MODE";
     public const string BaroLocal = "FO_BARO_LOCAL", BugsSet = "FO_BUGS_SET", BothFds = "FO_BOTH_FDS", FdsOff = "FO_FDS_OFF";
     public const string FlapRetractSpeed = "FO_FLAP_RETRACT_SPEED_REACHED", SlatRetractSpeed = "FO_SLAT_RETRACT_SPEED_REACHED",
-        SlatExtendSpeed = "FO_SLAT_EXTEND_SPEED", Flap28Speed = "FO_FLAP28_SPEED";
+        SlatExtendSpeed = "FO_SLAT_EXTEND_SPEED", Flap15Speed = "FO_FLAP15_SPEED", Flap28Speed = "FO_FLAP28_SPEED";
     public const string GearDownGreen = "FO_GEAR_DOWN_GREEN", GearUpOut = "FO_GEAR_UP_OUT", OilLampsOut = "FO_OIL_LAMPS_OUT";
 
     public const string AutobrakeDisarmed = "FO_AUTOBRAKE_DISARMED", TakeoffStopSet = "FO_TAKEOFF_STOP_SET", StartPumpsSet = "FO_START_PUMPS_SET",
@@ -248,8 +248,9 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
     public double SlatRetractKts() => Higher(SlatCard(GetValue(WeightKg)) + RetractMarginKts, GetValue(D.BugKeys[3]));
     private static double Higher(double card, double bug) => double.IsNaN(card) ? double.NaN : !double.IsNaN(bug) && bug > card && bug < 240 ? bug : card;
 
-    /// <summary>Highest speed for a flap lever detent, 5 knots under the limit (280 mid slats and flaps to 15, 240 for 28, 200 for 40).</summary>
-    public static double MaxExtendKts(int detent) => detent switch { 1 or 2 or 3 => 275, 4 => 235, 5 => 195, _ => double.MaxValue };
+    /// <summary>Highest speed for a flap lever detent, 5 knots under Leonardo's limit (Volume 2, Operating limitations: mid slats and
+    /// flaps 11 280, 15 240, 28 200, 40 195). The PDF's table reads one row out of step in some text layouts.</summary>
+    public static double MaxExtendKts(int detent) => detent switch { 1 or 2 => 275, 3 => 235, 4 => 195, 5 => 190, _ => double.MaxValue };
 
     private double Reached(double need) => double.IsNaN(need) ? double.NaN : Is(Ias, v => v >= need);
 
@@ -358,6 +359,7 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
         FlapRetractSpeed => Reached(FlapRetractKts()),
         SlatRetractSpeed => Reached(SlatRetractKts()),
         SlatExtendSpeed => Is(Ias, v => v <= MaxExtendKts(1)),
+        Flap15Speed => Is(Ias, v => v <= MaxExtendKts(3)),
         Flap28Speed => Is(Ias, v => v <= MaxExtendKts(4)),
         GearDownGreen => And(At(Gear, 1), AllWhere(GearLamps, v => Math.Round(v) == 2)),
         GearUpOut => And(At(Gear, 0), AllWhere(GearLamps, v => v < 0.5)),

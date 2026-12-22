@@ -337,6 +337,32 @@ public class MaddogFoTests
         Assert.NotNull(X.FlapRefusal(1, 0, 250, 150, double.NaN));
     }
 
+    // Leonardo's Operating limitations, Volume 2 chapter 1: slats mid 280; flaps 11 280, 15 240, 28 200, 40 195
+    [Theory]
+    [InlineData(1, 280)] [InlineData(2, 280)] [InlineData(3, 240)] [InlineData(4, 200)] [InlineData(5, 195)]
+    public void Flaps_go_out_five_knots_below_the_books_limit(int detent, double limit)
+    {
+        Assert.Equal(limit - 5, E.MaxExtendKts(detent));
+        Assert.Null(X.FlapRefusal(detent - 1, detent, limit - 5, 150, 180));
+        Assert.Contains("too fast", X.FlapRefusal(detent - 1, detent, limit, 150, 180));
+    }
+
+    [Fact]
+    public void The_landing_flow_waits_for_each_flap_steps_own_speed()
+    {
+        var steps = Flow("LANDING").Steps.ToList();
+        int At(string id) => steps.FindIndex(s => s.Id == id);
+        foreach (var (wait, flaps, detent) in new[] { ("LD_SLAT_SPEED", "LD_SLATS", 1), ("LD_FLAP15_SPEED", "LD_FLAPS_15", 3), ("LD_FLAP_SPEED", "LD_FLAPS_28", 4) })
+        {
+            Assert.InRange(At(wait), 0, At(flaps) - 1);
+            Assert.Contains($"{E.MaxExtendKts(detent):0} knots", steps[At(wait)].Label);
+            string field = steps[At(wait)].ConditionFieldName!;
+            Assert.Equal(1, Eval((E.Ias, E.MaxExtendKts(detent))).GetValue(field));
+            Assert.Equal(0, Eval((E.Ias, E.MaxExtendKts(detent) + 1)).GetValue(field));
+        }
+        Assert.True(At("LD_SLATS") < At("LD_FLAP15_SPEED"));   // the slats do not wait for the flap speed
+    }
+
     [Fact]
     public void Flaps_and_slats_come_in_separately_and_takeoff_flaps_come_from_simbrief()
     {
