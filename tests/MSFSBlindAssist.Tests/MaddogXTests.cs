@@ -355,6 +355,8 @@ public class MaddogXTests
     [InlineData(6.0, 18.0, true)]    // VNAV descent
     [InlineData(31.0, 0.0, true)]    // performance descent
     [InlineData(6.0, 1.0, false)]    // speed select, vertical speed
+    [InlineData(24.0, 18.0, false)]  // FMS OVRD in VNAV descent: the window's speed held (KMCO, 2026-12-21)
+    [InlineData(25.0, 19.0, false)]  // the same at its limit
     public void The_fms_has_the_speed(double thrust, double pitch, bool fms) =>
         Assert.Equal(fms, MaddogXDefinition.FmsHasSpeed(thrust, pitch));
 
@@ -383,6 +385,41 @@ public class MaddogXTests
         Assert.Equal("Off", MaddogFma.ButtonState("MACH SEL", 1, 0, 3, 6));
         Assert.Equal("Active, E P R climb", MaddogFma.ButtonState("EPR LIM", 2, 0, 4, 18));
         Assert.Null(MaddogFma.ButtonState("Autopilot", 1, 0, 3, 6));
+    }
+
+    /// <summary>The center pump lists were silent under NVDA (2026-12-21): the read before the move reports the OLD position, and
+    /// written into the list before the screen reader looked, it read as no change.</summary>
+    [Fact]
+    public async Task A_picked_list_ignores_the_position_it_is_leaving()
+    {
+        const string pump = "MDX_ovhd_ctr_aft_pump_switch1", other = "MDX_ovhd_ctr_fwd_pump_switch1";
+        var def = new MaddogXDefinition();
+        using var announcer = new MSFSBlindAssist.Accessibility.ScreenReaderAnnouncer(IntPtr.Zero);
+        bool Kept(string key) => def.ProcessSimVarUpdate(key, 2, announcer);
+        TaskCompletionSource first = new(), second = new();
+        int refreshed = 0;
+        bool secondRan = false, keptAtRefresh = true;
+        void Refresh() { refreshed++; keptAtRefresh = Kept(pump); }
+
+        Assert.False(Kept(pump));
+        var a = def.LatestAsync(pump, _ => first.Task, Refresh);
+        Assert.True(Kept(pump));
+        Assert.False(Kept(other));
+
+        // a second pick while the first still moves: held until both are done
+        var b = def.LatestAsync(pump, _ => { secondRan = true; return second.Task; }, Refresh);
+        first.SetResult();
+        await a;
+        Assert.True(Kept(pump));
+        Assert.Equal(0, refreshed);
+
+        // a failed move lets go too, and only then is the aircraft's position asked for
+        second.SetException(new InvalidOperationException());
+        await Assert.ThrowsAsync<InvalidOperationException>(() => b);
+        Assert.True(secondRan);
+        Assert.False(Kept(pump));
+        Assert.Equal(1, refreshed);
+        Assert.False(keptAtRefresh);
     }
 
     [Fact]

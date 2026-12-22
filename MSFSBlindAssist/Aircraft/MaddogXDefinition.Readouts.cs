@@ -210,7 +210,8 @@ public sealed partial class MaddogXDefinition
                 _spoilersOut = isOut;
                 return true;
         }
-        return SilentKeys.Contains(varName) || AdvisoryKeys.Contains(varName) || base.ProcessSimVarUpdate(varName, value, announcer);
+        // Mid-pick the list keeps what the pilot chose: the old position written back into it made the screen reader read no change.
+        return PickOpen(varName) || SilentKeys.Contains(varName) || AdvisoryKeys.Contains(varName) || base.ProcessSimVarUpdate(varName, value, announcer);
     }
 
     /// <summary>The take-off call-outs. While slow on the ground the V-speeds are picked up from whichever CDU shows TAKEOFF

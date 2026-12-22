@@ -60,6 +60,9 @@ and tablets are drawn with NanoVG by the module.
 - `MaddogMemory` picks the module whose memory holds the annunciator table, not just the `CM1_FMS_event` name: MobiFlight's module holds every L:var name
   written through it.
 
+- A picked list keeps the pick until the move ends (`PickOpen`), then shows what the aircraft reports. The read before a move delivers the OLD position;
+  written into the list before the screen reader looked, it read as no change and nothing was spoken (center pumps under NVDA, 2026-12-21).
+
 ## CDU
 
 Client data `MaddogX CDU1/CDU2 Data Atrb`, 680 bytes: unit type, lights, 14 x 24 characters from 8, attributes from 344 (`MaddogCduText`). One
@@ -95,7 +98,7 @@ of each record, read-only. Not found after an update = no messages, everything e
 (Speed low and Vertical speed swapped every second for half a minute on Daniel's flight). `.Advisories.cs`: the thrust rating as it changes (one lamp lit;
 the panel test lights all and says nothing), a landing autobrake with a setting but not armed once the gear is down in the air, the autopilot still in
 Rollout below 30 knots on the ground, and why SPD SEL, MACH SEL or VNAV did not take while a takeoff or go-around rating is lit. The speed window's
-confirmation adds that the FMS has the speed when the thrust is in an FMS mode or the pitch in VNAV or performance. Localizer and glideslope alive are in `.Approach.cs`, because the Immersive Audio pack has no sound for them.
+confirmation adds that the FMS has the speed when the thrust is in an FMS mode or the pitch in VNAV or performance, but never in FMS OVRD (Override speed or limit), where the window's speed holds. Localizer and glideslope alive are in `.Approach.cs`, because the Immersive Audio pack has no sound for them.
 
 ## First Officer
 

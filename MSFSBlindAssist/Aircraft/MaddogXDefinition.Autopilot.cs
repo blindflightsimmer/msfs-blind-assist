@@ -117,7 +117,8 @@ public sealed partial class MaddogXDefinition
             case WheelSpeedKey: ShowPitchSpeedDialog(sim, announcer, Form.ActiveForm); return true;
             case BankKnob:
             case DfgsSwitch:
-                if (CanCalc(sim, announcer, "Selector")) _ = LatestAsync(key, dropped => PickAsync(sim, announcer, key == BankKnob ? BankControl : DfgsControl, value, dropped));
+                if (CanCalc(sim, announcer, "Selector")) _ = LatestAsync(key, dropped => PickAsync(sim, announcer, key == BankKnob ? BankControl : DfgsControl, value, dropped),
+                    () => sim.RequestVariable(key, forceUpdate: true));
                 return true;
         }
         if (FgcpButtons.FirstOrDefault(b => b.Key == key) is not { } f) return false;
@@ -239,8 +240,12 @@ public sealed partial class MaddogXDefinition
     internal Task<bool> ArmAltitudeAsync(SimConnectManager sim) => SendAsync(sim, MaddogRpn.Set(69664, 1));
 
     /// <summary>Thrust in an FMS mode (FMS EPR, idle, speed, clamp, performance climb, cruise, descent) or pitch in VNAV or
-    /// performance: the FMS, not the speed window, sets the target.</summary>
+    /// performance: the FMS, not the speed window, sets the target. Not in FMS OVRD (24, 25), whatever the pitch mode: the window's
+    /// speed holds there, and OVRD is a toggle, so advising it again took the override back off (Daniel, 2026-12-21).</summary>
     internal static bool FmsHasSpeed(double? thrust, double? pitch) =>
+        !(thrust is double o && Math.Round(o) is 24 or 25) && FmsMode(thrust, pitch);
+
+    private static bool FmsMode(double? thrust, double? pitch) =>
         thrust is double t && Math.Round(t) is >= 20 and <= 23 or >= 29 and <= 31 || pitch is double p && Math.Round(p) is >= 16 and <= 22;
 
     private static void Confirm(ScreenReaderAnnouncer announcer, double? got, double want, double tolerance, Func<double, string> say, string suffix = "")

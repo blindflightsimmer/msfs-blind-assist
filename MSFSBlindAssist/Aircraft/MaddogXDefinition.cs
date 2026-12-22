@@ -160,19 +160,28 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
         top <= 20 ? (Math.Max(1, (int)Math.Round(away)), 0)   // the audio panels: one step of ten a notch, at any pace
         : away >= 13.5 ? (1 + Math.Min(8, (int)((away - 1.5) / 12)), 0) : (0, Math.Clamp((int)Math.Round(away / 2), 1, 6));
 
-    private readonly Dictionary<string, (SemaphoreSlim Gate, int Last)> _picks = new();
+    private sealed class Picks { public readonly SemaphoreSlim Gate = new(1, 1); public int Last, Open; }
+    private readonly Dictionary<string, Picks> _picks = new();
+
+    /// <summary>A pick on this control is still being carried out, so what the aircraft reports may be the position it is leaving. UI thread.</summary>
+    internal bool PickOpen(string key) => _picks.TryGetValue(key, out var p) && p.Open > 0;
 
     /// <summary>Picks on one control run one at a time and the latest wins: arrowing through its list picks every position on the way,
-    /// and several walks on one knob would turn it against each other. UI thread.</summary>
-    private async Task LatestAsync(string key, Func<Func<bool>, Task> run)
+    /// and several walks on one knob would turn it against each other. Until the last one ends the list keeps the pick
+    /// (<see cref="PickOpen"/>); then <paramref name="refresh"/> asks for what the aircraft shows. UI thread.</summary>
+    internal async Task LatestAsync(string key, Func<Func<bool>, Task> run, Action refresh)
     {
-        var (gate, last) = _picks.TryGetValue(key, out var p) ? p : (new SemaphoreSlim(1, 1), 0);
-        int mine = last + 1;
-        _picks[key] = (gate, mine);
-        bool Dropped() => _picks[key].Last != mine;
-        await gate.WaitAsync();
-        try { if (!Dropped()) await run(Dropped); }
-        finally { gate.Release(); }
+        if (!_picks.TryGetValue(key, out var p)) _picks[key] = p = new Picks();
+        int mine = ++p.Last;
+        p.Open++;
+        bool Dropped() => p.Last != mine;
+        try
+        {
+            await p.Gate.WaitAsync();
+            try { if (!Dropped()) await run(Dropped); }
+            finally { p.Gate.Release(); }
+        }
+        finally { if (--p.Open == 0) refresh(); }
     }
 
     /// <summary>Reads until the variable reaches the target or stops changing (levers are animated); up to 2.5 s.</summary>
@@ -205,7 +214,6 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
             string stays = v is double d && c.At(d) is { } p ? $", still {p.Label}" : "";
             announcer.AnnounceImmediate(r == MoveResult.Unknown ? $"{c.Label} did not report back." : $"{c.Label} did not move{stays}.");
             Log.Info("maddog", $"{c.Key}: wanted {target}, result {r}, value {v}");
-            sim.RequestVariable(c.Key, forceUpdate: true);   // put the list back on what the aircraft shows
         }
         catch (Exception ex) { Log.Warn("maddog", $"{c.Key} move failed: {ex.Message}"); }
     }
@@ -364,13 +372,13 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
         }
         if (!CanCalc(simConnect, announcer, c.Label)) return true;
         if (c.IsButton) { _ = PressAsync(simConnect, c); return true; }
-        switch (c.Special)
+        _ = LatestAsync(varKey, dropped => c.Special switch
         {
-            case "gear": _ = GearAsync(simConnect, announcer, value < 0.5); break;
-            case "spoiler": _ = SpoilersAsync(simConnect, announcer, value > 60); break;
-            case "speedbrake": _ = LatestAsync(varKey, _ => SpeedbrakeAsync(simConnect, announcer, value)); break;
-            default: _ = LatestAsync(varKey, dropped => PickAsync(simConnect, announcer, c, value, dropped)); break;
-        }
+            "gear" => GearAsync(simConnect, announcer, value < 0.5),
+            "spoiler" => SpoilersAsync(simConnect, announcer, value > 60),
+            "speedbrake" => SpeedbrakeAsync(simConnect, announcer, value),
+            _ => PickAsync(simConnect, announcer, c, value, dropped),
+        }, () => simConnect.RequestVariable(varKey, forceUpdate: true));
         return true;
     }
 
