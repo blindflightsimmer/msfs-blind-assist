@@ -53,18 +53,13 @@ public sealed partial class MaddogXDefinition
         return true;
     }
 
-    /// <summary>MD-80: the simulator's height reference stands 9.3 feet above the ground on the wheels (measured) and about 11 in
-    /// the flare; the manual starts a gentle flare at about 20 feet. The glidepath figure is the usual 50 feet over the
-    /// threshold plus that reference. Not yet checked against an autoland. The flare attitude is a first estimate, about 2 degrees
-    /// above the approach: an MD-83 on 28/40 flaps flew the approach at 4.2 to 4.9 degrees (KMCO, 2026-12-21), so the earlier
-    /// target of 5 asked for no flare and it touched down at 464 fpm on the tone.</summary>
+    /// <summary>MD-80: the simulator's height reference stands 9.3 feet above the ground on the wheels (measured) and 11.0 at
+    /// 3 degrees of pitch with the gear extended (read from flight_model.cfg, SP1 2.2b293); the manual starts a gentle flare at about 20 feet. The glidepath figure is the usual 50 feet over the
+    /// threshold plus that reference. An estimate: not yet checked against an autoland.</summary>
     public override VisualGuidanceProfile GetVisualGuidanceProfile() => new()
     {
-        TypicalApproachAoaDeg = 5.5,
-        ReferenceVrefKnots = 135,
         GlideslopeAltitudeBiasFt = 58,
         FlareAltitudeBiasFt = 11,
         FlareTriggerWheelHeightFt = 25,
-        FlareTargetPitchDeg = 7,
     };
 }

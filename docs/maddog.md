@@ -108,7 +108,7 @@ Line Up checks that the pitch mode says Takeoff and asks for TO/GA when it does 
 
 ## Unmeasured
 
-Flare and glidepath figures in `GetVisualGuidanceProfile` are estimates (only the 9.3 ft height reference on the ground is measured). Autoland modes, flare
+Flare and glidepath figures in `GetVisualGuidanceProfile` are estimates, except the 9.3 ft height reference on the ground (measured) and the 11 ft wheel offset (read from flight_model.cfg). Autoland modes, flare
 and rollout have been read from the module's tables, not seen in flight.
 
 ## Typing on the CDU
