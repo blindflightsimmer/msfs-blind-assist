@@ -240,7 +240,8 @@ internal sealed class MaddogEfbBridge : IMcduBridge, IDisposable
                         string state = p.Id == MaddogEfbPages.Ground ? MaddogEfbPages.Value(s, c.X, c.Y, 80) ?? "" : "";
                         Button(state.Length > 0 ? $"{c.Label}: {state}" : c.Label, async t =>
                         {
-                            await ClickAsync(c.X, c.Y, t);
+                            bool taken = await ClickAsync(c.X, c.Y, t);
+                            if (c.Pressed != null) Say(taken ? c.Pressed : $"{c.Label}: the tablet did not take the press.");
                             await Task.Delay(1200, t);
                             if (c.Label != "Calculate") return;
                             // the old results are taken away at once, the new ones come a few seconds later
@@ -448,15 +449,18 @@ internal sealed class MaddogEfbBridge : IMcduBridge, IDisposable
             Say($"{c.Label} is still {(was ? c.On : c.Off).ToLowerInvariant()}. Doors stay shut with the cabin pressurized or the engines running, and services wait for the parking brake or GSX.");
     }
 
-    private static async Task ClickAsync(double x, double y, CancellationToken ct)
+    /// <summary>False when the press did not reach the tablet.</summary>
+    private static async Task<bool> ClickAsync(double x, double y, CancellationToken ct)
     {
         string js = "(function(){var inst=[...document.querySelectorAll('wasm-instrument')].find(e=>/wasm_gauge=SCREEN8(&|$)/.test(e.getAttribute('url')||''));"
                   + "if(!inst)return 'none';var c=inst.querySelector('wasm-sim-canvas');if(!c||typeof c.OnMouseDown!=='function')return 'none';"
                   + string.Create(CultureInfo.InvariantCulture, $"var r=c.getBoundingClientRect();var ev={{clientX:r.left+{x:0.#}*r.width/1024,clientY:r.top+{y:0.#}*r.height/768,button:0,preventDefault:function(){{}}}};")
                   + "c.onMouseMove(ev);c.OnMouseDown(ev);c.OnMouseUp(ev);c.onClick(ev);return 'ok';})()";
         string r = await CoherentEvalClient.EvalFirstMatchAsync("WasmInstrument", js, s => s.Contains("ok", StringComparison.Ordinal), ct);
-        if (!r.Contains("ok", StringComparison.Ordinal)) Log.Info("maddog", $"tablet click at {x:0},{y:0} not delivered ({r})");
+        bool taken = r.Contains("ok", StringComparison.Ordinal);
+        if (!taken) Log.Info("maddog", $"tablet click at {x:0},{y:0} not delivered ({r})");
         await Task.Delay(150, ct);
+        return taken;
     }
 
     private void Post(string type, Dictionary<string, string> data)

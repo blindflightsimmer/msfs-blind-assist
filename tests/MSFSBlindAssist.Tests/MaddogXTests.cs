@@ -204,6 +204,19 @@ public class MaddogXTests
     }
 
     [Fact]
+    public void Panel_states_are_buttons_that_say_they_were_pressed()
+    {
+        var setup = MaddogEfbPages.Find(MaddogEfbPages.Setup)!;
+        foreach (var label in new[] { "Set the panel cold and dark", "Set the panel ready at the gate" })
+        {
+            var c = Ctl(setup, label);
+            Assert.Equal(EfbKind.Button, c.Kind);
+            Assert.False(string.IsNullOrEmpty(c.Pressed));
+        }
+        Assert.Equal(EfbKind.Toggle, Ctl(setup, "Pause at top").Kind);   // a setting that stays on
+    }
+
+    [Fact]
     public void A_dark_tablet_has_a_plain_black_back()
     {
         Assert.True(MaddogEfbPages.IsAwake(TakeoffShown));

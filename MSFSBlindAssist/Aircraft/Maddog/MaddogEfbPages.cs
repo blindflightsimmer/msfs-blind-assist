@@ -50,6 +50,8 @@ internal sealed record EfbControl(EfbKind Kind, string Label, double X = 0, doub
     public string Off { get; init; } = "Closed";
     /// <summary>What a typed value has to look like, for the error message.</summary>
     public string? Hint { get; init; }
+    /// <summary>Said once the press was delivered, for an action whose result the tablet does not show.</summary>
+    public string? Pressed { get; init; }
 }
 
 /// <summary>One page of the tablet: the app, its tab, and what is on it.</summary>
@@ -143,7 +145,9 @@ internal static class MaddogEfbPages
         }),
         new EfbPage(Setup, "Setup, general", "Setup", 345, 735, new[]
         {
-            T("Set the panel cold and dark", 249, 121), T("Set the panel ready at the gate", 249, 154), T("Pause at top of descent or on a failure", 250, 232),
+            // drawn as boxes like the pause below them, but each is a one-off action
+            B("Set the panel cold and dark", 249, 121) with { Pressed = "Cold and dark pressed." },
+            B("Set the panel ready at the gate", 249, 154) with { Pressed = "Ready at the gate pressed." }, T("Pause at top of descent or on a failure", 250, 232),
         }),
         new EfbPage(Options, "Setup, airline options", "Setup", 511, 735, new[]
         {
