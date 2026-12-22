@@ -280,6 +280,12 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
                 // A lamp reads above 0 while it is lit; a lighted button adds 1 while it is held down and reads 2 or 3 when lit.
                 d.ValueDescriptions = LampWords;
             }
+            if (c.Special == "flap" && d.ValueDescriptions is { } detents)
+            {
+                var keys = detents.Keys.OrderBy(k => k).ToArray();   // up, slats, 11, 15, 28, 40
+                detents[MaddogFlaps.DialItem] = "Takeoff detent, the dialled angle";
+                d.ValueToDescriptionKey = v => MaddogFlaps.DetentOf(v) is var at && at < keys.Length ? keys[at] : MaddogFlaps.DialItem;
+            }
             vars[c.Key] = d;
         }
         vars[VariantKey] = Silent("vc_md_variant", "Aircraft variant");
@@ -335,7 +341,11 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
         }
         foreach (var k in AutopilotControlKeys) Add(AutopilotPanel, k);
         foreach (var name in new[] { FlightModesPanel, FuelPanel }) p[name] = new List<string>();
-        foreach (var c in _map.Controls) if (!c.IsStatus) Add(c.Panel, c.Key);
+        foreach (var c in _map.Controls)
+        {
+            if (c.Special == "flap") Add(c.Panel, FlapSelectorKey);   // dialled before the lever goes to it
+            if (!c.IsStatus) Add(c.Panel, c.Key);
+        }
         foreach (var (panel, key, _) in OwnButtons) Add(panel, key);
         return p;
     }
@@ -363,6 +373,7 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
     {
         if (HandleAutopilotSet(varKey, value, simConnect, announcer)) return true;
         if (HandleOwnButton(varKey, simConnect, announcer)) return true;
+        if (varKey == FlapSelectorKey) { PickDial(simConnect, announcer, (int)value); return true; }
         if (!_controlsByKey.TryGetValue(varKey, out var c) || c.IsStatus) return false;
         if (NotFitted(varKey, simConnect.GetCachedVariableValue(VariantKey)) is { } on)
         {
@@ -374,6 +385,7 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
         if (c.IsButton) { _ = PressAsync(simConnect, c); return true; }
         _ = LatestAsync(varKey, dropped => c.Special switch
         {
+            "flap" => PickFlapAsync(simConnect, announcer, value >= MaddogFlaps.DialItem ? MaddogFlaps.Dial : MaddogFlaps.DetentOf(value), dropped),
             "gear" => GearAsync(simConnect, announcer, value < 0.5),
             "spoiler" => SpoilersAsync(simConnect, announcer, value > 60),
             "speedbrake" => SpeedbrakeAsync(simConnect, announcer, value),

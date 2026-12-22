@@ -43,7 +43,11 @@ and tablets are drawn with NanoVG by the module.
 - The pitch wheel sets whatever pitch mode is flying, so VERT SPD is engaged before a value is turned. `MaddogXDefinition.PitchWheel`: 70122/70128 step the vertical speed, 70123/70129 the speed the nose holds in IAS or MACH (nose up is slower). An IAS step is 1 knot, measured in flight 2026-12-13 (200 to 180, read back each time); the Mach step is unmeasured and walks by read-back.
 - In IAS or MACH the autopilot's pitch holds its own speed, not the autothrottle's.
 - VNAV does not engage while the thrust rating is takeoff, flex or go-around.
-- Flap lever, flap angle, slats and the takeoff flap selector are four readings. The selector's drum reads 25 + degrees/100.
+- Flap lever, flap angle, slats and the takeoff flap selector (dial-a-flap) are four readings.
+- Dial-a-flap (`MaddogFlaps`, measured on the MD-83 parked without hydraulics, SP1, 2026-12-22): the selector is the numbered simulator event `#69997` with degrees * 100 + 500, 0 to
+  stow. The calculator channel carries no more than 127, which left it stowed. Its drum (`L:ped_flap_to_readout1`) reads the angle itself, and 25 when stowed.
+  A dialled angle adds a SEVENTH stop to the lever command (70002): stop 2 below 11 degrees, 3 below 15, else 4, and the fixed detents from there on move up one.
+  `L:ped_flap_lever1` reads 0 up, 44 slats only, else 44.207 + 1.3932 per degree. Not known: what `FLAPS HANDLE INDEX` reads at a dialled angle.
 - Speed bugs turn 2 knots a notch and the wheel turns DOWN for a higher speed.
 - Decision height: command 69748/69749 up to 127 ft, then one wheel notch a foot.
 - Autoland wants frequency AND course on both receivers. NO AUTOLAND flashes in the ground test.

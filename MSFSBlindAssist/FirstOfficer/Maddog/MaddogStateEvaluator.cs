@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using MSFSBlindAssist.Aircraft.Maddog;
 using MSFSBlindAssist.FirstOfficer.Generic;
 using D = MSFSBlindAssist.Aircraft.MaddogXDefinition;
 
@@ -93,7 +94,9 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
 
     // ---- the definition's own rows ----
     public const string OnGround = "SIM_ON_GROUND", GroundSpeed = "GROUND_VELOCITY", Altitude = "INDICATED_ALTITUDE";
-    public const string Ias = D.TakeoffIasKey, Flaps = D.FlapsKey, Gear = D.GearKey, ParkBrake = D.ParkKey, SpoilerLever = D.SpoilerKey,
+    /// <summary>The flap position the flows judge: 0 up, 1 slats only, 2 to 5 for 11, 15, 28 and 40 (<see cref="MaddogFlaps.Position"/>).</summary>
+    public const string Flaps = D.FlapsKey, FlapLever = MaddogFlaps.LeverKey;
+    public const string Ias = D.TakeoffIasKey, Gear = D.GearKey, ParkBrake = D.ParkKey, SpoilerLever = D.SpoilerKey,
         Speedbrake = D.SpeedbrakeKey, Variant = D.VariantKey, WeightKg = D.WeightKey;
     public const string BrakeHotLamp = "MDX_LAMP_CM2_braketemp_adv1", StickPushLamp = "MDX_LAMP_CM1_stickpush_adv1", CabinAltLamp = "MDX_LAMP_eoap_c_adv6",
         MasterWarnLamp = "MDX_LAMP_CM1_masterwarn_adv1";
@@ -148,7 +151,7 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
     private static readonly string[] Fast = new[]
         {
             ApuAvailLamp, ExtAvailLamp, ApuBusLampL, ApuBusLampR, ExtBusLampL, ExtBusLampR, ApuStarterLamp, ApuRpm, PneuGauge, LoadL, LoadR,
-            FuelLever(1), FuelLever(2), Starter(1), Starter(2), Ignition, ApuMaster, ApuAir, PumpRAft,
+            FlapLever, FuelLever(1), FuelLever(2), Starter(1), Starter(2), Ignition, ApuMaster, ApuAir, PumpRAft,
             D.FuelCenterKey, D.FuelLeftKey, D.FuelRightKey, D.TrimKey, D.TrimToKey, D.BaroKey, D.Baro2Key, D.Baro3Key, SeaLevelHg, WeightKg, TerrainLamp,
             AutobrakeKnob, AutobrakeArm, HasAutobrake, Throttle1, Throttle2, RatingLamp(RateTakeoff), RatingLamp(RateFlex), RatingLamp(RateClimb),
             RatingLamp(RateCruise), RatingLamp(RateMaxContinuous), RatingLamp(RateGoAround),
@@ -267,6 +270,11 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
             value = Sc is { } sc && D.WindowHg(sc, field) is double hg ? hg : double.NaN;
             return true;
         }
+        if (field == Flaps)
+        {
+            value = MaddogFlaps.Position(Sc?.GetCachedVariableValue(Flaps) ?? double.NaN, GetValue(FlapLever));
+            return true;
+        }
         double? v = field.StartsWith("FO_", StringComparison.Ordinal) ? Compose(field) : null;
         value = v ?? double.NaN;
         return v != null;
@@ -328,8 +336,8 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
         TrimSet => And(GetValue(TrimComputerReady), Both(GetValue(D.TrimKey), GetValue(D.TrimToKey), (a, b) => Math.Abs(a - b) <= 0.2)),
         TrimComputerReady => Is(D.TrimToKey, v => v > 0.05),
         SideTrimsZero => AllWhere(new[] { D.RudderTrimKey, D.AileronTrimKey }, v => Math.Abs(v) < 0.5),
-        FlapSelectorStowed => Is(D.FlapSelectorKey, v => D.FlapSelectorDegrees(v) < 0.5),
-        FlapSelectorMatches => GetTakeoffFlaps() < 1 ? double.NaN : Is(D.FlapSelectorKey, v => Math.Abs(D.FlapSelectorDegrees(v) - GetTakeoffFlaps()) < 0.5),
+        FlapSelectorStowed => Is(D.FlapSelectorKey, v => MaddogFlaps.Dialled(v) <= 0),
+        FlapSelectorMatches => GetTakeoffFlaps() < 1 ? double.NaN : Is(D.FlapSelectorKey, v => Math.Abs(MaddogFlaps.Dialled(v) - GetTakeoffFlaps()) < 0.5),
         TakeoffFlaps => Is(Flaps, v => v is > 1.5 and < 3.5),
         LandingFlaps => Is(Flaps, v => v > 3.5),
         SlatsOut => Is(Flaps, v => v > 0.5),
@@ -417,7 +425,8 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
         return i >= 0 && i < words.Length ? words[i] : null;
     }
 
-    public string? FlapsText() => Word(Flaps, D.FlapDetents)?.ToLowerInvariant();
+    public string? FlapsText() => (GetValue(FlapLever) is var lever && !double.IsNaN(lever) && MaddogFlaps.DialledAt(lever) != null
+        ? MaddogFlaps.Words(lever) : Word(Flaps, D.FlapDetents))?.ToLowerInvariant();
     public string? ParkBrakeText() => Word(ParkBrake, "released", "set");
     public string? IgnitionText() => Word(Ignition, "ignition off", "system A", "system B", "both", "override");
 
@@ -457,7 +466,7 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
     public string? FlapSelectorText()
     {
         double v = GetValue(D.FlapSelectorKey);
-        return double.IsNaN(v) ? null : $"flap takeoff selector {N(D.FlapSelectorDegrees(v))}";
+        return double.IsNaN(v) ? null : $"flap takeoff selector {D.DialWords(v)}";
     }
 
     public string? PressureText()

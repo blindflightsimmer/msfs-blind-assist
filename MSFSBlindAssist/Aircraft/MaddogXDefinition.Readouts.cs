@@ -39,7 +39,7 @@ public sealed partial class MaddogXDefinition
         }),
         (FuelPanel, new[] { FuelKey, FuelLeftKey, FuelCenterKey, FuelRightKey, WeightKey }),
         (AltimeterPanel, new[] { BaroKey, Baro2Key, Baro3Key, BugKeys[0], BugKeys[1], BugKeys[2], BugKeys[3] }),
-        (FlapPanel, new[] { FlapsKey, FlapAngleKey, SlatKey, FlapSelectorKey, SpeedbrakeKey, SpoilerKey }),
+        (FlapPanel, new[] { FlapsKey, FlapAngleKey, SlatKey, SpeedbrakeKey, SpoilerKey }),
         (TrimPanel, new[] { TrimKey, RudderTrimKey, AileronTrimKey }),
         (ComputerPanel, new[] { CgToKey, FlapToKey, TrimToKey, TrimKey, FlapSelectorKey }),
         (RadiosPanel, RadioKeys),
@@ -73,7 +73,10 @@ public sealed partial class MaddogXDefinition
         vars[StallKey] = Watched("STALL WARNING", "Stall warning", new() { [0] = "Off", [1] = "Stall" }, S, "bool");
         vars[FlapAngleKey] = Fresh("TRAILING EDGE FLAPS LEFT ANGLE", "Flap angle", S, "degrees");
         vars[SlatKey] = Fresh("l_slat_MD", "Slats");
-        vars[FlapSelectorKey] = Fresh("ped_flap_to_readout1", "Flap takeoff selector");
+        var dial = Fresh("ped_flap_to_readout1", "Dial-a-flap, takeoff flap selector");
+        dial.ValueDescriptions = new Dictionary<double, string>(MaddogFlaps.DialChoices);
+        dial.ValueToDescriptionKey = drum => Math.Round(MaddogFlaps.Dialled(drum));
+        vars[FlapSelectorKey] = dial;
         vars[FuelKey] = Fresh("FUEL TOTAL QUANTITY WEIGHT", "Total fuel", S, "kilograms");
         vars[FuelLeftKey] = Fresh("md_ipc_fuelleft", "Left tank");
         vars[FuelCenterKey] = Fresh("md_ipc_fuelcenter", "Center tank");
@@ -210,6 +213,12 @@ public sealed partial class MaddogXDefinition
                 _spoilersOut = isOut;
                 return true;
         }
+        // With an angle dialled the index has no name for that detent, so the lever itself is read and said.
+        if (varName == FlapsKey && _sim is { } sc && sc.GetCachedVariableValue(FlapSelectorKey) is double drum && MaddogFlaps.Dialled(drum) > 0)
+        {
+            if (!announcer.Suppressed && !Muted(FlapsKey)) _ = SayLeverAsync(sc, announcer);
+            return true;
+        }
         // Mid-pick the list keeps what the pilot chose: the old position written back into it made the screen reader read no change.
         return PickOpen(varName) || SilentKeys.Contains(varName) || AdvisoryKeys.Contains(varName) || base.ProcessSimVarUpdate(varName, value, announcer);
     }
@@ -334,7 +343,7 @@ public sealed partial class MaddogXDefinition
             case HotkeyAction.FCUSetBaro: ShowBaroDialog(simConnect, announcer, parentForm); return true;
             case HotkeyAction.SetNavRadios: ShowRadiosWindow(simConnect, announcer); return true;
             case HotkeyAction.FCUSetAutopilot:
-                ShowTrackedWindow(() => new MaddogAutopilotWindow(AutopilotRows(simConnect, announcer), "Maddog"), w => w.ShowForm());
+                ShowTrackedWindow(() => new MaddogAutopilotWindow(AutopilotRows(simConnect, announcer), new[] { DialChoice(simConnect, announcer) }, "Maddog"), w => w.ShowForm());
                 return true;
 
             case HotkeyAction.ToggleAutopilot1:
@@ -380,10 +389,26 @@ public sealed partial class MaddogXDefinition
     /// <summary>Lever, actual flap angle and slats are three different things on this aircraft.</summary>
     private async Task ReadFlapsAsync(SimConnectManager sim, ScreenReaderAnnouncer announcer)
     {
-        int lever = (int)Math.Round(sim.GetCachedVariableValue(FlapsKey) ?? -1);
-        double? angle = await sim.ReadFreshAsync(FlapAngleKey, 1500), slats = await sim.ReadFreshAsync(SlatKey, 1500), selector = await sim.ReadFreshAsync(FlapSelectorKey, 1500);
-        announcer.AnnounceImmediate($"Lever {(lever >= 0 && lever < FlapDetents.Length ? FlapDetents[lever] : "unknown")}. Flaps at {angle ?? 0:0} degrees, slats {SlatWords(slats)}{(selector is double d && _onGround ? $", takeoff selector {FlapSelectorDegrees(d):0}" : "")}");
+        double? lever = await sim.ReadFreshAsync(MaddogFlaps.LeverKey, 1500), angle = await sim.ReadFreshAsync(FlapAngleKey, 1500),
+            slats = await sim.ReadFreshAsync(SlatKey, 1500), selector = await sim.ReadFreshAsync(FlapSelectorKey, 1500);
+        string dial = selector is double d && (_onGround || MaddogFlaps.Dialled(d) > 0) ? $", takeoff selector {DialWords(d)}" : "";
+        announcer.AnnounceImmediate($"Lever {(lever is double l ? MaddogFlaps.Words(l) : "unknown")}. Flaps at {angle ?? 0:0} degrees, slats {SlatWords(slats)}{dial}");
     }
+
+    private string? _leverSaid;
+    /// <summary>The flap lever's place, once per place: the index can change more than once while the flaps run.</summary>
+    private async Task SayLeverAsync(SimConnectManager sim, ScreenReaderAnnouncer announcer)
+    {
+        if (await sim.ReadFreshAsync(MaddogFlaps.LeverKey, 1500) is not double lever || MaddogFlaps.Words(lever) is var words && words == _leverSaid) return;
+        _leverSaid = MaddogFlaps.Words(lever);
+        announcer.Announce($"Flap lever: {_leverSaid}");
+    }
+
+    internal static string DialWords(double drum) => MaddogFlaps.Dialled(drum) is > 0 and var a ? $"{a:0} degrees" : "stowed";
+
+    /// <summary>The flap lever's words while it stands in the dialled detent, where the simulator's own index has no name for it; else null.</summary>
+    private static string? DialledLever(SimConnectManager? sim) =>
+        sim?.GetCachedVariableValue(MaddogFlaps.LeverKey) is double lever && MaddogFlaps.DialledAt(lever) != null ? MaddogFlaps.Words(lever) : null;
 
     internal static string SlatWords(double? v) =>
         v is not double s ? "unknown" : s < 5 ? "retracted" : s is > 50 and < 70 ? "mid" : s > 95 ? "extended" : "moving";
@@ -443,7 +468,8 @@ public sealed partial class MaddogXDefinition
             SpeedbrakeKey => value < 1 ? "Retracted" : $"{value:0} percent",
             SlatKey => SlatWords(value),
             FlapAngleKey => $"{value:0} degrees",
-            FlapSelectorKey => FlapSelectorDegrees(value) < 0.5 ? "None" : $"{FlapSelectorDegrees(value):0} degrees",
+            FlapSelectorKey => MaddogFlaps.Dialled(value) > 0 ? DialWords(value) : "Stowed",
+            FlapsKey => DialledLever(_sim),
             FuelKey or FuelLeftKey or FuelCenterKey or FuelRightKey or WeightKey => Weight(value),
             TrimKey or TrimToKey => $"{F2(value)} units",
             CgToKey => $"{F2(value)} percent",

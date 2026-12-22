@@ -419,7 +419,16 @@ public sealed partial class MaddogXDefinition
         yield return new("Flight mode annunciator reset", () => "Press", Map("MDX_B_FMA_RESET"));
     }
 
-    /// <summary>The active mode with what is armed beside it: "Heading hold, Land armed".</summary>
+    /// <summary>Dial-a-flap at the end of Ctrl+P, where the MD-11's window has it too; its own place is the flap panel.</summary>
+    private MaddogAutopilotWindow.Choice DialChoice(SimConnectManager sim, ScreenReaderAnnouncer announcer) =>
+        new("Dial-a-flap, takeoff flap selector", MaddogFlaps.DialChoices, () =>
+        {
+            if (PickOpen(FlapSelectorKey)) return null;
+            sim.RequestVariable(FlapSelectorKey, forceUpdate: true);
+            return sim.GetCachedVariableValue(FlapSelectorKey) is double drum ? Math.Round(MaddogFlaps.Dialled(drum)) : null;
+        }, degrees => PickDial(sim, announcer, (int)degrees));
+
+    /// <summary>The active mode with what is armed beside it:"Heading hold, Land armed".</summary>
     private string Armed(SimConnectManager sim, string active) =>
         MaddogFma.Word(MaddogFma.ArmedRoll, sim.GetCachedVariableValue(FmaArmRoll)) is { Length: > 0 } a ? $"{active}, {a} armed" : active;
 }

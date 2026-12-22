@@ -12,12 +12,15 @@ public sealed class MaddogAutopilotWindow : Form
     [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
 
     public sealed record Row(string Label, Func<string> State, Action Press);
+    /// <summary>A list after the buttons. <paramref name="Current"/> is the item's key, or null while a pick is on its way or nothing is known.</summary>
+    public sealed record Choice(string Label, IReadOnlyDictionary<double, string> Items, Func<double?> Current, Action<double> Pick);
 
     private readonly List<(Button button, Row row)> _buttons = new();
+    private readonly List<(ComboBox list, double[] keys, Choice choice)> _lists = new();
     private readonly System.Windows.Forms.Timer _refresh = new() { Interval = 500 };
     private IntPtr _previousWindow;
 
-    public MaddogAutopilotWindow(IEnumerable<Row> rows, string aircraftName)
+    public MaddogAutopilotWindow(IEnumerable<Row> rows, IEnumerable<Choice> choices, string aircraftName)
     {
         Text = $"{aircraftName} Autopilot";
         AccessibleName = $"{aircraftName} Autopilot";
@@ -37,6 +40,17 @@ public sealed class MaddogAutopilotWindow : Form
             b.Click += (_, _) => r.Press();
             _buttons.Add((b, r));
             panel.Controls.Add(b);
+        }
+        foreach (var c in choices)
+        {
+            var keys = c.Items.Keys.OrderBy(k => k).ToArray();
+            var list = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 320, AccessibleName = c.Label };
+            foreach (double k in keys) list.Items.Add(c.Items[k]);
+            // committed: the pilot's own pick, never the refresh below
+            list.SelectionChangeCommitted += (_, _) => { if (list.SelectedIndex >= 0) c.Pick(keys[list.SelectedIndex]); };
+            _lists.Add((list, keys, c));
+            panel.Controls.Add(new Label { Text = c.Label, AutoSize = true });
+            panel.Controls.Add(list);
         }
         var close = new Button { Text = "Close", AutoSize = true };
         close.Click += (_, _) => Close();
@@ -69,6 +83,12 @@ public sealed class MaddogAutopilotWindow : Form
         {
             string c = Caption(r);
             if (b.Text != c) b.Text = c;
+        }
+        foreach (var (list, keys, choice) in _lists)
+        {
+            if (list.DroppedDown || choice.Current() is not double now) continue;
+            int i = Array.IndexOf(keys, now);
+            if (i >= 0 && list.SelectedIndex != i) list.SelectedIndex = i;
         }
     }
 

@@ -471,18 +471,18 @@ public sealed class MaddogActionExecutor : IFoActionExecutor
     /// </summary>
     private async Task<bool> FlapsAsync(SimConnectManager sc, MaddogXDefinition def, int detent)
     {
-        if (def.Control(E.K("FLAP")) is not { Positions: { Count: > 5 } positions } lever || detent is < 0 or > 5) return false;
-        double now = Cached(E.Flaps), ias = Cached(E.Ias), ground = Cached(E.OnGround);
-        if (double.IsNaN(now) || double.IsNaN(ground)) return false;
+        if (detent is < 0 or > 5) return false;
+        double lever = await FreshAsync(sc, E.FlapLever, 1500), index = Cached(E.Flaps), ias = Cached(E.Ias), ground = Cached(E.OnGround);
+        double now = MaddogFlaps.Position(index, lever);
+        if (double.IsNaN(now) || double.IsNaN(lever) || double.IsNaN(ground)) return false;
         int from = (int)Math.Round(now);
-        if (from == detent) return true;
+        if (from == detent && MaddogFlaps.DialledAt(lever) == null) return true;
         if (ground < 0.5 && FlapRefusal(from, detent, ias, _state?.FlapRetractKts() ?? double.NaN, _state?.SlatRetractKts() ?? double.NaN) is { } why)
         {
-            Tell($"Flap lever left at {MaddogXDefinition.FlapDetents[from].ToLowerInvariant()}: {why}.");
+            Tell($"Flap lever left at {MaddogFlaps.Words(lever).ToLowerInvariant()}: {why}.");
             return false;
         }
-        double target = positions.OrderBy(p => p.Value).ElementAt(detent).Value;
-        if (await def.MoveAsync(sc, lever, target) != MaddogXDefinition.MoveResult.Moved) return false;
+        if (await def.FlapLeverAsync(sc, detent) is { } problem) { Tell(problem); return false; }
         for (int i = 0; i < 48; i++)   // the detent follows the lever by up to 7 s (measured)
         {
             if (Math.Abs(Cached(E.Flaps) - detent) < 0.5) return true;
@@ -550,8 +550,13 @@ public sealed class MaddogActionExecutor : IFoActionExecutor
         return Math.Abs(now) < 0.5;
     }
 
-    private static async Task<bool> FlapSelectorAsync(SimConnectManager sc, MaddogXDefinition def, int degrees) =>
-        degrees is >= 0 and <= 24 && await def.SetFlapSelectorAsync(sc, degrees) is double got && Math.Abs(got - degrees) < 0.5;
+    private async Task<bool> FlapSelectorAsync(SimConnectManager sc, MaddogXDefinition def, int degrees)
+    {
+        if (!MaddogFlaps.DialChoices.ContainsKey(degrees)) return false;
+        if (await def.DialFlapAsync(sc, degrees) is not { } problem) return true;
+        Tell(problem);
+        return false;
+    }
 
     // ---- flight guidance and altimeters ----
 

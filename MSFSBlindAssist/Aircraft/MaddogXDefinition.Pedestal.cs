@@ -161,14 +161,61 @@ public sealed partial class MaddogXDefinition
     internal const int ComputerNotchGapMs = 280;
     private const int ComputerMaxNotches = 120;
 
-    /// <summary>The readout drum shows the detent as 25 + degrees / 100 (measured: 11 reads 25.11).</summary>
-    internal static double FlapSelectorDegrees(double readout) => Math.Max(0, Math.Round((readout - 25) * 100));
+    // ---------------- flap lever and dial-a-flap (MaddogFlaps) ----------------
 
-    internal async Task<double?> SetFlapSelectorAsync(SimConnectManager sim, int degrees)
+    /// <summary>Dials the flap takeoff selector (0 stows it) and reads it back: null when it stands there, else what to tell the pilot.
+    /// Its value needs more than the 127 the calculator channel carries, so it goes out as the numbered simulator event. With the lever
+    /// past slats-only a new angle would renumber the stop it stands in and move the flaps, so that is refused. UI thread.</summary>
+    internal async Task<string?> DialFlapAsync(SimConnectManager sim, int degrees)
     {
-        await SendAsync(sim, MaddogRpn.Set(69997, degrees));
-        await Task.Delay(700);
-        return await sim.ReadFreshAsync(FlapSelectorKey, 1500) is double v ? FlapSelectorDegrees(v) : null;
+        const string silent = "The flap takeoff selector did not report back.";
+        if (await sim.ReadFreshAsync(FlapSelectorKey, 1500) is not double drum || await sim.ReadFreshAsync(MaddogFlaps.LeverKey, 1500) is not double lever) return silent;
+        if (Math.Abs(MaddogFlaps.Dialled(drum) - degrees) < 0.05) return null;
+        if (MaddogFlaps.DetentOf(lever) > 1) return "Flap takeoff selector not moved: put the flap lever at 0 or up first, or the flaps would move with it.";
+        sim.SendEvent("#69997", MaddogFlaps.DialParameter(degrees));
+        for (int i = 0; i < 6; i++)
+        {
+            await Task.Delay(300);
+            if (await sim.ReadFreshAsync(FlapSelectorKey, 1500) is not double v) return silent;
+            if (Math.Abs(MaddogFlaps.Dialled(v) - degrees) < 0.05) return null;
+        }
+        return "The flap takeoff selector did not move.";
+    }
+
+    /// <summary>A pick in a dial-a-flap list: silent when it worked.</summary>
+    private void PickDial(SimConnectManager sim, ScreenReaderAnnouncer announcer, int degrees)
+    {
+        if (!CanCalc(sim, announcer, "Flap takeoff selector")) return;
+        _ = LatestAsync(FlapSelectorKey, async dropped =>
+        {
+            if (await DialFlapAsync(sim, degrees) is { } problem && !dropped()) announcer.AnnounceImmediate(problem);
+        }, () => sim.RequestVariable(FlapSelectorKey, forceUpdate: true));
+    }
+
+    /// <summary>The flap lever to a detent (<see cref="MaddogFlaps"/>), read back: null when it stands there, else what to tell the pilot.</summary>
+    internal async Task<string?> FlapLeverAsync(SimConnectManager sim, int detent)
+    {
+        const string silent = "The flap lever did not report back.";
+        if (await sim.ReadFreshAsync(FlapSelectorKey, 1500) is not double drum || await sim.ReadFreshAsync(MaddogFlaps.LeverKey, 1500) is not double lever) return silent;
+        double dial = MaddogFlaps.Dialled(drum);
+        if (MaddogFlaps.Stop(detent, dial) is not int stop) return "No takeoff flap angle is dialled. Set the flap takeoff selector first.";
+        double want = MaddogFlaps.LeverAt(detent, dial);
+        bool There() => Math.Abs(lever - want) < 0.4;
+        if (There()) return null;
+        if (!await SendAsync(sim, MaddogRpn.Set(70002, stop))) return silent;
+        for (int i = 0; i < 8; i++)
+        {
+            await Task.Delay(300);
+            if (await sim.ReadFreshAsync(MaddogFlaps.LeverKey, 1500) is not double v) return silent;
+            lever = v;
+            if (There()) return null;
+        }
+        return $"The flap lever did not move, still {MaddogFlaps.Words(lever).ToLowerInvariant()}.";
+    }
+
+    private async Task PickFlapAsync(SimConnectManager sim, ScreenReaderAnnouncer announcer, int detent, Func<bool> dropped)
+    {
+        if (await FlapLeverAsync(sim, detent) is { } problem && !dropped()) announcer.AnnounceImmediate(problem);
     }
 
     internal void ShowComputerWindow(SimConnectManager sim, ScreenReaderAnnouncer announcer)
@@ -192,12 +239,12 @@ public sealed partial class MaddogXDefinition
             Wheel("&Center of gravity, percent", "Center of gravity", CgToKey, "pedestal:15", 0, 35),
             Wheel("&Flap setting", "Flap", FlapToKey, "pedestal:16", 0, 24),
             new MaddogFieldsWindow.Field("Flap takeoff se&lector, degrees, 0 for none",
-                () => sim.GetCachedVariableValue(FlapSelectorKey) is double v ? $"{FlapSelectorDegrees(v):0}" : "",
+                () => sim.GetCachedVariableValue(FlapSelectorKey) is double v ? $"{MaddogFlaps.Dialled(v):0}" : "",
                 text =>
                 {
-                    if (!int.TryParse(text, out int d) || d is < 0 or > 24) { announcer.AnnounceImmediate("Enter 0 to 24."); return; }
+                    if (!int.TryParse(text, out int d) || !MaddogFlaps.DialChoices.ContainsKey(d)) { announcer.AnnounceImmediate("Enter 0 to 13, or 15 to 24."); return; }
                     if (CanCalc(sim, announcer, "Flap selector")) _ = Go();
-                    async Task Go() => announcer.AnnounceImmediate(await SetFlapSelectorAsync(sim, d) is double v ? $"Flap takeoff selector {v:0}" : "The selector did not report back.");
+                    async Task Go() => announcer.AnnounceImmediate(await DialFlapAsync(sim, d) ?? $"Flap takeoff selector {MaddogFlaps.DialChoices[d].ToLowerInvariant()}");
                 }),
         }, "&Set stabilizer trim from the computer", () => _ = TrimToComputerAsync(sim, announcer), new[] { CgToKey, FlapToKey, TrimToKey, TrimKey, FlapSelectorKey });
     }

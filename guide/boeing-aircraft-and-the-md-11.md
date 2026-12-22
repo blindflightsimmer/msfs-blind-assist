@@ -1153,11 +1153,21 @@ BA turns the real knobs for you, then reads the window back.
 - **Input Ctrl+S** sets the autothrottle speed: knots, or Mach typed as 0.76. When the thrust is in an FMS mode or the pitch is in VNAV or performance, the confirmation adds that the FMS controls the speed and will set its own again: press FMS OVRD to keep yours.
 - **Input Ctrl+A** sets the altitude and arms it.
 - **Input Ctrl+V** engages vertical speed mode, then sets the vertical speed. Its window also turns the **pitch wheel**: **Alt+U** nose up, **Alt+D** nose down, and **Alt+W** to type the speed the nose holds, in knots or Mach. In IAS or MACH mode nose up slows you down and nose down speeds you up. This is separate from the autothrottle's speed.
-- **Input Ctrl+P** opens the **Maddog Autopilot** window: every button of the flight guidance panel and every thrust rating, each with its live state, plus autoland, TO/GA and the two disconnects.
+- **Input Ctrl+P** opens the **Maddog Autopilot** window: every button of the flight guidance panel and every thrust rating, each with its live state, plus autoland, TO/GA and the two disconnects. The last control before Close is the **Dial-a-flap** list (see below).
 
 **Output Ctrl+0** reads the whole flight mode annunciator. Every mode change is also spoken by itself. If two modes keep swapping back and forth, BA says each change twice at most, then waits until the modes have been still for 5 seconds and says what they settled on.
 
 SPD SEL, MACH SEL and VNAV do nothing while the Takeoff, Takeoff flex or Go around thrust rating is lit. If you press one then and its mode does not change, BA says why, for example *"VNAV did not engage: the thrust rating is Takeoff. Select the Climb rating first."*
+
+### Dial-a-flap {#boeing-maddog-dial-a-flap}
+
+For a takeoff flap other than 11 or 15, the flap takeoff selector adds one more detent to the flap lever.
+
+1. With the flap lever up or at 0, choose the angle in the **Dial-a-flap, takeoff flap selector** list: 1 to 13 or 15 to 24 degrees. It is on the Pedestal's flap panel and at the end of the Input Ctrl+P window.
+2. In the flap lever list on the same panel, choose **Takeoff detent, the dialled angle**. It is the last item.
+3. After takeoff, retract the flaps and slats as usual, then set the selector back to **Stowed**.
+
+BA will not change the selector while the lever is past 0, because the flaps would move with it. The First Officer can dial SimBrief's angle for you, but moving the lever to the dialled detent is yours. For flap 11 or 15, leave the selector stowed.
 
 ### Radios, altimeters and speed bugs {#boeing-maddog-radios}
 
