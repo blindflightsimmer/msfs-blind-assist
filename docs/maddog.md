@@ -53,7 +53,8 @@ and tablets are drawn with NanoVG by the module.
 - Autoland wants frequency AND course on both receivers. NO AUTOLAND flashes in the ground test.
 - Altimeters: read the windows' own digit drums (`HgStrip`). `KOHLSMAN SETTING HG:2` and `:3` are dead on this aircraft.
 - The engine starter does not turn with the ignition selector on SYSTEM A (start valve light on, N2 stays at zero; measured twice on build 283). OFF, B,
-  BOTH and OVERRIDE do. The First Officer uses SYSTEM B and the panel says so when a starter is picked on A.
+  BOTH and OVERRIDE do. The same on the MD-83 with SP1 (2026-12-22): 84 s with the start switch on and SYSTEM A, no N2 and no "Right start valve open"; the message came within
+  a second of selecting B, went on A and came back on OFF, and the engine then started on B. Leonardo's own procedure allows A, so it is the aircraft's fault, cause unknown. The First Officer uses SYSTEM B and the panel says so when a starter is picked on A.
 - EGT has no export. The stock figure peaks at 622 and idles at 595 on a normal start on Service Pack 1, above the book's 475 and 480, and higher on a warm engine, so `MaddogStartLaw` uses 680 and 650 plus 2.7 for each degree the engine is above 27 before the fuel.
 - EXEC light = a change not yet active. Small print on LEGS is a prediction, not a restriction.
 - Center tank pumps: the MD-82 rests OFF at 0 and its commands 69843/69849 work; the MD-83 and MD-88 rest OFF at 1 and only the click spot
