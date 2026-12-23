@@ -170,6 +170,22 @@ public class MaddogFoTests
 
     // ---------------- engine start ----------------
 
+    /// <summary>Every step and line that names an ignition position moves to, or passes at, the position of that name.</summary>
+    [Fact]
+    public void Ignition_steps_and_lines_use_the_position_they_name()
+    {
+        var positions = Def.Control(E.Ignition)!.Positions!;
+        double Named(string label) => positions.Single(p => label.EndsWith(p.Label, StringComparison.OrdinalIgnoreCase)).Value;
+        var steps = Flows().SelectMany(f => f.Steps).Where(s => s.EventName == E.Ignition).ToList();
+        Assert.Equal(7, steps.Count);
+        Assert.All(steps, s => Assert.Equal((int?)Named(s.Label), s.TargetValue));
+        var lines = Groups().SelectMany(g => g.Items).Where(i => i.StateFieldName == E.Ignition && i.StateCondition != null).ToList();
+        Assert.True(lines.Count >= 5, $"{lines.Count} lines");
+        Assert.All(lines, i => Assert.Equal(new[] { Named(i.Label) }, positions.Select(p => p.Value).Where(i.StateCondition!)));
+        Assert.Equal("system A", Eval((E.Ignition, 0)).IgnitionText());
+        Assert.Equal("ignition off", Eval((E.Ignition, 1)).IgnitionText());
+    }
+
     private static readonly MaddogStartSample Motoring = new(5, 22, 30, 0, 5, 1);
 
     /// <summary>Feeds the law up to fuel on; returns the time it asked for it.</summary>

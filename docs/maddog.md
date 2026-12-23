@@ -52,10 +52,9 @@ and tablets are drawn with NanoVG by the module.
 - Decision height: command 69748/69749 up to 127 ft, then one wheel notch a foot.
 - Autoland wants frequency AND course on both receivers. NO AUTOLAND flashes in the ground test.
 - Altimeters: read the windows' own digit drums (`HgStrip`). `KOHLSMAN SETTING HG:2` and `:3` are dead on this aircraft.
-- The engine starter does not turn with the ignition selector on SYSTEM A (start valve light on, N2 stays at zero; measured twice on build 283). OFF, B,
-  BOTH and OVERRIDE do. The same on the MD-83 with SP1 (2026-12-22): 84 s with the start switch on and SYSTEM A, no N2 and no "Right start valve open"; the message came within
-  a second of selecting B, went on A and came back on OFF, and the engine then started on B. Leonardo's own procedure allows A, so it is the aircraft's fault: its module (MD-83, SP1) skips the starter
-  and the start valve messages of both engines whenever the selector's value is exactly 1, before it looks at power or air, and tests for no other position. Nothing the pilot sets makes A work. The First Officer uses SYSTEM B and the panel says so when a starter is picked on A.
+- Ignition selector: the knob goes SYS A, OFF, SYS B, BOTH, OVRD and reads 0 to 4, so OFF is 1, not 0 (drawn from the interior model and its lettering, 2026-12-23).
+  The module skips the starter and the start valve messages of both engines when the value is exactly 1: the starter does not turn with the ignition off, on A or any other position it does.
+  The First Officer uses SYSTEM B, leaves A or BOTH as found, and the panel says so when a starter is picked with the ignition off.
 - EGT has no export. The stock figure peaks at 622 and idles at 595 on a normal start on Service Pack 1, above the book's 475 and 480, and higher on a warm engine, so `MaddogStartLaw` uses 680 and 650 plus 2.7 for each degree the engine is above 27 before the fuel.
 - EXEC light = a change not yet active. Small print on LEGS is a prediction, not a restriction.
 - Center tank pumps: the MD-82 rests OFF at 0 and its commands 69843/69849 work; the MD-83 and MD-88 rest OFF at 1 and only the click spot

@@ -34,6 +34,12 @@ public class MaddogControlMapTests
         Assert.All(Map.Controls.SelectMany(c => c.Positions ?? new()).Where(p => p.Param != null), p => Assert.InRange(p.Param!.Value, 0, MaddogRpn.MaxParam));
     }
 
+    /// <summary>The knob drawn from the aircraft's own model: SYS A is left of OFF, so A is 0 and OFF is 1.</summary>
+    [Fact]
+    public void The_ignition_selector_starts_at_system_A_with_off_second() =>
+        Assert.Equal(new[] { "0 System A", "1 Off", "2 System B", "3 Both", "4 Override" },
+            Map.Controls.Single(c => c.Key == "MDX_ovhd_ign_switch1").Positions!.Select(x => $"{x.Value:0} {x.Label}"));
+
     /// <summary>Measured live: each of these commands does not take the position's own number.</summary>
     [Theory]
     [InlineData("MDX_ovhd_L_eng_start_switch1", 0, 1)]

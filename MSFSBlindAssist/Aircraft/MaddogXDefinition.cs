@@ -207,7 +207,7 @@ public sealed partial class MaddogXDefinition : BaseAircraftDefinition
         {
             if (target > 0.5 && c.Var?.EndsWith("_eng_start_switch1", StringComparison.Ordinal) == true
                 && await sim.ReadFreshAsync("MDX_ovhd_ign_switch1", 1200) is > 0.5 and < 1.5)
-                announcer.AnnounceImmediate("The ignition is on system A, where the starter does not turn. Select system B.");
+                announcer.AnnounceImmediate("The ignition is off, so the starter does not turn. Select system A or B.");
             var r = await MoveAsync(sim, c, target, dropped);
             if (r == MoveResult.Moved || dropped()) return;
             double? v = sim.GetCachedVariableValue(c.Key);

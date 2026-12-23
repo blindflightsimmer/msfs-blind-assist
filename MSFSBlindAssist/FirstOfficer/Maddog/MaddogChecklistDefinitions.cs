@@ -120,7 +120,7 @@ public static class MaddogChecklistDefinitions
         });
         yield return Read("AFTER_START_CL", "After Start Checklist", g => new()
         {
-            Line("ASC_IGNITION", g, "Engine ignition selector: OFF", E.Ignition, Near(0)),
+            Line("ASC_IGNITION", g, "Engine ignition selector: OFF", E.Ignition, Near(E.IgnitionOff)),
             Line("ASC_PITOT", g, "Pitot and static heaters: ON, CAPTAIN", E.PitotHeat, Near(9)),
             Note("ASC_ICE", g, "Airfoil and engine anti-ice switches: AS REQUIRED", s => s.AntiIceText()),
             Line("ASC_SUPPLY", g, "Air conditioning supply switches: AUTO", E.SupplyAuto, On),
@@ -192,7 +192,7 @@ public static class MaddogChecklistDefinitions
             Line("ALC_FLAPS", g, "Flap slat lever: 15, EXTENDED", E.Flaps15, On, s => s.FlapsText()),
             Line("ALC_AUTOBRAKE", g, "Autobrake: OFF", E.AutobrakeOff, On),
             Line("ALC_SPEEDBRAKE", g, "Speedbrake lever: RETRACTED", E.SpoilerStowed, On),
-            Line("ALC_IGNITION", g, "Engine ignition selector: OFF", E.Ignition, Near(0)),
+            Line("ALC_IGNITION", g, "Engine ignition selector: OFF", E.Ignition, Near(E.IgnitionOff)),
             Line("ALC_PITOT", g, "Pitot and static heaters: OFF", E.PitotHeat, Near(0)),
             Line("ALC_ICE", g, "Airfoil and engine anti-ice switches: OFF", E.IceProtectionOff, On),
             Note("ALC_RADAR", g, "Weather radar: OFF"),

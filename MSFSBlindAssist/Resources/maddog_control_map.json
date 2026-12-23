@@ -2365,12 +2365,12 @@
    "positions": [
     {
      "value": 0,
-     "label": "Off",
+     "label": "System A",
      "param": 0
     },
     {
      "value": 1,
-     "label": "System A",
+     "label": "Off",
      "param": 1
     },
     {

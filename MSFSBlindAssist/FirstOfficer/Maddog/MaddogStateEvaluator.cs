@@ -39,6 +39,8 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
     public static readonly string PumpLAft = K("ovhd_L_aft_pump_switch1"), PumpLFwd = K("ovhd_L_fwd_pump_switch1"), PumpRAft = K("ovhd_R_aft_pump_switch1"),
         PumpRFwd = K("ovhd_R_fwd_pump_switch1"), PumpCAft = K("ovhd_ctr_aft_pump_switch1"), PumpCFwd = K("ovhd_ctr_fwd_pump_switch1"),
         StartPump = K("ovhd_start_pump_switch1"), Ignition = K("ovhd_ign_switch1"), FuelCross = K("ped_fuel_xfeed_lever1");
+    /// <summary>The ignition knob goes SYS A (0), OFF (1), SYS B, BOTH, OVRD: off is not its first position.</summary>
+    public const int IgnitionOff = 1;
     public static readonly string[] MainPumps = { PumpLAft, PumpLFwd, PumpRAft, PumpRFwd };
     public static readonly string[] CenterPumps = { PumpCAft, PumpCFwd };
     /// <summary>The MD-83's auxiliary tank pumps.</summary>
@@ -428,7 +430,7 @@ public sealed class MaddogStateEvaluator : LVarStateEvaluator
     public string? FlapsText() => (GetValue(FlapLever) is var lever && !double.IsNaN(lever) && MaddogFlaps.DialledAt(lever) != null
         ? MaddogFlaps.Words(lever) : Word(Flaps, D.FlapDetents))?.ToLowerInvariant();
     public string? ParkBrakeText() => Word(ParkBrake, "released", "set");
-    public string? IgnitionText() => Word(Ignition, "ignition off", "system A", "system B", "both", "override");
+    public string? IgnitionText() => Word(Ignition, "system A", "ignition off", "system B", "both", "override");
 
     public string? AutobrakeText() =>
         Word(AutobrakeKnob, "takeoff", "off", "minimum", "medium", "maximum") is { } w && Word(AutobrakeArm, "disarmed", "armed") is { } a ? $"autobrake {w}, {a}" : null;

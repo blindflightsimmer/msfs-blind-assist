@@ -365,8 +365,8 @@ public sealed class MaddogActionExecutor : IFoActionExecutor
         if (await FreshAsync(sc, E.N2(engine)) >= E.RunningN2) return true;
         if (!(Cached(E.OnGround) > 0.5)) return Refuse("not on the ground");
         if (!(await FreshAsync(sc, E.FuelLever(engine)) < 5)) return Refuse("its fuel lever does not read off");
-        // the starter does not turn with the selector on SYSTEM A (measured, build 283); Leonardo allows either system
-        if (!(await FreshAsync(sc, E.Ignition) is > 1.5 and < 3.5) && !await MoveAsync(sc, def, E.Ignition, 2)) return Refuse("the ignition did not go to system B");
+        // the starter does not turn with the ignition off; Leonardo allows either system, so system A, B or both stays as it is
+        if (!(await FreshAsync(sc, E.Ignition) is < 0.5 or (> 1.5 and < 3.5)) && !await MoveAsync(sc, def, E.Ignition, 2)) return Refuse("the ignition did not go to system B");
         double psi = await FreshAsync(sc, E.PneuGauge) * 10, need = _state?.RequiredStartPsi() ?? E.MinStartPsi;
         if (!(psi >= need)) return Refuse(double.IsNaN(psi) ? "the pneumatic pressure is not readable" : $"pneumatic pressure {psi:0} psi, {need:0} needed");
 

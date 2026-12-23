@@ -191,7 +191,7 @@ for v, l, i, e in (('fwd_A', 'Forward auxiliary tank pump A, MD-83', 70003, 129)
                    ('aft_A', 'Aft auxiliary tank pump A, MD-83', 70005, 131), ('aft_B', 'Aft auxiliary tank pump B, MD-83', 70006, 132)):
     sel(f'ovhd_aux_{v}_pump_switch1', l, OFFON, i, click=f'overhead:{e}')
 sel('ovhd_start_pump_switch1', 'Start pump', {1: 'Off', 0: 'On'}, 69836, {0: 1, 1: 0})
-sel('ovhd_ign_switch1', 'Engine ignition', {0: 'Off', 1: 'System A', 2: 'System B', 3: 'Both', 4: 'Override'}, 69837)
+sel('ovhd_ign_switch1', 'Engine ignition', {0: 'System A', 1: 'Off', 2: 'System B', 3: 'Both', 4: 'Override'}, 69837)   # SYS A is left of OFF on the knob
 btn('FUEL_HEAT_L', 'Left fuel heat', click='overhead:2')
 btn('FUEL_HEAT_R', 'Right fuel heat', click='overhead:3')
 lamp('eoap_a_adv5', 'Left fuel heat on')
