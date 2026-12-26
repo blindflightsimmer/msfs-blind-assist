@@ -34,7 +34,8 @@ Each section is the complete text of one rule. Its one-line form, under the same
 
 ## MDX-7
 
-- The Maddog tablet never says which page it shows: `MaddogEfbBridge` navigates itself, from home. Command 70111 (power) is a TOGGLE whatever its parameter: send it only while `IsAwake` reads the tablet dark.
+- The Maddog tablet never says which page it shows: `MaddogEfbBridge` navigates itself, from home. Command 70111 (power) is a TOGGLE whatever its parameter: send it only while `IsAwake` reads the tablet dark, and wait for `IsReady` before pressing again: it takes seconds to start.
+- While it starts, the lit tablet draws ONE picture for about 2.5 s, as many calls as the dark tablet's black rectangle, so `TabletRank` puts a lit tablet first and the number of calls second. Judged by calls alone after 2 s, the dark tablet was read and each new press switched the lit one off again (MD-83, 2026-12-26: five failures in a row, across a simulator restart).
 - The tablet is read from the module's NanoVG context (`NvgContextReader`, read-only). Captions are part of page pictures, only values are text, so each page is a table of places (`MaddogEfbPages`). It is pressed through the tablet canvas's own mouse handlers in the Coherent view, and typed into with command 70113. Pressed at a bad moment the tablet stays black with its tiles drawn and dead to touch; the same press recovers it. → [maddog.md](../maddog.md)
 
 ## MDX-8

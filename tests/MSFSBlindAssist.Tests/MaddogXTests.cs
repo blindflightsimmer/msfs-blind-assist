@@ -222,6 +222,20 @@ public class MaddogXTests
         Assert.True(MaddogEfbPages.IsAwake(TakeoffShown));
         Assert.False(MaddogEfbPages.IsAwake(new(Array.Empty<EfbText>(), new[] { F(0, 1, 1, 1024, 768), F(57, 1, 1, 205, 192) })));
         Assert.False(MaddogEfbPages.IsAwake(EfbSnapshot.Empty));
+        Assert.True(MaddogEfbPages.IsReady(TakeoffShown));
+    }
+
+    /// <summary>MD-83, 2026-12-26: while it starts, the lit tablet draws one picture, as many calls as the dark one's black
+    /// rectangle. The dark one came first in memory and was read, so the power toggle switched the lit one off again.</summary>
+    [Fact]
+    public void A_starting_tablet_is_picked_over_the_dark_one_but_is_not_ready()
+    {
+        EfbSnapshot dark = new(Array.Empty<EfbText>(), new[] { F(0, 1, 1, 1024, 768) });
+        EfbSnapshot starting = new(Array.Empty<EfbText>(), new[] { F(55, 1, 1, 1024, 768) });
+        Assert.Same(starting, new[] { dark, starting }.OrderByDescending(s => MaddogEfbPages.TabletRank(s, 1)).First());
+        Assert.True(MaddogEfbPages.IsAwake(starting));
+        Assert.False(MaddogEfbPages.IsReady(starting));
+        Assert.False(MaddogEfbPages.IsReady(dark));
     }
 
     [Theory]

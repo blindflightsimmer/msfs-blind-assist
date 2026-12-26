@@ -202,6 +202,12 @@ internal static class MaddogEfbPages
     /// <summary>Lit and answering: the backmost picture covers the screen. Dark, it is a plain black rectangle.</summary>
     public static bool IsAwake(EfbSnapshot s) => s.Fills.FirstOrDefault(f => f.FullScreen) is { Image: > 0 };
 
+    /// <summary>Lit and past its start picture, which stands alone on the screen while the tablet starts.</summary>
+    public static bool IsReady(EfbSnapshot s) => IsAwake(s) && s.Fills.Count + s.Texts.Count > 1;
+
+    /// <summary>Which of the two tablets to read, highest first: a lit one, then the one that draws most.</summary>
+    public static (bool Lit, int Calls) TabletRank(EfbSnapshot s, int calls) => (IsAwake(s), calls);
+
     public static string? Value(EfbSnapshot s, double x, double y, double reach)
     {
         var t = s.Texts.Where(t => Math.Abs(t.CX - x) <= reach && Math.Abs(t.CY - y) <= 14 && t.Text.Trim(' ', '-', '?').Length > 0).OrderBy(t => t.X0).ToList();

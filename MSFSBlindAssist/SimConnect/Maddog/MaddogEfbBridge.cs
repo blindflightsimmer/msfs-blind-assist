@@ -78,7 +78,7 @@ internal sealed class MaddogEfbBridge : IMcduBridge, IDisposable
                 if (_active && !_started)
                 {
                     // on, and on its home screen: from here on the bridge knows which page is up
-                    if (!await WakeAsync(ct)) _alert = "The tablet could not be switched on. Check that the MobiFlight module is installed, then press F5.";
+                    if (await WakeAsync(ct) is { } failed) Say(failed);
                     await GoHomeAsync(ct);
                     _started = true;
                 }
@@ -98,7 +98,14 @@ internal sealed class MaddogEfbBridge : IMcduBridge, IDisposable
         payload.TryGetValue("value", out var value);
         _alert = "";
         // switched off in the cockpit meanwhile
-        if (Read() is { } now && !MaddogEfbPages.IsAwake(now)) { await WakeAsync(ct); await GoHomeAsync(ct); Say("The tablet was off and is on again, at its home screen. Choose the page again."); Refresh(force: true); return; }
+        if (Read() is { } now && !MaddogEfbPages.IsAwake(now))
+        {
+            string? failed = await WakeAsync(ct);
+            await GoHomeAsync(ct);
+            Say(failed ?? "The tablet was off and is on again, at its home screen. Choose the page again.");
+            Refresh(force: true);
+            return;
+        }
         await act(command == "set_element_value" ? value : null, ct);
         await Task.Delay(250, ct);
         Refresh(force: true);
@@ -118,20 +125,22 @@ internal sealed class MaddogEfbBridge : IMcduBridge, IDisposable
         // power command (a toggle) then switched the lit tablet off and on with each page the pilot chose (2026-12-21).
         if (frame is not { Width: > 1000 and < 1040, Height: > 750 and < 790 } || frame.Calls.Count <= 4)
         {
-            // the one that was switched on draws more than the dark one
+            // the lit one: while it starts it draws a single picture, as few calls as the dark one's black rectangle
             frame = _nvg.ReadFrames(_fonts!, null, fills: true).Where(f => f.Width is > 1000 and < 1040 && f.Height is > 750 and < 790)
-                .OrderByDescending(f => f.Calls.Count).ThenBy(f => f.Context).FirstOrDefault();
+                .OrderByDescending(f => MaddogEfbPages.TabletRank(Snapshot(f), f.Calls.Count)).ThenBy(f => f.Context).FirstOrDefault();
             if (frame == null) { _why = "the tablet is not drawing. Look at the cockpit from the captain's seat, then press F5"; return null; }
             _context = frame.Calls.Count > 4 ? frame.Context : 0;
         }
         // a character drawn for the first time is not in the fonts read earlier
         if (frame.Texts.Any(t => t.Unknown > 0) && DateTime.UtcNow - _fontsRead > TimeSpan.FromSeconds(4) && ReadFonts())
             frame = _nvg.ReadFrame(frame.Context, _fonts!, null, fills: true) ?? frame;
-        return new EfbSnapshot(
-            frame.Texts.Where(t => !t.Clipped && t.Text.Trim().Length > 0).Select(t => new EfbText(t.Text, t.Left, t.Top, t.Right, t.Bottom)).ToList(),
-            frame.Fills.Where(f => f.Points.Count > 0).Select(f => new EfbFill(frame.Calls[f.Call].Image,
-                f.Points.Min(p => p.X), f.Points.Min(p => p.Y), f.Points.Max(p => p.X), f.Points.Max(p => p.Y))).ToList());
+        return Snapshot(frame);
     }
+
+    private static EfbSnapshot Snapshot(NvgFrame frame) => new(
+        frame.Texts.Where(t => !t.Clipped && t.Text.Trim().Length > 0).Select(t => new EfbText(t.Text, t.Left, t.Top, t.Right, t.Bottom)).ToList(),
+        frame.Fills.Where(f => f.Points.Count > 0).Select(f => new EfbFill(frame.Calls[f.Call].Image,
+            f.Points.Min(p => p.X), f.Points.Min(p => p.Y), f.Points.Max(p => p.X), f.Points.Max(p => p.Y))).ToList());
 
     private bool ReadFonts()
     {
@@ -349,19 +358,34 @@ internal sealed class MaddogEfbBridge : IMcduBridge, IDisposable
 
     /// <summary>The power command is a TOGGLE whatever its parameter (measured), so it is sent only while the tablet is
     /// dark. Pressed at a bad moment the tablet can also be left black with its tiles still drawn and dead to touch;
-    /// the same press brings it out of that.</summary>
-    private async Task<bool> WakeAsync(CancellationToken ct)
+    /// the same press brings it out of that. The tablet takes some seconds to start (its start picture alone stands for 2.5 s,
+    /// 2026-12-26), so another press comes only after a long wait has found it still dark. Returns null when it is on (or
+    /// cannot be read), else what to tell the pilot.</summary>
+    private async Task<string?> WakeAsync(CancellationToken ct)
     {
-        for (int i = 0; i < 4; i++)
+        for (int press = 0; ; press++)
         {
-            if (Read() is not { } s) return true; // nothing readable: never press blind
-            if (MaddogEfbPages.IsAwake(s)) return true;
-            if (!await Send(new[] { MaddogRpn.Set(PowerCommand, 1) })) return false;
+            if (Read() is not { } s) return null; // nothing readable: never press blind
+            if (MaddogEfbPages.IsAwake(s))
+            {
+                await WaitReadyAsync(ct);
+                return null;
+            }
+            if (press == 3) break;
+            if (!await Send(new[] { MaddogRpn.Set(PowerCommand, 1) }))
+                return "The tablet could not be switched on: the command could not be sent. Check that the MobiFlight module is installed, then choose a page to try again.";
             _page = MaddogEfbPages.Home;
             _popup = "";
-            await Task.Delay(2000, ct);
+            await WaitReadyAsync(ct);
         }
-        return Read() is { } last && MaddogEfbPages.IsAwake(last);
+        Log.Info("maddog", "tablet: still dark after 3 power presses");
+        return "The tablet did not come on. Choose a page to try again.";
+    }
+
+    /// <summary>Up to 8 seconds, until the tablet shows more than its start picture.</summary>
+    private async Task WaitReadyAsync(CancellationToken ct)
+    {
+        for (int i = 0; i < 20 && !(Read() is { } s && MaddogEfbPages.IsReady(s)); i++) await Task.Delay(400, ct);
     }
 
     private async Task GoHomeAsync(CancellationToken ct)

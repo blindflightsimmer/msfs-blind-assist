@@ -89,6 +89,8 @@ of each record, read-only. Not found after an update = no messages, everything e
   Codes 8 and 13 are not backspace and Enter: they type a character.
 - Command 70111 (power) is a TOGGLE whatever its parameter. Send it only while the tablet is dark: `IsAwake` = the backmost full-screen fill is a picture.
   Pressed at a bad moment the tablet stays black with its tiles drawn and dead to touch; the same press recovers it.
+  While it starts it draws one picture for about 2.5 s, no more calls than the dark tablet: the lit one is picked first (`TabletRank`), and
+  another press comes only after up to 8 s without `IsReady`.
 - The tablet never says which page it shows: the bridge always navigates itself, from home (70112).
 - A switch is on while its small picture is drawn over its place; a door or service while its frame is filled.
 - SimBrief: `MaddogSimBrief` saves the plan's `mdr` and `mda` files as `ORIGDEST.mdr` and `ORIGDEST_ACARS.txt` in `%LOCALAPPDATA%\Maddog X Files\Routes`.
